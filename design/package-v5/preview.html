@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYAI OS · 디자인 미리보기</title>
+<link rel="stylesheet" href="myai-glass.css"><link rel="stylesheet" href="ext.css"><script src="preview.js" defer></script><script src="ext.js" defer></script>
+</head>
+<body class="myai-premium">
+<div class="myai-shell">
+<aside class="myai-sidebar">
+  <a class="myai-brand" href="#home"><img src="assets/star.webp" alt=""><span><strong>MYAI OS</strong><small>내 사업 성장 AI</small></span></a>
+  <nav aria-label="주 메뉴">
+    <p class="myai-section-label">오늘</p>
+    <a href="#home" data-nav="home"><span class="myai-icon">⌂</span><span>홈<small>브리핑 · 오늘 할 일</small></span></a>
+    <a href="#approval"><span class="myai-icon">✓</span><span>승인함<small>내가 확인할 것</small></span><span class="myai-count">2</span></a>
+    <p class="myai-section-label">내 사업 공간</p>
+    <a href="#workplace"><span class="myai-icon myai-blue">▣</span><span>My Workplace<small>오늘의 작업대</small></span></a>
+    <a href="#skillsp" data-nav="skillsp"><span class="myai-icon myai-rose">✦</span><span>My Skills<small>내가 쓰는 무기</small></span></a>
+    <a href="#growthp" data-nav="growthp"><span class="myai-icon myai-mint">↗</span><span>My Growth<small>내 사업 분석</small></span></a>
+    <p class="myai-section-label">발견</p>
+    <a href="#explore" data-nav="explore"><span class="myai-icon">◇</span><span>AI 탐색<small>새 AI 써 보기</small></span></a>
+    <p class="myai-section-label">내 사업</p>
+    <a href="#memory" data-nav="memory"><span class="myai-icon">◎</span><span>사업 기억<small>브랜드 · 말투 · 상품</small></span><span class="myai-pill myai-count">72%</span></a>
+    <button type="button" data-info="설정"><span class="myai-icon">⚙</span><span>설정<small>연동 · 계정</small></span></button>
+  </nav>
+  <div class="myai-plan myai-glass"><small>샘플 플랜</small><strong>Pro · 29,900원/월</strong><small>AI 크레딧 120 / 300</small></div>
+</aside>
+<main class="myai-main">
+  <header class="myai-top">
+    <a class="myai-brand myai-mobile-brand" href="#home"><img src="assets/star.webp" alt=""><strong>MYAI OS</strong></a>
+    <button class="myai-search" data-info="검색">⌕ 기억, 템플릿, 결과물 검색 <kbd>⌘ K</kbd></button>
+    <span class="myai-pill myai-demo">샘플 데이터</span>
+    <button class="myai-orb" data-assistant aria-label="MYAI 비서 열기"><img src="assets/orb.webp" alt=""></button>
+  </header>
+  <section id="home" class="myai-page">
+    <header class="myai-welcome"><h1>Good morning, Suhyeon<span>.</span></h1><p>오늘 무엇을 성장시킬까요?</p></header>
+    <form class="myai-command" data-chat><span aria-hidden="true">✦</span><input aria-label="AI 요청" placeholder="투운사 PDF 이번 주 홍보 계획 세워 줘" required><button type="submit" aria-label="보내기">↗</button></form>
+    <div class="myai-home-top">
+      <article class="myai-glass myai-brief">
+        <div class="myai-head"><span class="myai-icon">☼</span><h2>아침 브리핑</h2><small>오늘 07:00</small></div>
+        <div class="myai-brief-body"><small class="myai-kicker">어제 결과</small><h3>PDF 3건 판매, 릴스 저장 +38%.<br>오늘은 블로그 글 1개면 충분해요.</h3><a class="myai-button" href="#workplace">오늘 할 일 보기 →</a></div>
+        <img src="assets/crystal.webp" alt="">
+      </article>
+      <article id="approval" class="myai-glass myai-approval">
+        <div class="myai-head"><span class="myai-icon">✓</span><h2>승인함</h2><span class="myai-pill myai-count">2건</span></div>
+        <div class="myai-inset"><small>블로그 글 · 금 09:00 발행 예정</small><p><strong>투운사 출제 비중, 어디부터 공부할까?</strong></p><div class="myai-actions"><button class="myai-button" data-info="블로그 글 수정">수정</button><button class="myai-button myai-primary" data-review>승인 · 발행</button></div></div>
+      </article>
+    </div>
+    <div class="myai-cards">
+      <article id="workplace" class="myai-glass"><div class="myai-head"><span class="myai-icon myai-blue">▣</span><h2>My Workplace</h2></div><ul class="myai-list"><li><small>완료</small>릴스 ‘퇴근 후 1시간’ 제작</li><li><small>지금</small>블로그 ‘출제 비중’ 승인 대기</li><li><small>목 21시</small>인스타 릴스 예약 발행</li></ul><button class="myai-button" data-info="작업대">작업대 열기 →</button></article>
+      <article id="skills" class="myai-glass"><div class="myai-head"><span class="myai-icon myai-rose">✦</span><h2>My Skills</h2></div><div class="myai-tiles"><button data-info="블로그 글">블로그 글</button><button data-info="릴스 기획">릴스 기획</button><button data-info="릴스 영상">릴스 영상</button><button data-info="판매용 PDF">판매용 PDF</button><button data-info="인스타 운영">인스타 운영</button><a href="#explore">+ 무기 추가</a></div></article>
+      <article id="growth" class="myai-glass"><div class="myai-head"><span class="myai-icon myai-mint">↗</span><h2>My Growth</h2></div><p class="myai-score"><strong>62</strong> <small>진단 점수 / 100</small></p><ul class="myai-list"><li>블로그 검색 노출 약함 <span class="myai-pill">3/10</span></li><li>이번 달 매출 1,248,000원 <span class="myai-pill myai-mint">▲ 12%</span></li></ul></article>
+    </div>
+    <article class="myai-glass myai-recommend"><span class="myai-icon">◇</span><div><h2>AI 탐색 추천</h2><p>Growth에서 찾은 개선점 · 영상 콘텐츠를 늘려 보세요.</p></div><a class="myai-button" href="#explore">추천 보기 →</a></article>
+  </section>
+  <section id="explore" class="myai-page" hidden>
+    <header class="myai-welcome"><h1>AI 탐색</h1><p>새로 나온 AI 도구를 내 사업에 맞춰 미리 써 보세요.</p></header>
+    <div class="myai-filters" aria-label="도구 필터">
+      <button aria-pressed="true" data-filter="추천">내 사업 추천</button><button aria-pressed="false" data-filter="영상">영상</button><button aria-pressed="false" data-filter="이미지">이미지</button><button aria-pressed="false" data-filter="글">글</button><button aria-pressed="false" data-filter="분석">분석</button><button aria-pressed="false" data-filter="오픈소스">오픈소스</button>
+    </div>
+    <article class="myai-glass myai-feature" data-category="영상">
+      <div class="myai-feature-copy"><span class="myai-pill">이번 주 추천 · Growth</span><h2>힉스필드 상품 광고 영상</h2><p>사진 한 장으로 15초 광고 영상을 만드는 프리셋</p><div class="myai-inset"><strong>내 사업에 적용하면</strong><p>투운사 요약 PDF 표지로 ‘시험 2주 전, 이 한 장으로’ 메시지를 담은 릴스 광고를 만들 수 있어요.</p></div><div class="myai-actions"><button class="myai-button" data-info="15초 광고 예시">예시 만들어 보기</button><button class="myai-button myai-primary" data-add>My Skills에 추가</button></div></div>
+      <div class="myai-feature-art"><img src="assets/crystal.webp" alt=""><span class="myai-pill">광고 콘셉트</span><p>시험 2주 전,<br>저는 이 한 장으로 3과목을 정리했어요.</p></div>
+    </article>
+    <h2 class="myai-more">더 둘러보기</h2>
+    <div class="myai-cards">
+      <article class="myai-glass" data-category="이미지 오픈소스"><div class="myai-head"><span class="myai-icon myai-rose">✧</span><h2>상품 이미지 배경 바꾸기</h2></div><div class="myai-inset">PDF 표지를 책상이나 카페 배경의 상품 이미지로 바꿔요.</div><button class="myai-button" data-add>Skills에 추가</button></article>
+      <article class="myai-glass" data-category="분석 오픈소스"><div class="myai-head"><span class="myai-icon myai-blue">↗</span><h2>사이트 속도·검색 점검</h2></div><div class="myai-inset">사이트 점검 결과를 Growth 진단에 연결해요.</div><button class="myai-button" data-add>Growth에 연결</button></article>
+      <article class="myai-glass" data-category="글 오픈소스"><div class="myai-head"><span class="myai-icon myai-mint">♩</span><h2>음성 받아쓰기</h2></div><div class="myai-inset">강의 녹음을 블로그 글 초안으로 정리해요.</div><button class="myai-button" data-add>Skills에 추가</button></article>
+    </div>
+    <p class="myai-note">예시 도구와 데이터가 들어 있는 디자인 미리보기입니다.</p>
+  </section>
+
+  <section id="memory" class="myai-page" hidden>
+    <header class="myai-welcome"><h1>사업 기억</h1><p>모든 글·영상·PDF에 자동으로 적용되는 내 사업 정보예요.</p></header>
+    <div class="x-grid">
+      <article class="myai-glass x-5"><div class="myai-head"><span class="myai-icon">◎</span><h2>완성도</h2><small style="margin-left:auto">72%</small></div>
+        <div style="display:flex;gap:16px;align-items:center;margin-top:10px"><div class="x-ring">72%</div><p style="font-size:13px">고객 정보 2개만 더 알려주면<br>제안이 훨씬 정확해져요.</p></div>
+        <div class="x-bars" style="margin-top:14px"><div class="x-bar"><span>브랜드</span><i><b style="width:95%"></b></i><span>95%</span></div><div class="x-bar"><span>말투</span><i><b style="width:80%"></b></i><span>80%</span></div><div class="x-bar"><span>상품</span><i><b style="width:85%"></b></i><span>85%</span></div><div class="x-bar low"><span>고객</span><i><b style="width:40%"></b></i><span>40%</span></div></div>
+        <div class="myai-actions" style="margin-top:14px"><button class="myai-button myai-primary">고객 정보 채우기</button><button class="myai-button">빠른 기록으로 추가</button></div></article>
+      <article class="myai-glass x-7"><div class="myai-head"><span class="myai-icon myai-rose">◆</span><h2>브랜드 가이드</h2><span class="myai-pill" style="margin-left:auto">모든 결과물에 적용</span></div>
+        <div class="x-row"><span>색</span><div class="x-sw"><i style="background:#000"></i><i style="background:#fff"></i><i style="background:#ffd400"></i><i style="background:#1b2a4a"></i><i style="background:#c9a44c"></i></div></div>
+        <div class="x-row"><span>제목 글꼴</span><span class="x-font">차이 활짝체</span></div>
+        <div class="x-row"><span>소개글</span><span>"퇴근 후 1시간으로 자격증 합격하기"</span></div>
+        <div class="x-row"><span>말투</span><span>친근한 존댓말 · 전문 용어는 쉽게 · 이모지 1~2개</span></div>
+        <div class="x-row"><span>피하는 표현</span><span>"무조건 합격", "오늘만 특가"</span></div></article>
+      <article class="myai-glass x-12"><div class="myai-head"><span class="myai-icon">▤</span><h2>상품 · 내용 규칙</h2><span class="x-lock">🔒 내 전용 · 다른 사용자에게 안 보임</span></div>
+        <div class="x-grid" style="margin-top:6px">
+          <div class="x-mem x-4"><p>투운사 요약 PDF · 9,800원</p><div class="x-tags"><span class="myai-pill">출처 · 직접 입력</span><span class="myai-pill myai-mint">모든 스킬</span></div></div>
+          <div class="x-mem x-4"><p>기본서 내용 고정 · AI가 사실·수치·순서를 바꾸지 않기</p><div class="x-tags"><span class="myai-pill">출처 · 책 규칙</span><span class="myai-pill myai-mint">PDF · 블로그만</span></div></div>
+          <div class="x-mem x-4"><p>소주제 단위로 만들고 장 단위로 따로 검수</p><div class="x-tags"><span class="myai-pill">출처 · 책 규칙</span><span class="myai-pill myai-mint">PDF만</span></div></div>
+        </div></article>
+    </div>
+  </section>
+  <section id="skillsp" class="myai-page" hidden>
+    <header class="myai-welcome"><h1>My Skills</h1><p>빈칸만 채우면 사업 기억이 자동으로 들어가요.</p></header>
+    <div class="myai-filters"><button aria-pressed="true">네이버 블로그 글</button><button aria-pressed="false">릴스 기획</button><button aria-pressed="false">릴스 영상</button><button aria-pressed="false">판매용 PDF</button><button aria-pressed="false">인스타 운영</button><button aria-pressed="false">+ 무기 추가</button></div>
+    <article class="myai-glass" style="margin-top:12px"><div class="myai-head"><span class="myai-icon myai-rose">✎</span><h2>네이버 블로그 글 · 폼으로 실행</h2><span class="myai-pill" style="margin-left:auto">사업 기억 적용 · 브랜드 · 말투 · 책 규칙</span></div>
+      <div class="x-fields"><div class="x-field"><label>시험 · 상품</label><div>투자자산운용사 · 요약 PDF</div></div><div class="x-field"><label>검색 키워드 (Growth 진단 추천)</label><div>투운사 출제 비중</div></div><div class="x-field"><label>글 목적</label><div>검색 유입 → PDF 안내</div></div></div>
+      <div class="x-steps"><div class="d"><i>✓</i>키워드 진단</div><div class="d"><i>✓</i>제목 3안</div><div class="n"><i>●</i>본문 작성 중</div><div><i></i>승인</div><div><i></i>블로그 발행</div></div></article>
+    <article class="myai-glass" style="margin-top:12px"><div class="myai-head"><span class="myai-icon myai-rose">↻</span><h2>피드백으로 똑똑해지기</h2><span class="myai-pill" style="margin-left:auto">피드백 "너무 광고 같아요" → 제안 규칙 "구매 안내는 마지막 한 줄에만"</span></div>
+      <div class="x-cmp" style="margin-top:8px"><div class="myai-inset"><strong>기존 결과</strong><p>시험 2주 전, 공부가 손에 안 잡히나요?</p><p>투운사 3과목을 한 장씩 정리하는 방법을 알려드릴게요.</p><p class="x-strike">지금 바로 요약 PDF를 구매하면 오늘만 30% 할인!</p><p class="x-strike">👉 지금 바로 구매하기!</p></div>
+      <div class="myai-inset" style="border-color:#7a5bb0"><strong>승인 후 예시</strong><p>시험 2주 전, 공부가 손에 안 잡히나요?</p><p>투운사 3과목을 한 장씩 정리하는 방법을 알려드릴게요.</p><p>과목별로 핵심만 남기면 복습 시간이 절반으로 줄어요.</p><p class="x-last">정리 노트는 프로필 링크의 요약 PDF에 담아 두었어요.</p></div></div>
+      <div class="myai-actions" style="margin-top:12px;justify-content:flex-end"><span class="x-src">적용 범위 · 이 스킬 · 다음 실행부터 · v4로 기록</span><button class="myai-button">보류</button><button class="myai-button myai-primary">✓ 승인하고 적용</button></div></article>
+  </section>
+  <section id="growthp" class="myai-page" hidden>
+    <header class="myai-welcome"><h1>My Growth</h1><p>내 사업을 무료로 진단하고, 무엇이 실제로 팔렸는지 확인해요.</p></header>
+    <article class="myai-glass"><div class="myai-head"><span class="myai-icon myai-mint">⌕</span><h2>무료 진단 리포트</h2><small style="margin-left:auto">매주 월요일 자동 · 지금 바로도 가능</small></div>
+      <div class="x-url" style="margin-top:10px"><span>blog.naver.com/더오를패스 · smartstore · instagram.com/투운사합격노트</span><button class="myai-button myai-primary">진단하기</button></div></article>
+    <div class="x-grid">
+      <article class="myai-glass x-4"><div class="myai-head"><span class="myai-icon myai-mint">↗</span><h2>진단 점수</h2></div><p class="x-big" style="margin-top:12px">62<small style="font-size:16px;color:var(--myai-muted)"> / 100</small></p><p class="x-src" style="margin-top:6px">지난주 55 → 이번 주 62 (+7)</p>
+        <div class="x-row" style="margin-top:10px"><span>블로그 검색 노출</span><span>3 / 10</span></div><div class="x-row"><span>인스타 저장률</span><span>상위 12%</span></div><div class="x-row"><span>상세페이지 신뢰</span><span>후기 0개</span></div></article>
+      <article class="myai-glass x-8"><div class="myai-head"><span class="myai-icon myai-mint">!</span><h2>지금 약한 점 3개 · 바로 고치기</h2></div>
+        <div class="x-issue"><span class="no">1</span><div><b>블로그가 검색에 거의 안 잡혀요</b><small>"투운사 출제 비중" 검색량이 늘고 있어요 · 출처 Uplika 네이버 진단</small></div><button class="myai-button myai-primary">블로그 글 만들기</button></div>
+        <div class="x-issue"><span class="no">2</span><div><b>상세페이지에 후기가 없어요</b><small>구매 전 망설이는 댓글 12건</small></div><button class="myai-button">후기 요청 DM</button></div>
+        <div class="x-issue"><span class="no">3</span><div><b>영상 콘텐츠가 부족해요</b><small>릴스 반응은 좋은데 주 1회뿐이에요</small></div><a class="myai-button" href="#explore">AI 탐색 추천 →</a></div></article>
+    </div>
+  </section>
+</main>
+<aside class="myai-rail" id="assistant" aria-label="MYAI 비서">
+  <section class="myai-glass myai-assistant">
+    <div class="myai-head"><img src="assets/orb.webp" alt=""><span><h2>MYAI</h2><small>내 사업을 기억하는 AI</small></span><button class="myai-close" data-assistant aria-label="비서 닫기">×</button></div>
+    <div class="myai-chat" aria-live="polite"><p class="myai-inset" id="chat-message">좋은 아침이에요. 오늘은 블로그 글 하나만 승인하면 이번 주 작업이 끝나요.</p><button data-prompt="오늘 할 일 알려줘">오늘 할 일 알려줘</button><button data-prompt="이번 주 홍보 계획 짜줘">이번 주 홍보 계획 짜줘</button><button data-prompt="새로 쓸 만한 AI 있어?">새로 쓸 만한 AI 있어?</button></div>
+    <form class="myai-command" data-chat><input aria-label="비서에게 질문" placeholder="무엇이든 물어보세요…" required><button type="submit" aria-label="보내기">↑</button></form>
+  </section>
+  <section class="myai-glass"><div class="myai-head"><span class="myai-icon">✎</span><h2>빠른 기록</h2></div><form class="myai-record"><textarea aria-label="빠른 기록" placeholder="고객 문의, 아이디어, 링크를 기록하세요" required></textarea><button type="submit" class="myai-button myai-primary">저장</button></form><p id="record-status" class="myai-note" role="status"></p></section>
+</aside>
+<nav class="myai-bottom" aria-label="모바일 메뉴"><a href="#home" data-nav="home">⌂ 홈</a><a href="#approval">✓ 승인함</a><button class="myai-orb" data-assistant aria-label="AI 비서 열기"><img src="assets/orb.webp" alt=""></button><a href="#explore" data-nav="explore">◇ AI 탐색</a><a href="#growth">↗ 성장</a></nav>
+</div>
+<dialog class="myai-glass" id="demo-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><p id="dialog-text"></p><form method="dialog"><button class="myai-button myai-primary">닫기</button></form></dialog>
+</body></html>
