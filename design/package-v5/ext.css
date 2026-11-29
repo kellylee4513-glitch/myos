@@ -264,3 +264,7 @@
 #workplacep .x-grid{grid-template-columns:1fr}#workplacep .x-6{grid-column:auto}.o-todo,.o-pub{font-size:14px}.o-pub b{white-space:nowrap}
 .o-room img{width:76px}.o-lab{justify-content:center;padding:8px 10px}.o-detail{margin-bottom:6px}}
 @media(max-width:700px){.o-lab{font-size:12px;gap:5px;white-space:nowrap}.o-lab svg,.o-dot{flex:none}}
+.o-app{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;background:#0d0b14ee;border:1px solid #4a3d63;box-shadow:0 4px 14px #0009;backdrop-filter:blur(6px)}
+.o-app img{width:20px!important;height:20px;border-radius:6px;object-fit:cover;background:#fff;filter:none!important}.o-app img+img{margin-left:-2px}
+.o-app b{font-size:11.5px;font-weight:700;color:#efe8fa;white-space:nowrap}
+.o-room.now .o-app{border-color:#8f6fd0}
