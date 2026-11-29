@@ -74,3 +74,5 @@
 .a-card .th .b{position:absolute;left:10px;top:10px}
 .a-card .bd{padding:13px;display:grid;gap:8px;flex:1}.a-card .bd p{font-size:12px;color:var(--myai-muted);line-height:1.55}.a-card .bd .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
 .a-src{font-size:10.5px;color:#7f7395}
+.a-card .th img{object-position:center}
+.a-card .row .myai-button{min-width:84px}
