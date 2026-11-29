@@ -66,3 +66,15 @@ test('비서 답변 · 빠른 기록 저장 · 새 콘텐츠 추가', async ({ p
   await page.getByRole('button', { name: '아이디어로 추가' }).click();
   await expect(page.locator('.t-col.idea .t-card')).toHaveCount(6);
 });
+
+test('내 AI로 쓰기: 지시문 복사 → 새 탭 → 결과 붙여 넣어 저장', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  await page.goto('/skills');
+  const popup = context.waitForEvent('page');
+  await page.getByRole('button', { name: /Claude에서 쓰기/ }).click();
+  await (await popup).close();
+  await page.getByRole('textbox', { name: '내 AI 결과 붙여 넣기' }).fill('제목 후보\n1. 투운사 출제 비중\n본문\n시험 2주 전, 어디부터 볼까요?');
+  await page.getByRole('button', { name: '결과 저장' }).click();
+  await expect(page.getByText('이번 결과')).toBeVisible();
+  await expect(page.getByText('시험 2주 전, 어디부터 볼까요?')).toBeVisible();
+});

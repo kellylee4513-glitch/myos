@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { SKILLS } from '../../lib/ai/skills';
 import * as repo from '../../lib/repo';
 import { apiFetch } from '../../lib/api';
+import { buildPrompt } from '../../lib/ai/prompt';
 import type { PostedKind, RuleCandidate, SkillRule, SkillRun, SkillRunResult } from '../../lib/types';
 
 const ICON: Record<string, string> = { blog: '✎', reels: '✦', 'review-dm': '✉' };
@@ -35,6 +36,24 @@ export function SkillsView() {
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
+  const [byo, setByo] = useState<'' | 'claude' | 'chatgpt'>('');
+  const [pasted, setPasted] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  // 내 AI(구독)로 쓰기: 사업 기억 + 승인한 규칙이 들어간 지시문을 복사해 Claude/ChatGPT 를 연다 → 결과를 붙여 넣어 저장
+  const openMyAi = async (app: 'claude' | 'chatgpt') => {
+    const p = buildPrompt(skill, inputs, await repo.getBrain(), rules);
+    const text = `${p.system}\n\n${p.user}`;
+    try { await navigator.clipboard.writeText(text); setCopied(true); } catch { setCopied(false); }
+    setByo(app); setError('');
+    window.open(app === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/', '_blank', 'noopener');
+  };
+  const savePasted = async () => {
+    if (!pasted.trim()) return;
+    const p = buildPrompt(skill, inputs, await repo.getBrain(), rules);
+    const saved = await repo.recordRun(skillId, inputs, { output: pasted.trim(), provider: 'connector', model: byo === 'chatgpt' ? 'ChatGPT (내 구독)' : 'Claude (내 구독)', creditsUsed: 0, appliedRuleIds: p.appliedRuleIds });
+    setRun(saved); setStep(3); setByo(''); setPasted(''); load(skillId); notify();
+  };
 
   const load = useCallback(async (id: string) => {
     const [r, c, h] = await Promise.all([repo.getRules(id), repo.getCandidates(id), repo.listRuns(id, 30)]);
@@ -98,7 +117,14 @@ export function SkillsView() {
         <div className="myai-head"><span className="myai-icon myai-rose">{ICON[skillId]}</span><h2>{skill.name} · 빈칸 {skill.fields.length}개만 채우세요</h2><span className="myai-pill" style={{ marginLeft: 'auto' }}>사업 기억 적용 · 규칙 {rules.length}개</span></div>
         <div className="x-fields">{skill.fields.map(f => <div key={f.key} className="x-field"><label htmlFor={'f-' + f.key}>{f.label}</label>
           <div><input id={'f-' + f.key} value={inputs[f.key] ?? ''} placeholder={f.placeholder} onChange={e => setInputs({ ...inputs, [f.key]: e.target.value })} style={{ width: '100%', background: 'transparent', border: 0, color: 'inherit', font: 'inherit', outline: 'none', padding: 0 }} /></div></div>)}</div>
-        <div className="x-run"><button className="myai-button myai-primary" onClick={execute} disabled={busy}>{busy && step < 3 ? '만드는 중…' : `✦ 실행하기 · ${skill.credits} 크레딧`}</button><small>AI는 자동으로 골라요</small></div>
+        <div className="x-run"><button className="myai-button myai-primary" onClick={execute} disabled={busy}>{busy && step < 3 ? '만드는 중…' : `✦ 실행하기 · ${skill.credits} 크레딧`}</button><small>또는 내 AI로 쓰기 (AI 비용 0)</small>
+          <button className="myai-button" onClick={() => openMyAi('claude')}>Claude에서 쓰기 ↗</button>
+          <button className="myai-button" onClick={() => openMyAi('chatgpt')}>ChatGPT에서 쓰기 ↗</button></div>
+        {byo && <div className="myai-inset" style={{ marginTop: 10, display: 'grid', gap: 8 }}>
+          <small>{copied ? `지시문(사업 기억 + 승인한 규칙 ${rules.length}개)을 복사했어요. 새 탭의 ${byo === 'claude' ? 'Claude' : 'ChatGPT'}에 붙여 넣고(Ctrl+V), 나온 결과를 아래에 붙여 넣어 저장하세요.` : '복사가 막혀 있어요. 새 탭에서 직접 요청한 뒤 결과를 아래에 붙여 넣어 주세요.'}</small>
+          <textarea aria-label="내 AI 결과 붙여 넣기" rows={5} value={pasted} onChange={e => setPasted(e.target.value)} placeholder="여기에 결과 붙여 넣기" style={{ width: '100%', background: 'transparent', color: 'inherit', border: '1px solid var(--myai-edge)', borderRadius: 10, padding: 10, font: 'inherit' }} />
+          <div className="myai-actions"><button className="myai-button myai-primary" onClick={savePasted} disabled={!pasted.trim()}>결과 저장</button><button className="myai-button" onClick={() => setByo('')}>닫기</button></div>
+        </div>}
         {step >= 0 && <div className="x-steps">{STEPS.map((s, i) => <div key={s} className={i < step ? 'd' : i === step ? 'n' : ''}><i>{i < step ? '✓' : i === step ? '●' : ''}</i>{s}</div>)}</div>}
         {error && <p className="myai-note" role="alert" style={{ color: '#f0b45e', marginTop: 10 }}>{error}</p>}
         {run && <div className="myai-inset" style={{ marginTop: 12, whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
