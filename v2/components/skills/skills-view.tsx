@@ -1,0 +1,144 @@
+'use client';
+// My Skills: design/package-v5 #skillsp 시안 + 실제 실행(/api/skills/run) · 피드백(/api/skills/feedback) · 규칙 승인(lib/repo)
+import { useCallback, useEffect, useState } from 'react';
+import { SKILLS } from '../../lib/ai/skills';
+import * as repo from '../../lib/repo';
+import type { PostedKind, RuleCandidate, SkillRule, SkillRun, SkillRunResult } from '../../lib/types';
+
+const ICON: Record<string, string> = { blog: '✎', reels: '✦', 'review-dm': '✉' };
+const STEPS = ['사업 기억 불러오기', '규칙 적용', '초안 작성', '승인', '게시'];
+const DEFAULTS: Record<string, Record<string, string>> = {
+  blog: { topic: '투자자산운용사 · 요약 PDF', keyword: '투운사 출제 비중', goal: '검색 유입 → PDF 안내' },
+  reels: { product: '투운사 요약 PDF', message: '두꺼운 책 대신 핵심만', length: '30초' },
+  'review-dm': { product: '투운사 요약 PDF', customer: '구매 후 1주, 시험 2주 전', benefit: '' },
+};
+const notify = () => window.dispatchEvent(new Event('myai:data'));
+
+async function post<T>(url: string, body: unknown): Promise<T> {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j?.error?.message ?? '잠시 후 다시 시도해 주세요.');
+  return j as T;
+}
+
+export function SkillsView() {
+  const [skillId, setSkillId] = useState('blog');
+  const skill = SKILLS.find(s => s.id === skillId)!;
+  const [inputs, setInputs] = useState<Record<string, string>>(DEFAULTS.blog);
+  const [rules, setRules] = useState<SkillRule[]>([]);
+  const [cands, setCands] = useState<RuleCandidate[]>([]);
+  const [runs, setRuns] = useState<SkillRun[]>([]);
+  const [step, setStep] = useState(-1);
+  const [run, setRun] = useState<SkillRun | null>(null);
+  const [error, setError] = useState('');
+  const [feedback, setFeedback] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async (id: string) => {
+    const [r, c, h] = await Promise.all([repo.getRules(id), repo.getCandidates(id), repo.listRuns(id, 30)]);
+    setRules(r); setCands(c); setRuns(h);
+  }, []);
+  useEffect(() => { load(skillId); setInputs(DEFAULTS[skillId] ?? {}); setRun(null); setStep(-1); setError(''); }, [skillId, load]);
+
+  const execute = async () => {
+    setError(''); setRun(null); setBusy(true); setStep(0);
+    const tick = setInterval(() => setStep(s => Math.min(s + 1, 2)), 700);
+    try {
+      const brain = await repo.getBrain();
+      const result = await post<SkillRunResult>('/api/skills/run', { skillId, inputs, brain, rules });
+      const saved = await repo.recordRun(skillId, inputs, result);
+      setRun(saved); setStep(3); load(skillId); notify();
+    } catch (e) { setError((e as Error).message); setStep(-1); }
+    finally { clearInterval(tick); setBusy(false); }
+  };
+
+  const posted = async (kind: PostedKind) => {
+    if (!run) return;
+    await repo.markPosted(run.id, kind);
+    setRun({ ...run, posted: kind }); setStep(kind === 'unused' ? 3 : 5); load(skillId); notify();
+  };
+
+  const sendFeedback = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!run || !feedback.trim()) return;
+    setBusy(true); setError('');
+    try {
+      const { candidate } = await post<{ candidate: { text: string; reason: string } }>('/api/skills/feedback', { skillId, output: run.output, feedback, rules });
+      const norm = (s: string) => s.replace(/\s/g, '');
+      if (rules.some(r => norm(r.text) === norm(candidate.text)) || cands.some(c => c.status === 'pending' && norm(c.text) === norm(candidate.text))) { setError(`이미 있는 규칙이에요: "${candidate.text}"`); setFeedback(''); return; }
+      await repo.addCandidate({ skillId, feedback, ...candidate });
+      setFeedback(''); load(skillId); notify();
+    } catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  };
+
+  const decide = async (c: RuleCandidate, ok: boolean) => {
+    if (ok) await repo.approveCandidate(c.id); else await repo.holdCandidate(c.id);
+    load(skillId); notify();
+  };
+
+  const pending = cands.filter(c => c.status === 'pending');
+  const lastApproved = cands.filter(c => c.status === 'approved');
+  const postedCount = runs.filter(r => r.posted && r.posted !== 'unused').length;
+  const usedRules = run ? rules.filter(r => run.appliedRuleIds.includes(r.id)) : [];
+  const lines = run?.output.split('\n') ?? [];
+
+  return (
+    <section id="skillsp" className="myai-page">
+      <header className="myai-welcome"><h1>My Skills</h1><p>내가 쓰는 무기예요. 빈칸만 채우면 사업 기억이 자동으로 들어가고, 승인한 피드백으로 점점 나아져요.</p></header>
+      <div className="k-row">
+        {SKILLS.map(s => <article key={s.id} className={`k-card${s.id === skillId ? ' on' : ''}`} role="button" tabIndex={0} onClick={() => setSkillId(s.id)} onKeyDown={e => e.key === 'Enter' && setSkillId(s.id)}>
+          <span className="myai-icon myai-rose">{ICON[s.id] ?? '✦'}</span><b>{s.name}</b><small>{s.description}</small><div className="k-meta"><span>{s.credits} 크레딧</span><span>v{s.version}</span></div></article>)}
+        <a className="k-card add" href="/explore"><b>＋ 무기 추가</b><small>AI 탐색에서 가져오기</small></a>
+      </div>
+
+      <article className="myai-glass" style={{ marginTop: 12 }}>
+        <div className="myai-head"><span className="myai-icon myai-rose">{ICON[skillId]}</span><h2>{skill.name} · 빈칸 {skill.fields.length}개만 채우세요</h2><span className="myai-pill" style={{ marginLeft: 'auto' }}>사업 기억 적용 · 규칙 {rules.length}개</span></div>
+        <div className="x-fields">{skill.fields.map(f => <div key={f.key} className="x-field"><label htmlFor={'f-' + f.key}>{f.label}</label>
+          <div><input id={'f-' + f.key} value={inputs[f.key] ?? ''} placeholder={f.placeholder} onChange={e => setInputs({ ...inputs, [f.key]: e.target.value })} style={{ width: '100%', background: 'transparent', border: 0, color: 'inherit', font: 'inherit', outline: 'none', padding: 0 }} /></div></div>)}</div>
+        <div className="x-run"><button className="myai-button myai-primary" onClick={execute} disabled={busy}>{busy && step < 3 ? '만드는 중…' : `✦ 실행하기 · ${skill.credits} 크레딧`}</button><small>AI는 자동으로 골라요</small></div>
+        {step >= 0 && <div className="x-steps">{STEPS.map((s, i) => <div key={s} className={i < step ? 'd' : i === step ? 'n' : ''}><i>{i < step ? '✓' : i === step ? '●' : ''}</i>{s}</div>)}</div>}
+        {error && <p className="myai-note" role="alert" style={{ color: '#f0b45e', marginTop: 10 }}>{error}</p>}
+        {run && <div className="myai-inset" style={{ marginTop: 12, whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>
+          <strong>이번 결과{run.provider === 'sample' ? ' (샘플 · Claude 키 연결 전)' : ''}</strong>
+          {usedRules.length > 0 && <p><span className="t-new">승인한 규칙 {usedRules.length}개 반영됨</span></p>}
+          {lines.map((l, i) => <p key={i} className={l.includes('프로필 링크') ? 'x-last' : undefined} style={{ margin: '2px 0' }}>{l || ' '}</p>)}
+        </div>}
+        {run && <div className="myai-actions" style={{ marginTop: 10, flexWrap: 'wrap' }}>
+          {run.posted ? <span className="t-new">{run.posted === 'unused' ? '안 씀으로 기록했어요' : '게시 기록에 남았어요'}</span> : <>
+            <button className="myai-button myai-primary" onClick={() => posted('as_is')}>그대로 게시</button>
+            <button className="myai-button" onClick={() => posted('edited')}>고쳐서 게시</button>
+            <button className="myai-button" onClick={() => posted('unused')}>안 씀</button></>}
+          <button className="myai-button" onClick={() => navigator.clipboard?.writeText(run.output)}>복사</button>
+        </div>}
+        {run && <form className="myai-command" onSubmit={sendFeedback} style={{ marginTop: 12 }}><span aria-hidden="true">👎</span>
+          <input aria-label="피드백" placeholder="아쉬운 점을 한 줄로 (예: 너무 광고 같아요)" value={feedback} onChange={e => setFeedback(e.target.value)} />
+          <button type="submit" aria-label="규칙 후보 만들기" disabled={busy}>↗</button></form>}
+      </article>
+
+      <details className="k-adv" id="nodes"><summary>⧉ 고급 편집 · 작업 순서 직접 바꾸기 <small>필요할 때만 열어요</small></summary>
+        <article className="myai-glass" style={{ marginTop: 8 }}><div className="n-canvas"><svg viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true"><path d="M245 67 L265 67" /><path d="M490 67 L510 67" /><path d="M735 67 L755 67" /><path d="M865 107 C865 160 800 173 735 173" /><path d="M510 173 L490 173" className="d" /><path d="M377 133 L377 107" className="d" /></svg>
+          <div className="nd" style={{ left: '2%', top: '12%' }}><b>▶ 시작</b><small>빈칸 {skill.fields.length}개</small></div><div className="nd" style={{ left: '26.5%', top: '12%' }}><b>◎ 사업 기억</b><small>말투 · 상품 · 고객</small></div>
+          <div className="nd on" style={{ left: '51%', top: '12%' }}><b>✦ 초안 생성</b><small>AI 자동 선택</small></div><div className="nd" style={{ left: '75.5%', top: '12%' }}><b>☰ 규칙 적용</b><small>규칙 {rules.length}개</small></div>
+          <div className="nd" style={{ left: '51%', top: '58%' }}><b>★ 결과 평가</b><small>게시 {postedCount}회</small></div><div className="nd" style={{ left: '26.5%', top: '58%' }}><b>↻ 규칙 학습</b><small>승인한 것만</small></div></div></article></details>
+
+      <article className="myai-glass" style={{ marginTop: 12 }}>
+        <div className="myai-head"><span className="myai-icon myai-rose">↻</span><h2>피드백으로 똑똑해지기</h2>{pending[0] && <span className="k-fb"><em>👎 &quot;{pending[0].feedback}&quot;</em>→<b>{pending[0].text}</b></span>}</div>
+        {pending.length === 0 && <p className="myai-note" style={{ marginTop: 8 }}>{lastApproved.length ? `최근 승인한 규칙: "${lastApproved[lastApproved.length - 1].text}" · 다음 실행부터 반영돼요.` : '결과에 피드백을 남기면 AI가 규칙 후보를 만들어요. 승인한 것만 다음 실행에 반영돼요.'}</p>}
+        {pending.map(c => <div key={c.id} className="myai-actions" style={{ marginTop: 12, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+          <span className="x-src">&quot;{c.text}&quot; · {c.reason} · 적용 범위: 이 스킬 · 다음 실행부터</span>
+          <button className="myai-button" onClick={() => decide(c, false)}>보류</button><button className="myai-button myai-primary" onClick={() => decide(c, true)}>✓ 승인하고 적용</button></div>)}
+      </article>
+
+      <div className="x-grid">
+        <article className="myai-glass x-6"><div className="myai-head"><span className="myai-icon myai-rose">☰</span><h2>적용 중인 규칙 · {skill.name}</h2><small style={{ marginLeft: 'auto' }}>{rules.length}개</small></div>
+          <ol className="k-rules">{rules.map(r => <li key={r.id}><span>{r.text}</span><small>{r.locked ? '🔒 내 전용' : `v${r.version}`}</small></li>)}
+            {pending.map(c => <li key={c.id} className="wait"><span>{c.text}</span><small>승인 대기</small></li>)}</ol></article>
+        <article className="myai-glass x-6"><div className="myai-head"><span className="myai-icon myai-rose">↗</span><h2>실행 · 게시 기록</h2><small style={{ marginLeft: 'auto' }}>실행 {runs.length}회</small></div>
+          <ul className="myai-list">{runs.slice(0, 5).map(r => <li key={r.id}><small>{new Date(r.createdAt).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' })}</small>{r.output.split('\n').find(l => l.trim() && !l.includes('제목 후보'))?.replace(/^\d+\.\s*/, '').slice(0, 28) ?? '결과'}<span className="myai-pill" style={{ marginLeft: 'auto' }}>{r.posted === 'as_is' ? '그대로 게시' : r.posted === 'edited' ? '고쳐서 게시' : r.posted === 'unused' ? '안 씀' : '기록 전'}</span></li>)}
+            {!runs.length && <li><small>아직 없음</small>실행하면 여기에 쌓여요</li>}</ul>
+          <p className="x-src" style={{ marginTop: 8 }}>게시 {postedCount}회 · 결과는 My Growth에서 확인</p></article>
+      </div>
+    </section>
+  );
+}

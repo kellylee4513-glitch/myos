@@ -1,72 +1,35 @@
-# MYAI OS V2 인수인계
+# MYAI OS 앱 (v2) 인수인계
 
 ## 실행
-
-Node.js 20.9 이상이 필요합니다. 이 프로젝트를 검증한 환경은 Windows, Node.js 26입니다.
-
-```powershell
-npm.cmd ci
-npm.cmd run dev
+```bash
+npm ci
+npm run dev          # http://localhost:3000
+npm run build && npm run typecheck
+PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test   # 클라우드 환경. 로컬은 그냥 npx playwright test
 ```
+키가 없어도 전부 **샘플 모드**로 동작한다 (AI 결과는 정해진 문구, 저장은 이 브라우저 `myai.v3.*`, 결제는 예시 완료 화면).
 
-브라우저에서 http://localhost:3000 을 여세요. Mac과 Linux에서는 `npm`을 사용합니다.
+## 화면 (design/package-v5 시안을 그대로 옮김)
+| 경로 | 파일 | 연결 |
+|---|---|---|
+| `/` 홈 | components/views/home.tsx | 정적 시안 |
+| `/memory` 사업 기억 | components/views/memory.tsx + components/memory/brain-items.tsx | 기억 추가·끄기·삭제 (repo) |
+| `/approval` 승인함 | components/approval/approval-view.tsx | 게시 승인·규칙 승인 (T03 시안 전 임시 디자인) |
+| `/workplace` | components/workplace/* | AI 조직도/사무실, 노션식 보드·목록·캘린더, 승인→예약, 게시 기록 |
+| `/skills` | components/skills/skills-view.tsx | 실행(/api/skills/run) → 게시 기록 → 피드백(/api/skills/feedback) → 규칙 승인 |
+| `/growth`, `/explore` | components/views/*.tsx | 정적 시안 |
+| `/pricing` | components/pricing/pricing-view.tsx | 요금제·결제창(토스 위젯)·크레딧 부족 창 |
+| `/settings` | app/(main)/settings/page.tsx | 연동 상태 (T08 시안 전 임시) |
+| `/login` | app/login/page.tsx | 카카오·구글 (Supabase) |
 
-```powershell
-npm.cmd run build
-npm.cmd run typecheck
-npm.cmd test
-```
+- 공통 틀: components/shell/shell.tsx (왼쪽 메뉴·상단·비서·모바일 하단 탭). 시안의 `data-info / data-prompt / data-assistant / data-filter` 동작을 여기서 처리한다.
+- 스타일: app/styles/myai-glass.css, ext.css = 시안 CSS 원본 복사본. **시안을 고치면 두 곳(design/package-v5, v2/app/styles) 모두 반영.** (루트 CLAUDE.md의 Tailwind 토큰 규칙과 다름 — 시안 CSS를 그대로 쓰기 위한 결정)
 
-테스트는 Microsoft Edge로 PC 1440×1000 및 iPhone 13 화면 크기를 검증합니다. 실제 기기는 별도 검증이 필요합니다. `MYAI_SCREENSHOTS`에 기존 폴더의 절대 경로를 설정하면 테스트가 홈과 스킬 화면의 PNG를 저장합니다.
+## 데이터 · 서버
+- lib/types.ts 공통 타입, lib/repo.ts 데이터 접근 (Supabase 로그인 시 DB, 아니면 localStorage)
+- lib/ai/* Claude 호출 (서버 전용, 모델은 lib/ai/model.ts 한 곳)
+- lib/payments/* 토스페이먼츠 (주문 서명·승인·빌링·크론)
+- supabase/migrations (루트) · 설정: docs/SETUP-SUPABASE.md, docs/SETUP-PAYMENTS.md
 
-## 화면 구조
-
-| 경로 | 기능 |
-| --- | --- |
-| `/` | 브리핑, 액션 체크, 수익 기간 선택, 고객, 기억, 스킬, 아이디어, 성과, 진행 중인 워크플로 (모바일: 한 줄 2×2 바로가기, 요약형 성장 지표, 큰 구체 하단 탭) |
-| `/skills?skill=instagram` | 스킬 선택, 노드 드래그·연결·편집·삭제, 기존 결과 vs 승인 후 예시 비교, 규칙 승인 패널(보류/승인, `components/rule-approval.tsx`, `myai.v2.approval.held`), 다시 실행, 저장, 링크 복사 |
-| `/brain` | 기억 타임라인과 메모 추가·삭제 |
-| `/workflow` | 에이전트 5개 흐름도, 작업 목록, 타임라인, 실행 로그, 단계 승인·일시 정지·초기화, 성과 (`components/workflow.tsx`) |
-| `/growth` | 월별 샘플 수익과 콘텐츠 성과 |
-| `/schedule`, `/goals`, `/knowledge`, `/settings` | 일정, 목표, 저장한 아이디어, 데모 설정 |
-
-PC는 좌측 메뉴, 중앙 작업 공간, 우측 AI 비서로 구성합니다. 작은 PC와 태블릿에서는 구체 또는 스킬 도우미 버튼으로 비서를 열고, 700px 이하에서는 하단 탐색과 비서 패널을 사용합니다.
-
-## 파일 구조
-
-- `app/[[...view]]/page.tsx`에서 페이지 경로를 처리합니다.
-- `components/workspace.tsx`에 공통 레이아웃, 홈, 탐색, 데모 비서가 있습니다.
-- `components/ui.tsx`는 유리 패널, 버튼, 입력창, 추세 차트입니다.
-- `components/skills.tsx`는 React Flow 편집기와 저장 형식입니다.
-- `lib/demo.ts`는 샘플 데이터, `lib/use-local.ts`는 브라우저 저장을 담당합니다.
-- `app/globals.css`는 공통 색상, 여백, 반응형 규칙입니다.
-- `public/assets`에는 `silk.webp`, `crystal.webp`, `orb.webp`, `star.webp`가 독립 파일로 있습니다. `scripts/assets.cjs`는 원본 PNG에서 웹용 이미지를 생성하는 도구입니다.
-- `tests`는 프로덕션 빌드를 실행해 홈과 스킬 편집을 확인합니다.
-
-## 디자인 보존
-
-기능을 연결할 때는 PC·모바일 홈과 스킬 화면의 배치, 명암, 여백을 기본값으로 유지하세요. 시각 변경이 필요한 경우 기존 화면과 비교할 스크린샷을 먼저 공유하세요.
-
-- 배경 `#07060a`, 카드면 `#0d0b14`, 본문 `#f4f2fb`, 보조 `#bcb5c9`, 강조 `#a77aff` (2차 시안 `design/` 기준). 보라색 빛은 주요 버튼, 그래프 연결선, 그래픽에 집중합니다.
-- 유리 카드는 어두운 채움, 얇은 테두리, 상단 반사광을 유지합니다. 모바일 첫 화면에서는 2×2 바로가기와 브리핑을 우선합니다.
-- 실크는 헤더 우측, 크리스털은 브리핑, 구체는 비서, 별은 브랜드에 사용합니다. 반투명 오브젝트가 본문을 가리지 않는지 확인하세요.
-- 노드와 연결선의 대비, 큰 터치 연결점, 모바일 내부 캔버스 확대·축소를 유지하세요. 좁은 화면에서 페이지 전체가 가로로 스크롤되지 않아야 합니다.
-- 키보드 초점과 동작 상태를 유지하고, 애니메이션 변경 시 동작 줄이기 설정을 존중하세요.
-
-## 데이터와 연동
-
-수익, 고객, AI 응답 및 결과는 샘플입니다. AI 응답은 정해진 문구로 나타나며 테스트 실행은 그래프와 승인 규칙을 요약합니다. 링크 복사는 선택한 스킬 주소를 복사합니다. 편집한 그래프와 커스텀 스킬은 이 브라우저의 `myai.v2.*` 저장소에 남습니다. 다른 브라우저에는 편집 내역이 공유되지 않습니다.
-
-실제 서비스를 연결할 때는 샘플 응답과 저장 부분을 API로 교체하고, 그래프의 노드·간선·규칙을 사용자별로 저장하세요. 로그인, 결제, 서버 데이터베이스, AI 호출은 후속 개발 범위입니다.
-
-## 참고 이미지 및 그래픽 출처
-
-이전 채팅에서 확인한 134113(모바일 홈), 134120(PC 홈), 134128(My Skills)를 기능 배치에 반영했습니다. 125824 원본은 첨부 목록과 작업 환경에서 열 수 없었습니다. 대화에 기록된 검은 유리, 보라빛 실크와 크리스털, 별, 구체 규격을 적용했습니다. 이미지 4종은 ChatGPT 이미지 생성으로 제작해 WebP로 최적화했습니다.
-
-| 파일 | 제작 프롬프트 요약 |
-| --- | --- |
-| silk.webp | 짙은 검정 바탕 우측을 흐르는 반투명 바이올렛 실크, 실 같은 결 및 라벤더 반사광 |
-| crystal.webp | 라벤더 반사광과 타원 궤도가 있는 비대칭 자수정 유리 크리스털, 투명 배경 |
-| orb.webp | 좌상단이 부드럽게 빛나는 아메시스트 유리 구체, 투명 배경 |
-| star.webp | 중앙이 밝은 세로형 사방 별, 입체 바이올렛 유리, 투명 배경 |
-
+## 환경변수 (Vercel)
+`ANTHROPIC_API_KEY` · `NEXT_PUBLIC_SUPABASE_URL` · `NEXT_PUBLIC_SUPABASE_ANON_KEY` · `SUPABASE_SERVICE_ROLE_KEY` · `NEXT_PUBLIC_TOSS_CLIENT_KEY` · `TOSS_SECRET_KEY` · `BILLING_ENC_KEY` · `CRON_SECRET`

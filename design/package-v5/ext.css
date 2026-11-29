@@ -342,3 +342,4 @@
 .p-opt.best{border-color:#8f6fd0;background:#1d1530;box-shadow:0 0 18px #a77aff33}.p-opt .p-badge{top:-9px;right:10px}
 .p-demo{margin-top:10px}
 @media(max-width:700px){.p-plans{grid-template-columns:1fr}.p-top{flex-wrap:wrap}.p-now{margin-left:0}.p-choice{grid-template-columns:1fr}.p-sheet{width:100%;height:auto;max-height:92%;margin-top:auto;border-radius:22px 22px 0 0;border-left:0;border-top:1px solid #3a2d55}.p-dim{align-items:flex-end}}
+@media(max-width:700px){.o-card>.myai-head{flex-wrap:wrap}.g-tog button{white-space:nowrap}.g-bus:before{display:none}.g-bus{margin:0 50%;width:2px;height:16px;border:0;background:#6d4fa3}.g-bus.up{display:none}.g-node.lib{margin-top:12px}}

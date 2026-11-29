@@ -12,6 +12,10 @@
   },
   "keywords": [],
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tosspayments/tosspayments-sdk": "^2.10.0",
     "@xyflow/react": "12.10.0",
     "lucide-react": "^1.84.0",
     "next": "^16.4.6",
