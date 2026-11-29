@@ -123,5 +123,41 @@ export function buildMcpServer(store: McpStore, appUrl: string) {
     return text(`Workplace 보드에 아이디어로 추가했어요: ${title}. ${appUrl}/workplace${demoNote}`);
   });
 
+  // ChatGPT 커넥터(일반 채팅·딥 리서치)가 요구하는 검색/가져오기 도구. 읽기 전용.
+  type Doc = { id: string; title: string; text: string; url: string };
+  const docs = async (): Promise<Doc[]> => {
+    const [brain, skills, tasks] = await Promise.all([store.brain(), store.skills(), store.tasks()]);
+    const out: Doc[] = brain.filter(b => b.enabled).map(b => ({ id: 'brain:' + b.id, title: `사업 기억 · ${KIND[b.kind] ?? b.kind}`, text: b.text, url: `${appUrl}/memory` }));
+    for (const s of skills) {
+      const rules = await store.rules(s.id);
+      out.push({ id: 'skill:' + s.id, title: `스킬 · ${s.name}`, url: `${appUrl}/skills?skill=${s.id}`,
+        text: `${s.description}\n입력 칸: ${s.fields.map(f => f.label).join(', ')}\n승인된 규칙:\n${rules.map(r => '- ' + r.text).join('\n') || '- 없음'}` });
+    }
+    out.push(...tasks.map(t => ({ id: 'task:' + t.id, title: `작업 · ${t.title}`, text: `${STATUS[t.status]} · ${t.channel}${t.due ? ' · ' + t.due : ''} · ${t.skill}`, url: `${appUrl}/workplace` })));
+    return out;
+  };
+
+  server.registerTool('search', {
+    title: 'MYAI 검색',
+    description: 'MYAI의 사업 기억·스킬(규칙 포함)·이번 주 작업에서 검색한다. 결과의 id로 fetch 하면 본문을 볼 수 있다.',
+    inputSchema: { query: z.string().describe('찾을 말. 비우면 전체') },
+    annotations: { readOnlyHint: true },
+  }, async ({ query }) => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits = (await docs()).filter(d => !words.length || words.some(w => (d.title + ' ' + d.text).toLowerCase().includes(w))).slice(0, 20);
+    return text(JSON.stringify({ results: hits.map(({ id, title, url }) => ({ id, title, url })) }));
+  });
+
+  server.registerTool('fetch', {
+    title: 'MYAI 항목 가져오기',
+    description: 'search 결과의 id로 항목 전체 내용을 가져온다.',
+    inputSchema: { id: z.string() },
+    annotations: { readOnlyHint: true },
+  }, async ({ id }) => {
+    const d = (await docs()).find(x => x.id === id);
+    if (!d) return { ...text(JSON.stringify({ error: '찾지 못했어요: ' + id })), isError: true };
+    return text(JSON.stringify({ id: d.id, title: d.title, text: d.text, url: d.url, metadata: { source: 'MYAI OS' } }));
+  });
+
   return server;
 }

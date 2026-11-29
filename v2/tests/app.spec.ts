@@ -42,7 +42,10 @@ test('Claude 커넥터(MCP) 데모 주소가 도구 목록을 돌려준다', asy
   expect(init.ok()).toBe(true);
   const list = await request.post('/api/mcp/demo', { headers, data: { jsonrpc: '2.0', id: 2, method: 'tools/list' } });
   const names = (await list.json()).result.tools.map((t: { name: string }) => t.name);
-  expect(names).toEqual(expect.arrayContaining(['prepare_skill_run', 'save_result', 'propose_rule']));
+  expect(names).toEqual(expect.arrayContaining(['prepare_skill_run', 'save_result', 'propose_rule', 'search', 'fetch']));
+  const s = await request.post('/api/mcp/demo', { headers, data: { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'search', arguments: { query: '블로그' } } } });
+  const hits = JSON.parse((await s.json()).result.content[0].text).results;
+  expect(hits.length).toBeGreaterThan(0);
   const bad = await request.post('/api/mcp/not-a-token', { headers, data: { jsonrpc: '2.0', id: 3, method: 'tools/list' } });
   expect(bad.status()).toBe(401);
 });

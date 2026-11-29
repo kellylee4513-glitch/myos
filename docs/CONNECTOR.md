@@ -1,4 +1,4 @@
-# 내 Claude에 MYAI 연결 (원격 MCP 커넥터)
+# 내 AI에 MYAI 연결 (원격 MCP 커넥터 · Claude · ChatGPT · 기타)
 
 사용자가 **자기 Claude 구독**으로 MYAI 스킬을 실행한다. 글은 사용자의 Claude가 쓰고(우리 AI 비용 0), 사업 기억·규칙·결과·피드백은 MYAI에 남는다.
 
@@ -9,7 +9,8 @@
 
 - 로그인 전에는 데모 주소(`/api/mcp/demo`, 샘플 읽기 전용)를 준다.
 - Claude Free 요금제는 사용자 지정 커넥터 1개까지. Pro·Max 등은 여러 개.
-- ChatGPT: 개발자 모드로 연결할 수 있으나 개인 요금제는 읽기 전용일 수 있음 (공식 문서 확인 필요).
+- **ChatGPT:** 설정 → 앱(커넥터) → 고급 설정 → 개발자 모드 → 앱 만들기 → 같은 주소, 인증 없음. 개인 요금제는 읽기 전용(search·fetch·지시문 받기)일 수 있음. 메뉴 이름은 버전마다 다름.
+- **기타:** Cursor·Claude Desktop·Gemini CLI 등 원격(Streamable HTTP) MCP 지원 앱에 같은 주소.
 
 ## 도구 (lib/mcp/server.ts)
 | 도구 | 하는 일 | 쓰기 |
@@ -20,6 +21,7 @@
 | save_result | 결과를 실행 기록에 저장 (provider = connector, 크레딧 0) | 쓰기 |
 | propose_rule | 피드백 → 규칙 **후보** 저장 (승인함에서 승인해야 반영) | 쓰기 |
 | list_week_tasks / add_task | Workplace 작업 보기 · 아이디어 추가 | 읽기 / 쓰기 |
+| search / fetch | ChatGPT 커넥터 형식 검색·가져오기 (사업 기억·스킬 규칙·작업) | 읽기 |
 
 ## 보안
 - 주소 = `https://<앱>/api/mcp/<토큰>`. 토큰 원문은 저장하지 않고 sha256 해시만 `mcp_tokens`에 저장 (migration `20261130000000_mcp_connector.sql`).

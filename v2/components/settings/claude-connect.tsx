@@ -1,10 +1,18 @@
 'use client';
-// 설정 → "내 Claude에 MYAI 연결" (원격 MCP 커넥터). 사용자의 Claude 구독으로 MYAI 스킬을 실행한다.
+// 설정 → "내 AI에 MYAI 연결" (원격 MCP 커넥터). 사용자의 Claude·ChatGPT 등 구독으로 MYAI 스킬을 실행한다. 주소 하나를 모든 앱에 쓴다.
 import { useEffect, useState } from 'react';
+
+type App = 'claude' | 'chatgpt' | 'other';
+const APPS: Record<App, { name: string; steps: string[]; note: string }> = {
+  claude: { name: 'Claude', steps: ['아래 버튼으로 연결 주소 만들기', 'Claude → 설정 → 커넥터 → 사용자 지정 커넥터 추가', '이름 "MYAI OS", 주소 붙여 넣기 → 추가'], note: 'Free 요금제는 커넥터 1개까지, Pro·Max는 여러 개 연결할 수 있어요.' },
+  chatgpt: { name: 'ChatGPT', steps: ['아래 버튼으로 연결 주소 만들기', 'ChatGPT → 설정 → 앱(커넥터) → 고급 설정 → 개발자 모드 켜기', '앱 만들기 → 이름 "MYAI OS", MCP 서버 주소 붙여 넣기, 인증 "없음" → 만들기'], note: '개인 요금제(Plus)는 읽기 전용(검색·지시문 받기)일 수 있어요. 저장까지 하려면 비즈니스 요금제가 필요할 수 있어요. 메뉴 이름은 앱 버전에 따라 조금 달라요.' },
+  other: { name: '기타 앱', steps: ['아래 버튼으로 연결 주소 만들기', 'Cursor · Claude Desktop · Gemini CLI 등 MCP 지원 앱의 MCP 설정 열기', '원격(HTTP) 서버로 주소 추가: {"url": "<주소>"}'], note: 'Streamable HTTP 방식의 원격 MCP를 지원하는 앱이면 같은 주소로 연결돼요.' },
+};
 
 type Tok = { id: string; created_at: string; last_used_at: string | null; revoked_at: string | null };
 
 export function ClaudeConnect() {
+  const [app, setApp] = useState<App>('claude');
   const [url, setUrl] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -24,13 +32,15 @@ export function ClaudeConnect() {
   };
   return (
     <article className="myai-glass" style={{ marginTop: 12 }}>
-      <div className="myai-head"><span className="myai-icon">✦</span><h2>내 Claude에 MYAI 연결</h2><span className="myai-pill myai-mint" style={{ marginLeft: 'auto' }}>AI 비용 0 · 내 구독 사용</span></div>
-      <p className="myai-note" style={{ marginTop: 6 }}>Claude 채팅창에서 &quot;MYAI 블로그 글 스킬로 이번 주 글 써 줘&quot;라고 하면, MYAI의 사업 기억과 승인한 규칙을 가져와 내 Claude가 써요. 결과와 피드백은 MYAI에 저장되고, 규칙은 승인함에서 승인한 것만 반영돼요.</p>
+      <div className="myai-head"><span className="myai-icon">✦</span><h2>내 AI에 MYAI 연결</h2><span className="myai-pill myai-mint" style={{ marginLeft: 'auto' }}>AI 비용 0 · 내 구독 사용</span></div>
+      <p className="myai-note" style={{ marginTop: 6 }}>쓰던 AI 채팅창에서 &quot;MYAI 블로그 글 스킬로 이번 주 글 써 줘&quot;라고 하면, MYAI의 사업 기억과 승인한 규칙을 가져와 그 AI가 써요. 결과와 피드백은 MYAI에 저장되고, 규칙은 승인함에서 승인한 것만 반영돼요.</p>
+      <div className="t-tabs" role="tablist" style={{ display: 'inline-flex', marginTop: 10 }}>
+        {(Object.keys(APPS) as App[]).map(a => <button key={a} role="tab" aria-selected={app === a} className={app === a ? 'on' : ''} onClick={() => setApp(a)}>{APPS[a].name}</button>)}
+      </div>
       <ol style={{ margin: '10px 0 0', paddingLeft: 20, display: 'grid', gap: 4, fontSize: 13 }}>
-        <li>아래 버튼으로 연결 주소 만들기</li>
-        <li>Claude → 설정 → 커넥터 → 사용자 지정 커넥터 추가</li>
-        <li>이름 &quot;MYAI OS&quot;, 주소 붙여 넣기 → 추가 (Free 요금제는 커넥터 1개까지)</li>
+        {APPS[app].steps.map(s => <li key={s}>{s}</li>)}
       </ol>
+      <p className="x-src" style={{ marginTop: 6 }}>{APPS[app].note}</p>
       <div className="myai-actions" style={{ marginTop: 10, flexWrap: 'wrap' }}>
         <button className="myai-button myai-primary" onClick={make} disabled={busy}>{busy ? '만드는 중…' : url ? '새 주소 만들기' : '연결 주소 만들기'}</button>
         {url && <><code className="myai-inset" style={{ padding: '8px 12px', fontSize: 12, wordBreak: 'break-all', flex: 1, minWidth: 220 }}>{url}</code>
@@ -39,7 +49,6 @@ export function ClaudeConnect() {
       {note && <p className="myai-note" style={{ marginTop: 8 }}>{note}</p>}
       {tokens.length > 0 && <ul className="myai-list" style={{ marginTop: 10 }}>{tokens.map(k => <li key={k.id}><small>{new Date(k.created_at).toLocaleDateString('ko-KR')}</small>연결 주소 · {k.revoked_at ? '해지됨' : k.last_used_at ? `마지막 사용 ${new Date(k.last_used_at).toLocaleDateString('ko-KR')}` : '아직 사용 안 함'}
         {!k.revoked_at && <button className="myai-button" style={{ marginLeft: 'auto' }} onClick={() => revoke(k.id)}>해지</button>}</li>)}</ul>}
-      <p className="x-src" style={{ marginTop: 8 }}>ChatGPT는 개발자 모드에서 연결할 수 있지만, 개인 요금제는 읽기 전용일 수 있어요.</p>
     </article>
   );
 }
