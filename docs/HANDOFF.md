@@ -1,5 +1,7 @@
 # ChatGPT → Claude Code 작업 지시서 (복사해서 채우기)
 
+> 남은 작업은 `docs/tasks/README.md`에 카드로 나눠 두었다. ChatGPT에는 공통 규칙 + 카드 1장만 보낸다.
+
 ```
 [화면] 예: 메인 대시보드(모바일)
 [시안] design/ref/파일명 (첨부)
