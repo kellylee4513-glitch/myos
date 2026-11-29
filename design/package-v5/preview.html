@@ -15,7 +15,7 @@
     <a href="#memory" data-nav="memory"><span class="myai-icon">◎</span><span>사업 기억<small>브랜드·말투·상품</small></span><span class="myai-pill myai-count">72%</span></a>
     <a href="#approval"><span class="myai-icon">✓</span><span>승인함<small>내가 확인할 것</small></span><span class="myai-count">2</span></a>
     <p class="myai-section-label">내 사업 공간</p>
-    <a href="#workplace"><span class="myai-icon myai-blue">▣</span><span>My Workplace<small>오늘의 작업대</small></span></a>
+    <a href="#workplacep" data-nav="workplacep"><span class="myai-icon myai-blue">▣</span><span>My Workplace<small>오늘의 작업대</small></span></a>
     <a href="#skillsp" data-nav="skillsp"><span class="myai-icon myai-rose">✦</span><span>My Skills<small>내가 쓰는 무기</small></span></a>
     <a href="#growthp" data-nav="growthp"><span class="myai-icon myai-mint">↗</span><span>My Growth<small>내 사업 분석</small></span></a>
     <p class="myai-section-label">발견</p>
@@ -48,7 +48,7 @@
       </article>
     </div>
     <div class="myai-cards">
-      <article id="workplace" class="myai-glass x-wp"><div class="myai-head"><span class="myai-icon myai-blue">▣</span><h2>My Workplace</h2><span class="x-tag">오늘의 작업대</span></div><ul class="myai-list"><li><small>완료</small>릴스 ‘퇴근 후 1시간’ 제작</li><li><small>지금</small>블로그 ‘출제 비중’ 승인 대기</li><li><small>목 21시</small>인스타 릴스 예약 발행</li></ul><button class="myai-button" data-info="작업대">작업대 열기 →</button></article>
+      <article id="workplace" class="myai-glass x-wp"><div class="myai-head"><span class="myai-icon myai-blue">▣</span><h2>My Workplace</h2><span class="x-tag">오늘의 작업대</span></div><ul class="myai-list"><li><small>완료</small>릴스 ‘퇴근 후 1시간’ 제작</li><li><small>지금</small>블로그 ‘출제 비중’ 승인 대기</li><li><small>목 21시</small>인스타 릴스 예약 발행</li></ul><button class="myai-button" data-go="workplacep">작업대 열기 →</button></article>
       <article id="skills" class="myai-glass x-sk"><div class="myai-head"><span class="myai-icon myai-rose">✦</span><h2>My Skills</h2><span class="x-tag">내가 쓰는 무기</span></div><div class="myai-tiles"><button data-info="블로그 글">블로그 글</button><button data-info="릴스 기획">릴스 기획</button><button data-info="릴스 영상">릴스 영상</button><button data-info="판매용 PDF">판매용 PDF</button><button data-info="인스타 운영">인스타 운영</button><a href="#explore">+ 무기 추가</a></div></article>
       <article id="growth" class="myai-glass x-gr"><div class="myai-head"><span class="myai-icon myai-mint">↗</span><h2>My Growth</h2><span class="x-tag">내 사업 분석</span></div><p class="myai-score"><strong>62</strong> <small>진단 점수 / 100</small></p><ul class="myai-list"><li>블로그 검색 노출 약함 <span class="myai-pill">3/10</span></li><li>이번 달 매출 1,248,000원 <span class="myai-pill myai-mint">▲ 12%</span></li></ul></article>
     </div>
@@ -94,9 +94,46 @@
         </div></article>
     </div>
   </section>
+  <section id="workplacep" class="myai-page" hidden>
+    <header class="myai-welcome"><h1>My Workplace</h1><p>무기로 만들고 · 승인하고 · 발행하는 오늘의 작업대예요.</p></header>
+    <div class="w-strip">
+      <div><small>오늘 할 일</small><b>3</b></div><div><small>승인 대기</small><b style="color:#bf9bff">2</b></div><div><small>이번 주 예약</small><b>4</b></div><div><small>이번 주 완료</small><b style="color:#7fe6bf">7</b></div>
+    </div>
+    <article class="myai-glass" style="margin-top:12px"><div class="myai-head"><span class="myai-icon myai-blue">⇄</span><h2>진행 중인 작업 · 투운사 PDF 홍보 주간</h2><small style="margin-left:auto">5단계 중 3단계</small></div>
+      <div class="w-flow">
+        <div class="d"><i>✓</i><b>진단</b><small>Growth · 영상 부족</small></div><em></em>
+        <div class="d"><i>✓</i><b>기획</b><small>릴스 기획 스킬</small></div><em></em>
+        <div class="n"><i>●</i><b>만들기</b><small>블로그 글 · 릴스 영상</small></div><em class="o"></em>
+        <div><i>4</i><b>승인</b><small>승인함 2건</small></div><em class="o"></em>
+        <div><i>5</i><b>발행</b><small>인스타 · 블로그</small></div>
+      </div></article>
+    <div class="x-grid">
+      <article class="myai-glass x-7"><div class="myai-head"><span class="myai-icon myai-blue">☰</span><h2>오늘 할 일</h2><small style="margin-left:auto">무기와 연결됨</small></div>
+        <div class="w-task done"><span class="ck">✓</span><div><b>릴스 "퇴근 후 1시간" 만들기</b><small>✦ 릴스 영상 · 완료 09:40</small></div><span class="myai-pill">완료</span></div>
+        <div class="w-task now"><span class="ck"></span><div><b>블로그 "투운사 출제 비중" 확인</b><small>✎ 네이버 블로그 글 · 금 09:00 발행 예정</small></div><button class="myai-button myai-primary">승인 · 발행</button></div>
+        <div class="w-task"><span class="ck"></span><div><b>구매자 후기 요청 DM 12명</b><small>✉ 고객 DM · 거절하면 사유가 AI에게 전달돼요</small></div><button class="myai-button">확인하기</button></div>
+        <div class="w-task"><span class="ck"></span><div><b>상세페이지 첫 화면 이미지</b><small>◇ AI 탐색 추천 · 미리캔버스</small></div><button class="myai-button">만들기</button></div>
+      </article>
+      <article class="myai-glass x-5"><div class="myai-head"><span class="myai-icon myai-blue">▦</span><h2>이번 주 발행 예약</h2><small style="margin-left:auto">11월 4주</small></div>
+        <div class="w-cal"><span>월</span><span>화</span><span>수</span><span class="t">목</span><span>금</span><span>토</span><span>일</span>
+          <div></div><div><p class="ig">릴스</p></div><div></div><div class="t"><p class="ig">릴스 21:00</p></div><div><p class="bl">블로그 09:00</p></div><div><p class="ig">카드뉴스</p></div><div></div></div>
+        <div class="w-legend"><span><i class="ig"></i>인스타</span><span><i class="bl"></i>네이버 블로그</span><span style="margin-left:auto">Uplika로 자동 발행</span></div>
+      </article>
+      <article class="myai-glass x-12"><div class="myai-head"><span class="myai-icon myai-blue">⇢</span><h2>자동 운영 흐름</h2><small style="margin-left:auto">반복 실행 · 위험한 단계는 항상 승인</small></div>
+        <div class="w-auto"><div><b>매주 월 07:00</b><small>Growth 진단 → 약한 점 3개</small></div><span>→</span><div><b>제안</b><small>이번 주 할 일 3개 자동 생성</small></div><span>→</span><div><b>만들기</b><small>My Skills 무기로 초안</small></div><span>→</span><div class="lock"><b>🔒 승인</b><small>게시 · 발송은 내가 확인</small></div><span>→</span><div><b>발행 · 성과</b><small>48시간 후 성과 점검</small></div></div></article>
+    </div>
+  </section>
   <section id="skillsp" class="myai-page" hidden>
-    <header class="myai-welcome"><h1>My Skills</h1><p>빈칸만 채우면 사업 기억이 자동으로 들어가요.</p></header>
-    <div class="myai-filters"><button aria-pressed="true">네이버 블로그 글</button><button aria-pressed="false">릴스 기획</button><button aria-pressed="false">릴스 영상</button><button aria-pressed="false">판매용 PDF</button><button aria-pressed="false">인스타 운영</button><button aria-pressed="false">+ 무기 추가</button></div>
+    <header class="myai-welcome"><h1>My Skills</h1><p>내가 쓰는 무기예요. 빈칸만 채우면 사업 기억이 자동으로 들어가고, 승인한 피드백으로 점점 나아져요.</p></header>
+    <div class="k-row">
+      <article class="k-card on"><span class="myai-icon myai-rose">✎</span><b>네이버 블로그 글</b><small>검색 유입 → PDF</small><div class="k-meta"><span>만족도 87%</span><span>v4</span></div></article>
+      <article class="k-card"><span class="myai-icon myai-rose">✦</span><b>릴스 기획</b><small>한 줄 → 3막 콘티</small><div class="k-meta"><span>만족도 82%</span><span>v3</span></div></article>
+      <article class="k-card"><span class="myai-icon myai-rose">▶</span><b>릴스 영상</b><small>캐릭터 · 효과음</small><div class="k-meta"><span>학습 중</span><span>v2</span></div></article>
+      <article class="k-card"><span class="myai-icon myai-rose">▤</span><b>판매용 PDF</b><small>디자인 · 오류 검수</small><div class="k-meta"><span>만족도 91%</span><span>v5</span></div></article>
+      <article class="k-card"><span class="myai-icon myai-rose">◎</span><b>인스타 운영</b><small>게시 · 성장 점검</small><div class="k-meta"><span>개선 필요</span><span>v1</span></div></article>
+      <article class="k-card add"><b>＋ 무기 추가</b><small>AI 탐색에서 · 내 방법으로</small></article>
+    </div>
+    
     <article class="myai-glass" style="margin-top:12px"><div class="myai-head"><span class="myai-icon myai-rose">✎</span><h2>네이버 블로그 글 · 폼으로 실행</h2><span class="myai-pill" style="margin-left:auto">사업 기억 적용 · 브랜드 · 말투 · 책 규칙</span></div>
       <div class="x-fields"><div class="x-field"><label>시험 · 상품</label><div>투자자산운용사 · 요약 PDF</div></div><div class="x-field"><label>검색 키워드 (Growth 진단 추천)</label><div>투운사 출제 비중</div></div><div class="x-field"><label>글 목적</label><div>검색 유입 → PDF 안내</div></div></div>
       <div class="x-steps"><div class="d"><i>✓</i>키워드 진단</div><div class="d"><i>✓</i>제목 3안</div><div class="n"><i>●</i>본문 작성 중</div><div><i></i>승인</div><div><i></i>블로그 발행</div></div></article>
@@ -104,6 +141,13 @@
       <div class="x-cmp" style="margin-top:8px"><div class="myai-inset"><strong>기존 결과</strong><p>시험 2주 전, 공부가 손에 안 잡히나요?</p><p>투운사 3과목을 한 장씩 정리하는 방법을 알려드릴게요.</p><p class="x-strike">지금 바로 요약 PDF를 구매하면 오늘만 30% 할인!</p><p class="x-strike">👉 지금 바로 구매하기!</p></div>
       <div class="myai-inset" style="border-color:#7a5bb0"><strong>승인 후 예시</strong><p>시험 2주 전, 공부가 손에 안 잡히나요?</p><p>투운사 3과목을 한 장씩 정리하는 방법을 알려드릴게요.</p><p>과목별로 핵심만 남기면 복습 시간이 절반으로 줄어요.</p><p class="x-last">정리 노트는 프로필 링크의 요약 PDF에 담아 두었어요.</p></div></div>
       <div class="myai-actions" style="margin-top:12px;justify-content:flex-end"><span class="x-src">적용 범위 · 이 스킬 · 다음 실행부터 · v4로 기록</span><button class="myai-button">보류</button><button class="myai-button myai-primary">✓ 승인하고 적용</button></div></article>
+  <div class="x-grid">
+      <article class="myai-glass x-6"><div class="myai-head"><span class="myai-icon myai-rose">☰</span><h2>적용 중인 규칙 · 네이버 블로그 글</h2><small style="margin-left:auto">5개</small></div>
+        <div class="x-row"><span>1</span><span>제목은 검색 키워드로 시작</span></div><div class="x-row"><span>2</span><span>첫 문장은 질문으로</span></div><div class="x-row"><span>3</span><span>책 내용 고정 · 수치 바꾸지 않기 🔒</span></div><div class="x-row"><span>4</span><span>사진 위치 3곳 표시</span></div><div class="x-row"><span>5</span><span style="color:#bf9bff">구매 안내는 마지막 한 줄에만 (승인 대기)</span></div></article>
+      <article class="myai-glass x-6"><div class="myai-head"><span class="myai-icon myai-rose">↗</span><h2>버전 기록 · 만족도</h2><small style="margin-left:auto">실행 23회</small></div>
+        <div class="k-bars"><div><i style="height:48%"></i><small>v1</small></div><div><i style="height:62%"></i><small>v2</small></div><div><i style="height:74%"></i><small>v3</small></div><div><i style="height:87%"></i><small>v4</small></div><div class="next"><i style="height:93%"></i><small>v5 예상</small></div></div>
+        <p class="x-src" style="margin-top:8px">승인한 규칙이 쌓일수록 만족도가 올라가요 · 결과는 My Growth에서 확인</p></article>
+    </div>
   </section>
   <section id="growthp" class="myai-page" hidden>
     <header class="myai-welcome"><h1>My Growth</h1><p>내 사업을 무료로 진단하고, 무엇이 실제로 팔렸는지 확인해요.</p></header>

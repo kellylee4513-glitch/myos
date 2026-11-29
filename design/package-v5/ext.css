@@ -88,3 +88,22 @@
 .a-rail .a-card .th{height:140px}
 .a-nav{position:absolute;top:58px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #57466e;background:#140f1ee6;color:#fff;font-size:20px;box-shadow:0 6px 18px #0008}
 .a-nav.l{left:-14px}.a-nav.r{right:-14px}
+
+.w-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.w-strip>div{padding:12px 14px;border-radius:14px;border:1px solid #2f2640;background:#0d0b14;display:flex;justify-content:space-between;align-items:baseline}.w-strip small{font-size:12px}.w-strip b{font-size:24px}
+.w-flow{display:flex;align-items:center;gap:8px;margin-top:10px}.w-flow>div{flex:1;padding:12px;border-radius:14px;border:1px solid #2f2640;background:#0c0a12;display:grid;gap:3px;color:#8f82a5}.w-flow b{font-size:13.5px;color:#cfc4e2}.w-flow small{font-size:11px}
+.w-flow i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;border:1.5px solid #4a3d66;margin-bottom:4px}
+.w-flow .d i{background:#6a8fe8;border-color:#a8c0ff;color:#08101f}.w-flow .d b{color:#f4f0fb}.w-flow .n{border-color:#8fa9e8;box-shadow:0 0 14px #6d95ff44}.w-flow .n i{border-color:#a8c0ff;color:#a8c0ff}.w-flow .n b{color:#fff}
+.w-flow em{width:22px;height:2px;background:#6a8fe8;flex:none}.w-flow em.o{background:repeating-linear-gradient(90deg,#4a3d66 0 4px,transparent 4px 8px)}
+.w-task{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #ffffff10}.w-task:first-of-type{border-top:0}.w-task b{font-size:13px;display:block}.w-task small{font-size:11px}
+.w-task .ck{width:20px;height:20px;border-radius:6px;border:1.5px solid #5a4b77;display:grid;place-items:center;font-size:11px}.w-task.done .ck{background:#6a8fe8;border-color:#a8c0ff;color:#08101f}.w-task.done b{color:#8f82a5;text-decoration:line-through}
+.w-task.now{margin:0 -8px;padding:11px 8px;border-radius:12px;background:#6d95ff12;border:1px solid #6d95ff44}
+.w-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.w-cal>span{text-align:center;font-size:11px;color:var(--myai-muted)}.w-cal>span.t{color:#a8c0ff;font-weight:700}
+.w-cal>div{min-height:92px;border-radius:10px;border:1px solid #2a2236;background:#0c0a12;padding:4px;display:grid;align-content:start;gap:4px}.w-cal>div.t{border-color:#6a8fe8}
+.w-cal p{font-size:10px;padding:3px 4px;border-radius:5px;line-height:1.3}.w-cal p.ig{background:#bf9bff26;color:#e3d3ff}.w-cal p.bl{background:#4fd6a024;color:#9de8c8}
+.w-legend{display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--myai-muted);align-items:center}.w-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.w-legend i.ig{background:#bf9bff}.w-legend i.bl{background:#4fd6a0}
+.w-auto{display:flex;align-items:center;gap:8px;margin-top:8px}.w-auto>div{flex:1;padding:11px;border-radius:12px;border:1px solid #2f2640;background:#0c0a12;display:grid;gap:2px}.w-auto b{font-size:12.5px}.w-auto small{font-size:11px}.w-auto>span{color:#6f6488}.w-auto .lock{border-color:#6e5733}
+.k-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.k-card{padding:13px;border-radius:15px;border:1px solid #2f2640;background:linear-gradient(160deg,#16121f,#0d0b14);display:grid;gap:5px;align-content:start}
+.k-card b{font-size:13px}.k-card small{font-size:11px}.k-meta{display:flex;justify-content:space-between;font-size:10.5px;color:#a99bbd;margin-top:4px}
+.k-card.on{border-color:#c98aa0;box-shadow:inset 0 1px #ffd0de22,0 0 18px #ff6f8e26}.k-card.add{place-content:center;text-align:center;border-style:dashed;color:#e7a9bb}
+.k-bars{display:flex;gap:12px;align-items:flex-end;height:130px;margin-top:10px}.k-bars>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.k-bars i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(#e59bb0,#6a2c46)}.k-bars .next i{background:repeating-linear-gradient(135deg,#e59bb055 0 6px,transparent 6px 12px);border:1px dashed #e59bb0}.k-bars small{font-size:10.5px}
