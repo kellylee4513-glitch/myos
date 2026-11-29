@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { SKILLS } from '../../lib/ai/skills';
 import * as repo from '../../lib/repo';
+import { apiFetch } from '../../lib/api';
 import type { PostedKind, RuleCandidate, SkillRule, SkillRun, SkillRunResult } from '../../lib/types';
 
 const ICON: Record<string, string> = { blog: '✎', reels: '✦', 'review-dm': '✉' };
@@ -15,7 +16,7 @@ const DEFAULTS: Record<string, Record<string, string>> = {
 const notify = () => window.dispatchEvent(new Event('myai:data'));
 
 async function post<T>(url: string, body: unknown): Promise<T> {
-  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const r = await apiFetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json();
   if (!r.ok) throw new Error(j?.error?.message ?? '잠시 후 다시 시도해 주세요.');
   return j as T;

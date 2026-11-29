@@ -19,7 +19,7 @@ export default function LoginPage() {
     const next = new URLSearchParams(window.location.search).get('next') ?? '/';
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
+      options: { redirectTo: process.env.NEXT_PUBLIC_API_BASE ? `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/` : `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
     });
     if (error) {
       setError('로그인을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.');

@@ -32,6 +32,9 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules"
+    ".pages-build",
+    "edge/dist",
+    "node_modules",
+    "out-pages"
   ]
 }

@@ -1,6 +1,7 @@
 'use client';
 // 설정 → "내 AI에 MYAI 연결" (원격 MCP 커넥터). 사용자의 Claude·ChatGPT 등 구독으로 MYAI 스킬을 실행한다. 주소 하나를 모든 앱에 쓴다.
 import { useEffect, useState } from 'react';
+import { apiFetch } from '../../lib/api';
 
 type App = 'claude' | 'chatgpt' | 'other';
 const APPS: Record<App, { name: string; steps: string[]; note: string }> = {
@@ -18,13 +19,13 @@ export function ClaudeConnect() {
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [tokens, setTokens] = useState<Tok[]>([]);
-  const loadTokens = () => fetch('/api/mcp-token').then(r => r.json()).then(j => setTokens(j.tokens ?? [])).catch(() => {});
+  const loadTokens = () => apiFetch('/api/mcp-token').then(r => r.json()).then(j => setTokens(j.tokens ?? [])).catch(() => {});
   useEffect(() => { loadTokens(); }, []);
-  const revoke = async (id: string) => { await fetch('/api/mcp-token?id=' + id, { method: 'DELETE' }); loadTokens(); };
+  const revoke = async (id: string) => { await apiFetch('/api/mcp-token?id=' + id, { method: 'DELETE' }); loadTokens(); };
   const make = async () => {
     setBusy(true); setNote('');
     try {
-      const r = await fetch('/api/mcp-token', { method: 'POST' });
+      const r = await apiFetch('/api/mcp-token', { method: 'POST' });
       const j = await r.json();
       if (!r.ok) throw new Error(j?.error?.message ?? '잠시 후 다시 시도해 주세요.');
       setUrl(j.url); loadTokens(); setNote(j.demo ? j.message : '이 주소는 지금 한 번만 보여요. 잃어버리면 새로 만들면 돼요.');
