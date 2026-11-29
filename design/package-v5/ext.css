@@ -124,3 +124,20 @@
 .nd{position:absolute;width:22.5%;padding:10px 12px;border-radius:12px;border:1px solid #4a3a55;background:linear-gradient(145deg,#241a2b,#120d16);display:grid;gap:2px}
 .nd b{font-size:12.5px}.nd small{font-size:10.5px}.nd.on{border-color:#e59bb0;box-shadow:0 0 16px #ff6f8e33}
 .w-stage{height:330px}.n-canvas svg{z-index:0}.n-canvas .nd{z-index:1}.n-canvas path{stroke-width:2.5}
+
+/* 다듬기 */
+.w-strip>div{align-items:center;padding:14px 16px}.w-strip span{display:grid;gap:2px}.w-strip em{font-style:normal;font-size:11px;color:#7f7395}.w-strip b{font-size:28px;font-weight:700}
+.w-strip .hl{border-color:#5d4881;background:linear-gradient(160deg,#21173a,#0d0b14);box-shadow:inset 0 1px #e1d2ff22}
+.w-cal>div{min-height:70px}.w-cal p{display:grid;gap:1px;font-size:10px;padding:5px}.w-cal p b{font-size:10.5px;font-weight:700}
+.w-task .myai-button{min-width:88px;justify-content:center}
+.ag .cd{min-height:62px}
+.k-card{min-height:136px}.k-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n-canvas{height:200px}
+.k-rules{list-style:none;padding:0;margin:8px 0 0;counter-reset:r;display:grid;gap:0}
+.k-rules li{counter-increment:r;display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #ffffff10;font-size:13px}.k-rules li:first-child{border-top:0}
+.k-rules li::before{content:counter(r);width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;background:#ff6f8e1f;color:#ef9fb3}
+.k-rules small{font-size:10.5px;color:#8f82a5}.k-rules li.wait span{color:#cdb2ff}.k-rules li.wait::before{background:#7b45f033;color:#cdb2ff}.k-rules li.wait small{color:#cdb2ff;border:1px solid #5d4881;padding:1px 7px;border-radius:99px}
+.k-bars>div{position:relative}.k-bars em{font-style:normal;font-size:11px;color:#efc6d3;font-weight:600}.k-bars .next em{color:#a99bbd}
+.k-fb{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11.5px;color:#8f82a5}.k-fb em{font-style:normal;padding:3px 9px;border-radius:99px;background:#ffffff0d;color:#d6cfe2}.k-fb b{padding:3px 9px;border-radius:99px;background:#7b45f026;border:1px solid #5d4881;color:#e3d3ff;font-weight:500}
+.myai-welcome h1{letter-spacing:-.03em}
+.w-cal{gap:4px}.w-cal p{word-break:keep-all;white-space:nowrap;font-size:9.5px;padding:4px 3px;text-align:center}.w-cal p b{font-size:10px}.w-cal>div{padding:3px}
