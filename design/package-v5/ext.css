@@ -345,3 +345,13 @@
 @media(max-width:700px){.o-card>.myai-head{flex-wrap:wrap}.g-tog button{white-space:nowrap}.g-bus:before{display:none}.g-bus{margin:0 50%;width:2px;height:16px;border:0;background:#6d4fa3}.g-bus.up{display:none}.g-node.lib{margin-top:12px}}
 .myai-bottom a{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}.myai-bottom .myai-count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:10.5px;display:inline-grid;place-items:center;background:#854ded;color:#fff}
 .x-run{flex-wrap:wrap}
+/* v21 사무실 기본 + 대표실 흐름 (비서실 바 위, 자료실 바 아래) */
+.o-band{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:10px 14px;border-radius:14px;border:1px solid #2f2640;background:#0d0b14;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.o-band b{font-size:14px;white-space:nowrap}.o-band span{font-size:12px;color:#a99bbd;min-width:0}.o-band .g-st{margin-left:auto}
+.o-band.sec{border-color:#5d4881;background:linear-gradient(90deg,#21173a,#100d18)}.o-band.sec img{width:30px;height:30px;filter:drop-shadow(0 0 8px #a77aff)}
+.o-band.lib{border-style:dashed;border-color:#3a3150}.o-band .low{font-style:normal;color:#f0b45e}
+.o-band[aria-pressed=true]{outline:2px solid #e1d2ff;outline-offset:2px}
+.o-room.ceo .o-lab{border-color:#c9a05a;background:linear-gradient(160deg,#2a2030f0,#141019f0);box-shadow:0 0 26px #f0b45e44,inset 0 1px #ffe3b622}
+.o-room.ceo .o-nm{color:#f6cf8e}
+@media(max-width:700px){.o-band{flex-wrap:wrap}.o-band .g-st{margin-left:0}.o-scene .o-room.ceo{order:-1;grid-column:1/-1}}
+@media(max-width:700px){.o-band{flex-wrap:nowrap;padding:8px 12px}.o-band.sec span{display:none}.o-band.lib span{font-size:11px}.o-band.sec img{width:24px;height:24px}.o-band .g-st{margin-left:auto}}

@@ -78,3 +78,15 @@ test('내 AI로 쓰기: 지시문 복사 → 새 탭 → 결과 붙여 넣어 �
   await expect(page.getByText('이번 결과')).toBeVisible();
   await expect(page.getByText('시험 2주 전, 어디부터 볼까요?')).toBeVisible();
 });
+
+test('Workplace 첫 화면은 사무실 그림 + 대표실, 두 번 누르면 승인함', async ({ page }) => {
+  await page.goto('/workplace');
+  await expect(page.locator('.o-scene')).toBeVisible();
+  const ceo = page.locator('.o-room.ceo');
+  await expect(ceo).toContainText('대표실');
+  await expect(page.locator('#o-title')).toHaveText('대표실 · 2건 대기');
+  await page.locator('.o-band.sec').click();
+  await expect(page.locator('#o-title')).toHaveText('비서실 · 보고 3건');
+  await ceo.click(); await ceo.click();
+  await expect(page).toHaveURL(/\/approval/);
+});
