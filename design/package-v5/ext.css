@@ -29,3 +29,25 @@
 .myai-sidebar nav a[aria-current=page] .myai-icon{background:linear-gradient(135deg,#a476ff,#6a33e0);color:#fff;box-shadow:0 0 10px #8d4fff99}
 .myai-sidebar nav .myai-count{margin-left:auto;display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#7b45f0;border:0;color:#fff;font-size:10.5px;font-weight:700;box-shadow:0 0 8px #8d4fff99}
 .myai-shell{grid-template-columns:224px minmax(0,1fr) 280px}
+/* AI 탐색: 프리셋 갤러리형 */
+.g-create{display:grid;gap:10px;padding:14px;border-radius:20px;border:1px solid #57466e;background:linear-gradient(110deg,#251a36,#100d17 70%);box-shadow:inset 0 1px #e4c9ff33,0 0 30px #854ded22}
+.g-create .row{display:flex;align-items:center;gap:10px}
+.g-up{width:54px;height:54px;border-radius:14px;flex:none;display:grid;place-items:center;border:1px dashed #8a6bbf;color:#cdb2ff;font-size:20px;background:#0c0a12}
+.g-in{flex:1;font-size:15px;color:#cfc2e4}.g-in small{display:block;font-size:11.5px;margin-top:3px}
+.g-go{padding:12px 22px;border-radius:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#a476ff,#6a33e0);box-shadow:inset 0 1px #ffffff55,0 0 20px #9659ff80;white-space:nowrap}
+.g-opts{display:flex;gap:6px;flex-wrap:wrap}.g-opts span{font-size:11.5px;padding:5px 10px;border-radius:9px;border:1px solid #3a2f4d;background:#0c0a12;color:#d9c6ff}
+.g-tabs{display:flex;gap:18px;margin:18px 2px 12px;border-bottom:1px solid #ffffff12}.g-tabs span{padding:0 0 10px;font-size:13.5px;color:var(--myai-muted)}.g-tabs .on{color:#fff;border-bottom:2px solid #bf9bff;font-weight:600}
+.g-hero{position:relative;height:250px;border-radius:20px;overflow:hidden;border:1px solid #3a2f4d;background:radial-gradient(ellipse 60% 90% at 72% 50%,#7b45f066,transparent 70%),linear-gradient(120deg,#120d1d,#07060a)}
+.g-hero img.c{position:absolute;right:8%;top:-8%;height:120%;filter:drop-shadow(0 0 30px #8d4fff)}
+.g-hero img.s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:screen}
+.g-hero .txt{position:absolute;left:28px;bottom:26px;display:grid;gap:8px;max-width:48%}
+.g-hero h2{font-size:30px;letter-spacing:-.02em;line-height:1.15}.g-hero p{color:#d2cbdf;font-size:13px}
+.g-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.04em}
+.g-hot{background:#ff5d7a;color:#fff}.g-new{background:#4fd6a0;color:#06231a}.g-mine{background:#bf9bff;color:#1a0b38}
+.g-dots{position:absolute;right:20px;bottom:18px;display:flex;gap:5px}.g-dots i{width:7px;height:7px;border-radius:4px;background:#ffffff40}.g-dots i:first-child{width:20px;background:#fff}
+.g-grid{columns:4;column-gap:12px;margin-top:14px}
+.g-card{break-inside:avoid;margin-bottom:12px;border-radius:16px;overflow:hidden;border:1px solid #2f2640;background:#0d0b14;position:relative}
+.g-th{position:relative;overflow:hidden}.g-th img{position:absolute}
+.g-th .cap{position:absolute;left:10px;bottom:10px;right:10px;font-size:12px;font-weight:700;line-height:1.35;text-shadow:0 2px 8px #000}
+.g-th .b{position:absolute;left:10px;top:10px}.g-th .play{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0008;border:1px solid #ffffff40;font-size:10px}
+.g-meta{padding:10px 12px;display:grid;gap:4px}.g-meta b{font-size:13px}.g-meta small{font-size:11px;display:flex;justify-content:space-between}
