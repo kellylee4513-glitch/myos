@@ -17,12 +17,15 @@
 .x-big{font:600 52px/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--myai-mint)}
 .x-issue{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:12px;border-radius:12px;border:1px solid #2f2640;background:#0c0a12;margin-top:8px}.x-issue .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:#3a2d16;color:#f4c171}.x-issue b{font-size:13px;display:block}.x-issue small{font-size:11.5px}
 .x-src{font-size:11px;color:var(--myai-muted)}
-/* 버튼 규칙 (Claude 시안 스타일) */
-.myai-premium .myai-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 16px;border-radius:999px;border:1px solid #8a63d2;background:#110c1ccc;color:#e3d3ff;font-size:12.5px;font-weight:500;box-shadow:inset 0 0 10px #9664ff1f,0 0 10px #9664ff1f}
-.myai-premium .myai-button.myai-primary{background:linear-gradient(135deg,#a476ff,#6a33e0);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 #ffffff55,0 0 18px #9659ff80}
-.myai-premium .x-wp .myai-button.myai-primary{background:#6d95ff;color:#08101f;box-shadow:0 0 16px #6d95ff80}
-.myai-premium .x-sk .myai-button.myai-primary{background:#ff6f8e;color:#22070e;box-shadow:0 0 16px #ff6f8e80}
-.myai-premium .x-gr .myai-button.myai-primary{background:#4fd6a0;color:#06231a;box-shadow:0 0 16px #4fd6a080}
-.x-tagc{font-size:10.5px;padding:2px 9px;border-radius:99px;margin-left:auto;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
-.x-wp{--c:#6d95ff}.x-sk{--c:#ff6f8e}.x-gr{--c:#4fd6a0}
-.x-wp,.x-sk,.x-gr{border-top:2px solid var(--c)!important}
+/* 왼쪽 메뉴 정렬 (Claude 시안 스타일) */
+.myai-sidebar{padding:22px 12px 16px}
+.myai-sidebar .myai-section-label{padding:18px 10px 6px;font-size:10.5px;letter-spacing:.12em;color:#7f7395;font-weight:600}
+.myai-sidebar nav :is(a,button){gap:11px;padding:9px 10px;margin-bottom:2px;border-radius:12px;align-items:center}
+.myai-sidebar nav .myai-icon{width:30px;height:30px;border-radius:9px;background:#1a1426;color:#cdb2ff;font-size:14px}
+.myai-sidebar nav .myai-icon.myai-blue{background:#6d95ff22;color:#8fb0ff}.myai-sidebar nav .myai-icon.myai-rose{background:#ff6f8e22;color:#ff8fa8}.myai-sidebar nav .myai-icon.myai-mint{background:#4fd6a022;color:#6fe0b4}
+.myai-sidebar nav :is(a,button)>span:nth-child(2){display:block;font-size:13.5px;font-weight:600;color:#ece7f7;line-height:1.3;min-width:0}
+.myai-sidebar nav :is(a,button) small{font-size:10.5px;color:#8f82a5;font-weight:400;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.myai-sidebar nav a[aria-current=page]{background:linear-gradient(100deg,#38245c,#1b132c);border-color:#5d4881}
+.myai-sidebar nav a[aria-current=page] .myai-icon{background:linear-gradient(135deg,#a476ff,#6a33e0);color:#fff;box-shadow:0 0 10px #8d4fff99}
+.myai-sidebar nav .myai-count{margin-left:auto;display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#7b45f0;border:0;color:#fff;font-size:10.5px;font-weight:700;box-shadow:0 0 8px #8d4fff99}
+.myai-shell{grid-template-columns:224px minmax(0,1fr) 280px}
