@@ -28,3 +28,8 @@
 - 주소가 곧 열쇠다. 유출되면 새 주소를 만들고 이전 것은 해지(revoked_at)한다. (해지 버튼은 다음 작업)
 - 규칙은 커넥터에서 바로 바뀌지 않는다. 항상 대표님 승인 후 반영.
 - 다음 단계: 주소 토큰 대신 OAuth 로그인(Claude가 지원)으로 바꾸기.
+
+## 배포 (GitHub Pages + Supabase)
+- 화면: https://kellylee4513-glitch.github.io/myos/ (gh-pages 브랜치, `.github/workflows/pages.yml`이 push마다 자동 배포)
+- 서버: Supabase Edge Function `api` (https://iamtsstikiorzyyuvzfd.supabase.co/functions/v1/api) — 스킬 실행·피드백, 연결 주소 발급, MCP
+- 데모 연결 주소: https://iamtsstikiorzyyuvzfd.supabase.co/functions/v1/api/mcp/demo

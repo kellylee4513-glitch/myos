@@ -1,0 +1,32 @@
+# v2 앱을 GitHub Pages(gh-pages 브랜치)로 자동 배포. 서버 기능은 Supabase Edge Function "api".
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [claude/myai-os-plan]
+    paths: ['v2/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: v2 } }
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://iamtsstikiorzyyuvzfd.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_48tShQQZDXRMU_B1jbDfGQ_7MzzdI2w
+      NEXT_PUBLIC_BASE_PATH: /myos
+      NEXT_PUBLIC_API_BASE: https://iamtsstikiorzyyuvzfd.supabase.co/functions/v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: v2/package-lock.json }
+      - run: npm ci
+      - run: bash scripts/build-pages.sh
+      - name: Push to gh-pages
+        run: |
+          cd out-pages
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
