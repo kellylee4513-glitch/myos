@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './styles/myai-glass.css';
 import './styles/ext.css';
+import './styles/office-w3d.css';
 
 export const metadata: Metadata = {
   title: 'MYAI OS · 내 사업 성장 AI',

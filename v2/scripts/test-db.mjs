@@ -56,4 +56,10 @@ await show('A updates run posted', as(A, `update public.skill_runs set posted='a
 await show('A updates run output (blocked?)', as(A, `update public.skill_runs set output='changed' returning output`));
 await show('service apply_credits -999 (insufficient?)', db.query(`select public.apply_credits('${A}', -999, 'run', 'r2')`));
 
+const slots = ['left1','left2','left3','left4','right1','right2','right3','right4'];
+await show('A insert 8 teams', as(A, `insert into public.workplace_teams(name,slot) select '팀'||s, s from unnest(array['${slots.join("','")}']) s returning slot`));
+await show('A insert 9th team (blocked?)', as(A, `insert into public.workplace_teams(name,slot) values ('아홉','left1')`));
+await show('B sees A teams?', as(B, 'select count(*) from public.workplace_teams').then(r => { if (Number(r.rows[0].count) !== 0) throw new Error('leak'); return r; }));
+await show('B inserts team for A (blocked?)', as(B, `insert into public.workplace_teams(user_id,name,slot) values ('${A}','x','left1')`));
+
 if (failed) { console.log(`\n실패 ${failed}건`); process.exit(1); } else console.log('\nDB 보안 검사 모두 통과');

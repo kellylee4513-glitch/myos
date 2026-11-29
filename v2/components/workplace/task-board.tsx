@@ -40,7 +40,7 @@ export function TaskBoard({ tasks, onUpdate, onAdded }: { tasks: ContentTask[]; 
 
   return (
     <>
-      <h3 className="w-sub">이번 주 일정</h3>
+      <h3 className="w-sub">콘텐츠 보드</h3>
       <div className="t-bar2">
         <div className="t-tabs" role="tablist">
           {(['board', 'list', 'cal'] as const).map(v => <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{{ board: '보드', list: '목록', cal: '캘린더' }[v]}</button>)}

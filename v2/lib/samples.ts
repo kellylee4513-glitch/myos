@@ -1,5 +1,5 @@
 // 샘플 데이터 (투운사 요약 PDF 판매자). 브라우저·서버 모두에서 쓴다.
-import type { BrainItem, ContentTask, CreditInfo, RuleCandidate, Skill, SkillRule } from './types';
+import type { BrainItem, ContentTask, CreditInfo, RuleCandidate, Skill, SkillRule, TeamSlot, WorkplaceTeam } from './types';
 
 const T0 = '2026-11-20T09:00:00.000Z';
 
@@ -46,3 +46,14 @@ export const SAMPLE_TASKS: ContentTask[] = [
 ];
 
 export const SAMPLE_CREDITS: CreditInfo = { balance: 18, total: 30, planId: 'free' };
+
+// Workplace 3D 기본 팀 (zip office-data.js 그대로)
+export const TEAM_LIMIT = 8;
+export const TEAM_SLOTS: TeamSlot[] = ['left1', 'left2', 'right1', 'right2', 'left3', 'right3', 'left4', 'right4'];
+export const SAMPLE_TEAMS: WorkplaceTeam[] = [
+  { id: 'diagnosis', name: '진단팀', app: 'Claude', status: '완료', note: '성과·키워드 진단', slot: 'left1' },
+  { id: 'planning', name: '기획팀', app: 'Claude', status: '완료', note: '투운사 PDF 홍보 콘티', slot: 'left2' },
+  { id: 'production', name: '제작팀', app: 'Higgsfield', status: '작업 중', note: '블로그 초안과 릴스 대본 · 샘플 배정', slot: 'right1' },
+  { id: 'publishing', name: '발행팀', app: 'MYAI', status: '예약 대기', note: '인스타·블로그 발행 예약', slot: 'right2' },
+  { id: 'customer', name: '고객팀', app: 'MYAI', status: '대기', note: '후기 요청 DM 준비', slot: 'left3' },
+];

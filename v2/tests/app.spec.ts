@@ -79,14 +79,28 @@ test('내 AI로 쓰기: 지시문 복사 → 새 탭 → 결과 붙여 넣어 �
   await expect(page.getByText('시험 2주 전, 어디부터 볼까요?')).toBeVisible();
 });
 
-test('Workplace 첫 화면은 사무실 그림 + 대표실, 두 번 누르면 승인함', async ({ page }) => {
+test('Workplace 3D 사무실: 대표실 두 번 → 승인함, 팀 삭제·추가 · 최대 8개', async ({ page }) => {
   await page.goto('/workplace');
-  await expect(page.locator('.o-scene')).toBeVisible();
-  const ceo = page.locator('.o-room.ceo');
-  await expect(ceo).toContainText('대표실');
-  await expect(page.locator('#o-title')).toHaveText('대표실 · 2건 대기');
-  await page.locator('.o-band.sec').click();
-  await expect(page.locator('#o-title')).toHaveText('비서실 · 보고 3건');
+  const rooms = page.locator('#rooms');
+  await expect(rooms).toHaveClass(/office/);
+  await expect(rooms.locator('.room.ceo')).toContainText('2건 대기');
+  await expect(rooms.locator('.room.vacant')).toHaveCount(3);
+  page.on('dialog', d => d.accept());
+  await rooms.locator('.room', { hasText: '고객팀' }).click();
+  await page.getByRole('button', { name: '팀 삭제' }).click();
+  await expect(rooms.locator('.room.vacant')).toHaveCount(4);
+  for (let i = 0; i < 4; i++) {
+    await page.locator('#add').click();
+    await page.getByRole('textbox', { name: '팀 이름' }).fill('새팀' + i);
+    await page.getByRole('dialog', { name: '팀 방 설정' }).getByRole('button', { name: '저장' }).click();
+  }
+  await expect(page.locator('#add')).toBeDisabled();
+  await expect(page.locator('#add')).toHaveText('팀 방 8/8 · 최대');
+  await page.reload();
+  await expect(rooms.locator('.room.vacant')).toHaveCount(0);
+  await page.getByRole('button', { name: '조직도' }).click();
+  await expect(rooms).toHaveClass(/org/);
+  const ceo = rooms.locator('.room.ceo');
   await ceo.click(); await ceo.click();
   await expect(page).toHaveURL(/\/approval/);
 });

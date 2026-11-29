@@ -27,3 +27,9 @@ export type RepoMode = 'supabase' | 'local';
 export type PostedKind = NonNullable<ContentTask['posted']>;
 export interface SkillRun { id: string; skillId: string; inputs: Record<string, string>; output: string; provider: Provider; model?: string; creditsUsed: number; appliedRuleIds: string[]; posted?: PostedKind; createdAt: string }
 export interface CreditInfo { balance: number; total: number; planId: PlanId }
+
+// ── Workplace 3D 사무실 팀 방 (최대 8개, 자리 고정)
+export type TeamApp = 'Claude' | 'Higgsfield' | 'MYAI';
+export type TeamStatus = '대기' | '작업 중' | '완료' | '예약 대기';
+export type TeamSlot = 'left1' | 'left2' | 'left3' | 'left4' | 'right1' | 'right2' | 'right3' | 'right4';
+export interface WorkplaceTeam { id: string; name: string; app: TeamApp; status: TeamStatus; note: string; slot: TeamSlot }

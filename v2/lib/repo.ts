@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabaseBrowser } from './supabase/client';
 import type {
   BrainItem, BrainKind, ContentTask, CreditInfo, PlanId, PostedKind, Provider, RepoMode,
-  RuleCandidate, Skill, SkillRule, SkillRun, SkillRunResult, TaskStatus,
+  RuleCandidate, Skill, SkillRule, SkillRun, SkillRunResult, TaskStatus, WorkplaceTeam,
 } from './types';
 
 const PREFIX = 'myai.v3.';
@@ -16,7 +16,7 @@ const T0 = '2026-11-20T09:00:00.000Z';
 
 // ───────────────────────── 샘플 데이터 (투운사 PDF 판매자)
 export { SAMPLE_BRAIN, SAMPLE_SKILLS, SAMPLE_RULES, SAMPLE_CANDIDATES, SAMPLE_TASKS, SAMPLE_CREDITS } from './samples';
-import { SAMPLE_BRAIN, SAMPLE_SKILLS, SAMPLE_RULES, SAMPLE_CANDIDATES, SAMPLE_TASKS, SAMPLE_CREDITS } from './samples';
+import { SAMPLE_BRAIN, SAMPLE_SKILLS, SAMPLE_RULES, SAMPLE_CANDIDATES, SAMPLE_TASKS, SAMPLE_CREDITS, SAMPLE_TEAMS, TEAM_LIMIT } from './samples';
 
 
 // ───────────────────────── 공통 유틸
@@ -396,4 +396,55 @@ export async function getCredits(): Promise<CreditInfo> {
   const p = prof as { plan_id?: string; plans?: { credits?: number } | { credits?: number }[] | null } | null;
   const plan = Array.isArray(p?.plans) ? p?.plans[0] : p?.plans;
   return { balance: Number(bal ?? 0), total: Number(plan?.credits ?? 30), planId: (p?.plan_id as PlanId) ?? 'free' };
+}
+
+// ───────────────────────── Workplace 팀 방 (최대 8개 · 서버 트리거로도 제한)
+const teamFrom = (r: Row): WorkplaceTeam => ({
+  id: String(r.id), name: String(r.name), app: r.app as WorkplaceTeam['app'], status: r.status as WorkplaceTeam['status'],
+  note: String(r.note ?? ''), slot: r.slot as WorkplaceTeam['slot'],
+});
+
+/** 로그인 사용자의 팀이 하나도 없으면 기본 5팀을 만들어 준다 (처음 한 번) */
+export async function listTeams(): Promise<WorkplaceTeam[]> {
+  const s = await session();
+  if (!s) return readLocal('teams', SAMPLE_TEAMS).slice(0, TEAM_LIMIT);
+  const { data, error } = await s.sb.from('workplace_teams').select('*').order('created_at');
+  fail(error);
+  if (data && data.length) return data.map(teamFrom);
+  const seeded = await s.sb.from('workplace_teams').insert(SAMPLE_TEAMS.map(({ name, app, status, note, slot }) => ({ user_id: s.userId, name, app, status, note, slot }))).select();
+  fail(seeded.error);
+  return (seeded.data ?? []).map(teamFrom);
+}
+
+export async function saveTeam(team: Omit<WorkplaceTeam, 'id'> & { id?: string }): Promise<WorkplaceTeam> {
+  const s = await session();
+  if (!s) {
+    const list = readLocal('teams', SAMPLE_TEAMS);
+    if (team.id) {
+      const next = list.map((t) => (t.id === team.id ? { ...t, ...team, id: t.id } : t));
+      writeLocal('teams', next);
+      return next.find((t) => t.id === team.id)!;
+    }
+    if (list.length >= TEAM_LIMIT) throw new Error('팀 방은 최대 8개예요');
+    const t: WorkplaceTeam = { ...team, id: uid('team') };
+    writeLocal('teams', [...list, t]);
+    return t;
+  }
+  const row = { name: team.name, app: team.app, status: team.status, note: team.note, slot: team.slot };
+  const q = team.id
+    ? s.sb.from('workplace_teams').update(row).eq('id', team.id).select().single()
+    : s.sb.from('workplace_teams').insert({ ...row, user_id: s.userId }).select().single();
+  const { data, error } = await q;
+  fail(error);
+  return teamFrom(data as Row);
+}
+
+export async function deleteTeam(id: string): Promise<void> {
+  const s = await session();
+  if (!s) {
+    writeLocal('teams', readLocal('teams', SAMPLE_TEAMS).filter((t) => t.id !== id));
+    return;
+  }
+  const { error } = await s.sb.from('workplace_teams').delete().eq('id', id);
+  fail(error);
 }
