@@ -8,6 +8,7 @@ import { ideas, memories, prompts, replies, skills, stages, tasks, type View } f
 import { useLocal } from '../lib/use-local';
 import { Action, Panel, TextBar, Trend } from './ui';
 import { SkillsEditor } from './skills';
+import { WorkflowBoard } from './workflow';
 
 const nav = [
   { view:'home', name:'홈', icon:House }, { view:'brain', name:'My Brain', icon:Brain },
@@ -91,7 +92,7 @@ export function Workspace({ view }: { view: View }) {
   function otherView():ReactNode {
     switch(view) {
       case 'brain': return <>{timeline}<Panel title="새 기억 추가" icon={<Brain size={17}/>}><TextBar label="새 기억" placeholder="기억할 브랜드 정보를 입력하세요" submit={note=>setNotes([...notes,note])}/><div className="items">{notes.map((note,i)=><div className="item" key={i}><span>{note}</span><button className="quiet" onClick={()=>setNotes(notes.filter((_,j)=>i!==j))}>삭제</button></div>)}</div></Panel></>;
-      case 'workflow': return <>{workflow}{ideasPanel}</>;
+      case 'workflow': return <WorkflowBoard step={step} setStep={setStep} onEdit={()=>send('대본 수정 요청: 더 친근하게 바꿔줘')}/>;
       case 'growth': return <>{metrics}{performance}</>;
       case 'schedule': return <>{actions}<Panel title="오늘의 샘플 일정"><div className="items"><div className="item">10:00 · 원고 검토</div><div className="item">14:00 · 릴스 초안 작성</div></div></Panel></>;
       case 'goals': return <>{metrics}{actions}</>;
@@ -118,7 +119,7 @@ export function Workspace({ view }: { view: View }) {
       </> : isSkill ? <>
         <label className="skill-select">편집할 스킬 <select value={skill.id} onChange={event=>chooseSkill(event.target.value)}>{allSkills.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <SkillsEditor key={skill.id} skill={skill} rules={rules} onRules={setRules} openAssistant={()=>setAssistant(true)}/>
-      </> : <><header className="view-title"><div><p className="eyebrow">WORKSPACE</p><h1>{active.name}</h1></div></header><div className="secondary">{otherView()}</div></>}
+      </> : <><header className="view-title"><div><p className="eyebrow">WORKSPACE</p><h1>{active.name}</h1></div></header><div className={view==='workflow'?'':'secondary'}>{otherView()}</div></>}
     </main>
     {assistant&&<button className="shade assistant-shade" aria-label="AI 비서 닫기" onClick={()=>setAssistant(false)}/>}
     <aside className={'assistant-rail '+(assistant?'open':'')} aria-label={isSkill?'스킬 도우미':'MYAI 비서'}>
