@@ -225,11 +225,122 @@ textarea{width:100%;min-height:96px;resize:vertical;background:rgba(0,0,0,.35);b
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:#efe8ff;color:#1a1030;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.4);white-space:nowrap}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ===== 메인 대시보드: 원본 모바일 시안 재현 (426px 기준, 원본 이미지의 1/2 좌표) ===== */
+body.home-mode{padding-left:0;padding-right:0;background:#050408}
+body.home-mode .bgfx{display:none}
+body.home-mode .app{max-width:426px;padding:0;gap:0;zoom:var(--hmz,1)}
+.hm{position:relative;padding:58px 20px 130px;color:#f4f2f8;font-family:"Noto Sans KR",system-ui,sans-serif;overflow:hidden;
+ background:radial-gradient(260px 220px at 340px 110px,rgba(120,70,255,.16),transparent 70%),radial-gradient(300px 300px at 400px 640px,rgba(110,70,230,.07),transparent 70%),#050408}
+.hm>*{position:relative;z-index:1}
+.hm .hm-ribbon{position:absolute;z-index:0;top:0;left:0;width:426px;height:300px;pointer-events:none}
+.hm button{color:inherit}
+.hm svg{display:block}
+/* 헤더 */
+.hm-head{display:flex;align-items:center;justify-content:space-between;height:35px}
+.hm-logo{display:flex;align-items:center;gap:10px;margin-left:5px}
+.hm-logo>svg{width:35px;height:35px;filter:drop-shadow(0 0 7px rgba(150,100,255,.9))}
+.hm-logo b{display:block;font:500 14.5px/1.1 Outfit,sans-serif;letter-spacing:.04em}
+.hm-logo small{display:block;font:300 7.6px/1.4 Outfit,sans-serif;color:#c9c4d6;margin-top:3px;letter-spacing:.01em}
+.hm-head-r{display:flex;align-items:center;gap:26px;margin-right:-3px}
+.hm-bell{width:20px;height:20px;color:#fff}.hm-bell svg{width:20px;height:20px}
+.hm-avatar{position:relative;width:36px;height:36px;border-radius:50%;padding:0;border:1.5px solid rgba(255,255,255,.35);background:#e9e6ee;overflow:visible}
+.hm-face{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0 30%,#f1eef5 31% 52%,#d8d3e0 53%);overflow:hidden}
+.hm-face::before{content:"";position:absolute;left:12px;top:15px;width:3px;height:3px;border-radius:50%;background:#221c2a;box-shadow:8px 0 #221c2a,4px 5px 0 .5px #3a2e3a}
+.hm-avatar i{position:absolute;top:-1px;right:-1px;width:7px;height:7px;border-radius:50%;background:#9b6bff;box-shadow:0 0 6px #9b6bff}
+/* 인사말 */
+.hm-hi{margin:27px 0 0 11px;font:300 26px/29px Outfit,sans-serif;letter-spacing:-.01em;color:#d6d0e6}
+.hm-hi span{color:#fff;font-weight:400}
+.hm-hi em{display:inline-block;width:2px;height:24px;margin-left:5px;vertical-align:-3px;background:#9b6bff;box-shadow:0 0 6px #9b6bff}
+.hm-sub{margin:13px 0 0 12px;font-size:9.6px;line-height:14px;color:#bdb8ca}
+/* 입력창 */
+.hm-ask{margin-top:26px;width:100%;height:47px;border-radius:24px;display:flex;align-items:center;padding:0 9px 0 17px;text-align:left;
+ background:linear-gradient(90deg,rgba(92,62,170,.55),rgba(48,32,92,.45) 55%,rgba(36,26,62,.5));border:1px solid rgba(190,170,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 24px rgba(110,70,230,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hm-ask-star svg{width:24px;height:24px;filter:drop-shadow(0 0 6px rgba(160,110,255,.9))}
+.hm-ask-ph{flex:1;margin-left:18px;font-size:11.8px;color:#aaa4bd}
+.hm-ask-go{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#a57cff,#6b3cf0 70%);border:1px solid rgba(210,190,255,.5);box-shadow:0 0 12px rgba(130,80,255,.8)}
+.hm-ask-go svg{width:14px;height:14px;color:#fff}
+/* 빠른 메뉴 */
+.hm-quick{margin:15px 4px 0;display:grid;grid-template-columns:repeat(5,66px);gap:12px}
+.hm-quick button{height:55px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.hm-quick svg{width:18px;height:18px;color:#f2eff8}
+.hm-quick span{font-size:7.8px;color:#e7e3ef}
+/* 공통 카드 */
+.hm-card{display:flex;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.1);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hm-all{display:flex;align-items:center;gap:3px;font-size:9px;color:#c9c4d6;margin-left:auto}
+.hm-all svg{width:10px;height:10px}
+.hm-outline{display:inline-flex;align-items:center;gap:6px;height:21px;padding:0 15px;border-radius:999px;font-size:8.8px;color:#d7c6ff;border:1px solid rgba(150,105,255,.9);box-shadow:0 0 8px rgba(130,80,255,.25),inset 0 0 6px rgba(130,80,255,.15)}
+.hm-outline svg{width:10px;height:10px}
+.hm-outline.sm{height:20px;padding:0 10px;font-size:8.4px}
+/* 브리핑 */
+.hm-brief{position:relative;margin-top:15px;height:165px;border-radius:20px;padding:0 18px;overflow:hidden;
+ background:radial-gradient(180px 140px at 300px 80px,rgba(120,80,255,.28),transparent 75%),linear-gradient(160deg,rgba(120,100,190,.16),rgba(40,30,70,.2) 55%,rgba(20,16,34,.35));
+ border:1px solid rgba(180,160,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 30px rgba(120,80,255,.08),0 12px 36px rgba(0,0,0,.5)}
+.hm-brief-h{display:flex;align-items:center;height:20px;margin-top:14px}
+.hm-wave{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:rgba(130,90,255,.35);margin-right:11px}
+.hm-wave svg{width:10px;height:10px;color:#c9b2ff}
+.hm-brief-h b{font-size:11.6px;font-weight:500}
+.hm-brief-h .hm-all{position:relative;z-index:2;margin-right:-2px}
+.hm-brief h2{margin-top:19px;font-size:13.8px;font-weight:500;letter-spacing:-.01em}
+.hm-brief p{margin-top:10px;font-size:10.4px;line-height:15px;color:#b9b4c8}
+.hm-brief .hm-outline{margin-top:13px}
+.hm-crys{position:absolute;left:225px;top:27px;width:150px;height:125px;z-index:0}
+/* 섹션 제목 */
+.hm-sec{display:flex;align-items:center;height:20px;margin-top:17px;padding:0 4px 0 5px}
+.hm-sec h3{font-size:11px;font-weight:500;margin-left:8px}
+.hm-sec-star svg{width:16px;height:16px;filter:drop-shadow(0 0 5px rgba(150,100,255,.9))}
+.hm-sec-ico svg{width:15px;height:15px;color:#9b6bff}
+/* 액션 */
+.hm-action{margin-top:7px;height:68px;align-items:center;padding:0 15px 0 20px;position:relative;
+ background:radial-gradient(140px 70px at 340px 10px,rgba(120,80,255,.16),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025))}
+.hm-bulb{width:28px;height:38px;flex:none;filter:drop-shadow(0 0 8px rgba(255,210,100,.45))}
+.hm-action-t{margin-left:15px;flex:1;min-width:0}
+.hm-action-t b{display:block;font-size:10px;font-weight:700;letter-spacing:-.01em}
+.hm-action-t p{margin-top:5px;font-size:7.9px;line-height:12.5px;color:#a9a4b8}
+/* 성장 지표 */
+.hm-sec+.hm-growth,.hm-growth{margin-top:6px}
+.hm-period{margin-left:auto;display:flex;align-items:center;gap:6px;height:19px;padding:0 9px 0 10px;border-radius:999px;font-size:8.6px;color:#e2deea;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.hm-period svg{width:9px;height:9px}
+.hm-growth{position:relative;height:76px;align-items:stretch;padding:0}
+.hm-g1,.hm-g2{display:flex;flex-direction:column;justify-content:center}
+.hm-g1{padding-left:21px;width:166px}
+.hm-g1 span,.hm-g2 span{font-size:8.2px;color:#d7d3e0}
+.hm-g1 b,.hm-g2 b{margin-top:5px;font:600 18.5px/1 "Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.hm-g1 em{margin-top:6px;font-style:normal;font-size:8.4px;color:#9b6bff}
+.hm-g2{padding-left:22px;margin-top:-10px}
+.hm-div{align-self:center;width:1px;height:54px;background:rgba(255,255,255,.12)}
+.hm-chart{position:absolute;left:220px;top:13px;width:154px;height:62px}
+.hm-peak{position:absolute;left:347px;top:6px;padding:2px 6px;border-radius:7px;font:500 8.6px Outfit,sans-serif;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+/* 최근 활동 */
+.hm-sec:has(+.hm-recent){margin-top:15px}
+.hm-recent{margin-top:3px;width:100%;height:56px;align-items:center;padding:0 12px 0 13px;text-align:left}
+.hm-recent+.hm-recent{margin-top:8px}
+.hm-doc{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(130,90,255,.22);border:1px solid rgba(170,130,255,.35)}
+.hm-doc svg{width:12px;height:12px;color:#b392ff}
+.hm-recent-t{flex:1;margin-left:14px;display:flex;flex-direction:column;gap:3px}
+.hm-recent-t b{font-size:8.8px;font-weight:700}
+.hm-recent-t small{font-size:7.9px;color:#a9a4b8}
+.hm-chev svg{width:11px;height:11px;color:#b9b4c8}
+/* 하단 내비게이션 (원본) */
+.tabbar{background:none;padding:0}
+.bn{width:100%;max-width:426px;height:95px;zoom:var(--hmz,1);display:grid;grid-template-columns:repeat(5,1fr);align-items:start;padding:12px 12px 0;
+ background:linear-gradient(180deg,rgba(10,8,16,.94),#07060b);border-top:1px solid rgba(255,255,255,.07);border-radius:18px 18px 0 0;position:relative}
+.bn button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:8px;color:#b4afc2;padding-top:4px}
+.bn button svg{width:20px;height:20px}
+.bn .on{color:#9b6bff}
+.bn .on svg{filter:drop-shadow(0 0 6px rgba(150,100,255,.8))}
+.bn .bn-orb{justify-self:center;width:39px;height:39px;border-radius:50%;padding:0;margin-top:-2px;
+ background:radial-gradient(circle at 32% 26%,#fff 0 4%,#d9c6ff 9%,#8c5cff 30%,#4a1fc0 58%,#14063a 85%);
+ box-shadow:0 0 18px rgba(130,80,255,.85),0 0 40px rgba(110,60,240,.35),inset -4px -6px 10px rgba(10,0,40,.6),inset 2px 3px 6px rgba(255,255,255,.25)}
+.bn::after{content:"";position:absolute;left:50%;bottom:8px;width:152px;height:4px;margin-left:-76px;border-radius:2px;background:#f3f1f7}
+
 </style>
 
 <div class="bgfx" aria-hidden="true"></div>
 <main class="app" id="app"></main>
-<nav class="tabbar" aria-label="메뉴"><div class="tabs" id="tabs"></div></nav>
+<nav class="tabbar" aria-label="메뉴"><div class="bn" id="tabs"></div></nav>
 <div id="layer"></div>
 <div class="toast" id="toast" hidden></div>
 
@@ -336,57 +447,191 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 /* ---------- 화면 ---------- */
 function header(){return `<div class="top"><div class="logo"><span class="logo-mark"></span>MYAI OS</div><span class="chip live">Online</span></div>`}
 
-function home(){
-  const c=COACH[S.coach];
-  return `${header()}
-  <section class="glass hero">
-    <div class="hero-row"><div class="orb" aria-hidden="true"></div>
-      <div><div class="eyebrow">My AI Assistant</div><h1>오늘 무엇을 성장시킬까요?</h1>
-      <p class="muted small">브랜드와 지난 작업 34건을 기억하고 있어요.</p></div></div>
-    <button class="ask" data-a="chat"><span>이번 주 개인브랜드 콘텐츠 5개 만들어 줘…</span><i class="go">↑</i></button>
-  </section>
+/* ===== 메인 대시보드 (원본 모바일 시안 재현, 426px 기준) ===== */
+const HM_PERIOD={
+  month:{label:"이번 달",rev:"1,248,000원",chg:"+12%",goal:"78%",pts:[62,58,60,52,49,52,43,40,41,30,18],peak:"1.2M"},
+  last:{label:"지난 달",rev:"1,114,000원",chg:"+5%",goal:"70%",pts:[60,61,57,58,52,54,50,49,45,44,38],peak:"1.1M"}
+};
+S.period=S.period||"month";
+const HI={
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.8h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 9.5h17"/><path d="M9.5 15.5l1.6-2.6 1.4 1.6 2.2-3" stroke-linecap="round"/></svg>',
+  goal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-3M8.5 20v-6M13 20v-4.5M17.5 20V9"/><path d="M4 13l4.5-3.5 4 2.5L19 5.5"/><path d="M15.5 5h3.8v3.8"/></svg>',
+  folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
+  agent:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3.5c.6 3.6 2 5 5.6 5.6-3.6.6-5 2-5.6 5.6-.6-3.6-2-5-5.6-5.6 3.6-.6 5-2 5.6-5.6z"/><path d="M17.5 12.5c.35 2 1.1 2.75 3.1 3.1-2 .35-2.75 1.1-3.1 3.1-.35-2-1.1-2.75-3.1-3.1 2-.35 2.75-1.1 3.1-3.1z"/><path d="M18 3c.2 1.2.65 1.65 1.85 1.85-1.2.2-1.65.65-1.85 1.85-.2-1.2-.65-1.65-1.85-1.85C17.35 4.65 17.8 4.2 18 3z"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3" opacity=".75"/><circle cx="7" cy="17" r="3" opacity=".75"/><circle cx="17" cy="17" r="3" opacity=".75"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
+  trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17.5l6.5-6.5 4 4 8.5-8.5"/><path d="M15.5 6.5h6v6"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 3h7.2L18.5 7.8V19a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" opacity=".95"/><path d="M8.5 12.5h7M8.5 16h7" stroke="#151022" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4.5v15M16 7v10M20 10v4"/></svg>'
+};
+const STAR4=(id)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="${id}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d7c2ff"/><stop offset="1" stop-color="#7b4dff"/></radialGradient></defs><path d="M20 1.5C21.1 13.6 26.4 18.9 38.5 20 26.4 21.1 21.1 26.4 20 38.5 18.9 26.4 13.6 21.1 1.5 20 13.6 18.9 18.9 13.6 20 1.5Z" fill="url(#${id})"/></svg>`;
 
-  <section class="glass coach">
-    <div class="sec-h"><span class="eyebrow">오늘의 브랜드 코칭</span><span class="ex">예시</span></div>
-    <h3>${c.title}</h3><p>${c.body}</p>
-    <div class="evid">${c.evid.map(e=>`<span class="chip">${e}</span>`).join("")}</div>
-    <div class="row-btn"><button class="btn primary" data-a="sug" data-id="${c.sug}">${c.cta}</button><button class="btn" data-a="nextcoach">다른 제안 보기</button></div>
-  </section>
+function hmCrystal(){return `<svg class="hm-crys" viewBox="0 0 150 125" aria-hidden="true">
+<defs>
+ <linearGradient id="cf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f0ff" stop-opacity=".95"/><stop offset=".5" stop-color="#a888ff" stop-opacity=".75"/><stop offset="1" stop-color="#3b1d8f" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="cf2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8b4ff" stop-opacity=".55"/><stop offset="1" stop-color="#1a0b45" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="cf3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a1170" stop-opacity=".9"/><stop offset=".6" stop-color="#8f6bff" stop-opacity=".55"/><stop offset="1" stop-color="#efe6ff" stop-opacity=".85"/></linearGradient>
+ <filter id="cglow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="eglow"><feGaussianBlur stdDeviation="1.2"/></filter>
+</defs>
+<ellipse cx="78" cy="72" rx="74" ry="26" fill="none" stroke="#cdb8ff" stroke-opacity=".55" stroke-width=".7" transform="rotate(-16 78 72)"/>
+<polygon points="60,10 100,40 138,80 82,118" fill="#7a4dff" opacity=".45" filter="url(#cglow)"/>
+<polygon points="60,10 38,58 76,66" fill="url(#cf1)"/>
+<polygon points="60,10 76,66 100,40" fill="url(#cf2)"/>
+<polygon points="100,40 76,66 138,80" fill="url(#cf3)"/>
+<polygon points="38,58 76,66 82,118" fill="url(#cf2)"/>
+<polygon points="76,66 138,80 82,118" fill="url(#cf1)" opacity=".8"/>
+<g fill="none" stroke="#fff" stroke-linejoin="round">
+ <path d="M60 10 L38 58 L82 118 L138 80 L100 40 Z" stroke-opacity=".75" stroke-width=".9"/>
+ <path d="M60 10 L76 66 L138 80 M38 58 L76 66 L82 118 M100 40 L76 66" stroke-opacity=".5" stroke-width=".6"/>
+ <path d="M60 10 L38 58 M100 40 L138 80" stroke-width="2.4" stroke-opacity=".5" filter="url(#eglow)"/>
+</g>
+<ellipse cx="80" cy="70" rx="66" ry="17" fill="none" stroke="#e6dbff" stroke-opacity=".8" stroke-width=".8" transform="rotate(14 80 70)" stroke-dasharray="120 18 400"/>
+<g fill="#fff"><circle cx="62" cy="12" r="1.6"/><circle cx="137" cy="80" r="1.4"/><circle cx="16" cy="40" r=".9"/><circle cx="142" cy="30" r=".8"/></g>
+</svg>`}
 
-  <section class="sec">
-    <div class="sec-h"><h2>이런 것도 해보면 어때요?</h2><span class="link">${SUGS.length}개</span></div>
-    <div class="hscroll">${SUGS.map(s=>`<button class="glass sug" data-a="sug" data-id="${s.id}">
-      <span class="kind">${s.kind}</span><h3>${s.title}</h3><span class="why">${s.why}</span><span class="see">미리 만든 결과 보기 →</span></button>`).join("")}</div>
-  </section>
+function hmBulb(){return `<svg class="hm-bulb" viewBox="0 0 30 40" aria-hidden="true"><defs>
+ <radialGradient id="bg1" cx=".45" cy=".38" r=".6"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffe38a"/><stop offset=".8" stop-color="#f2b33d"/><stop offset="1" stop-color="#c9822a"/></radialGradient>
+ <radialGradient id="bg2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bb" x1="0" x2="1"><stop offset="0" stop-color="#8a87a0"/><stop offset=".45" stop-color="#e9e6f2"/><stop offset="1" stop-color="#6f6b85"/></linearGradient></defs>
+ <circle cx="15" cy="13" r="15" fill="url(#bg2)"/>
+ <path d="M15 2.5C9 2.5 5 6.8 5 12c0 3.6 2 5.8 3.6 7.6.9 1 1.4 2.2 1.4 3.6h10c0-1.4.5-2.6 1.4-3.6C23 17.8 25 15.6 25 12c0-5.2-4-9.5-10-9.5z" fill="url(#bg1)"/>
+ <path d="M10.5 6.5c-1.6 1.2-2.4 3-2.4 5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".8"/>
+ <path d="M12.5 22.5l.5-7 2 2 2-2 .5 7" stroke="#d07a1e" stroke-width=".8" fill="none" opacity=".8"/>
+ <rect x="10" y="23.5" width="10" height="3" rx="1.2" fill="url(#bb)"/><rect x="10.3" y="27" width="9.4" height="3" rx="1.2" fill="url(#bb)"/><rect x="10.8" y="30.5" width="8.4" height="3" rx="1.2" fill="url(#bb)"/>
+ <path d="M12.5 34h5l-1 2.2h-3z" fill="#5d5872"/></svg>`}
 
-  <section class="sec">
-    <div class="sec-h"><h2>나의 성장 지표</h2><span class="ex">예시 데이터</span></div>
-    <div class="glass metrics">
-      <div class="metric"><div class="lab">이번 달 수익</div><div class="val">1,248,000원</div><div class="up">▲ 12% 지난달 대비</div></div>
-      <div class="metric"><div class="lab">목표 달성률</div><div class="val">78%</div><div class="muted small">목표 160만 원</div></div>
-      ${spark()}
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>내가 만든 AI 스킬</h2><button class="link" data-a="tab" data-id="skills">전체 보기 ›</button></div>
-    <div class="glass list">${SKILLS.map(skillRow).join("")}</div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>나를 기억하는 정도</h2><button class="link" data-a="tab" data-id="brain">My Brain ›</button></div>
-    ${ringCard()}
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>최근 활동</h2></div>
-    <div class="glass list">
-      <div class="li"><span class="ico">₩</span><div class="t"><b>투운사 요약 PDF가 판매됐어요</b><small>1시간 전 · 9,800원</small></div></div>
-      <div class="li"><span class="ico">◎</span><div class="t"><b>인스타 스킬에 규칙 1개가 추가됐어요</b><small>어제 · "질문으로 시작하기"</small></div></div>
-    </div>
-  </section>
-  <p class="proto">프로토타입 · AI 연결 전, 모든 결과는 미리 만든 예시예요</p>`;
+function hmChart(){
+  const P=HM_PERIOD[S.period],v=P.pts,W=148,H=56,step=W/(v.length-1);
+  const pts=v.map((y,i)=>[+(i*step).toFixed(1),y]);
+  const d=pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
+  const last=pts[pts.length-1];
+  return `<svg class="hm-chart" viewBox="0 -4 ${W+6} ${H+8}" aria-label="${P.label} 수익 추이">
+  <defs><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#5b3bd1" stop-opacity=".3"/><stop offset=".5" stop-color="#8a62ff"/><stop offset="1" stop-color="#c4a8ff"/></linearGradient>
+  <linearGradient id="hv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b99bff" stop-opacity=".35"/><stop offset="1" stop-color="#b99bff" stop-opacity="0"/></linearGradient></defs>
+  <rect x="${last[0]-2}" y="${last[1]}" width="5" height="${H-last[1]+2}" fill="url(#hv)"/>
+  <path d="${d}" fill="none" stroke="url(#hl)" stroke-width="1.6" stroke-linejoin="round"/>
+  ${pts.filter((_,i)=>i%2===0&&i<v.length-1&&i>1).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="#a98bff"/>`).join("")}
+  <circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="#fff" opacity=".25"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="#fff"/></svg>`;
 }
+
+function home(){
+  const P=HM_PERIOD[S.period];
+  return `<div class="hm">
+  <canvas class="hm-ribbon" id="hmRibbon" aria-hidden="true"></canvas>
+  <header class="hm-head">
+    <div class="hm-logo">${STAR4("lg")}<div><b>MYAI OS</b><small>Your Personal Operating System</small></div></div>
+    <div class="hm-head-r">
+      <button class="hm-bell" data-a="hm-noti" aria-label="알림">${HI.bell}</button>
+      <button class="hm-avatar" data-a="tab" data-id="me" aria-label="내 계정"><span class="hm-face"></span><i></i></button>
+    </div>
+  </header>
+  <h1 class="hm-hi">Good morning,<br><span>Suhyeon.</span><em></em></h1>
+  <p class="hm-sub">오늘도 더 나은 하루를 만들어볼까요?</p>
+  <button class="hm-ask" data-a="chat"><span class="hm-ask-star">${STAR4("ak")}</span><span class="hm-ask-ph">무엇이든 물어보세요...</span><span class="hm-ask-go">${HI.arrow}</span></button>
+  <nav class="hm-quick" aria-label="빠른 메뉴">
+    <button data-a="hm-sheet" data-id="schedule">${HI.cal}<span>일정 관리</span></button>
+    <button data-a="hm-sheet" data-id="goal">${HI.goal}<span>목표 관리</span></button>
+    <button data-a="tab" data-id="brain">${HI.folder}<span>지식 저장</span></button>
+    <button data-a="tab" data-id="agents">${HI.agent}<span>AI 에이전트</span></button>
+    <button data-a="hm-sheet" data-id="more">${HI.more}<span>더보기</span></button>
+  </nav>
+  <section class="hm-brief">
+    <div class="hm-brief-h"><span class="hm-wave">${HI.wave}</span><b>오늘의 맞춤 브리핑</b><button class="hm-all" data-a="hm-sheet" data-id="brief">전체 보기 ${HI.chev}</button></div>
+    <h2>지금은 집중할 타이밍이에요.</h2>
+    <p>투운사 PDF 판매가 오늘도 상승세에요.<br>지금 마케팅을 조금 더 강화해볼까요?</p>
+    <button class="hm-outline" data-a="hm-sheet" data-id="brief">상세 보기 ${HI.arrow}</button>
+    ${hmCrystal()}
+  </section>
+  <div class="hm-sec"><span class="hm-sec-star">${STAR4("ss")}</span><h3>MYAI가 제안하는 오늘의 액션</h3><button class="hm-all" data-a="hm-sheet" data-id="actions">전체 보기 ${HI.chev}</button></div>
+  <section class="hm-card hm-action">
+    ${hmBulb()}
+    <div class="hm-action-t"><b>인스타그램 콘텐츠를 업로드해보세요!</b><p>최근 반응이 좋은 '자격증 + 자기계발' 주제가<br>좋은 성과를 보이고 있어요.</p></div>
+    <button class="hm-outline sm" data-a="sug" data-id="s1">콘텐츠 생성 ${HI.arrow}</button>
+  </section>
+  <div class="hm-sec"><span class="hm-sec-ico">${HI.trend}</span><h3>나의 성장 지표</h3><button class="hm-period" data-a="hm-period">${P.label} ${HI.down}</button></div>
+  <section class="hm-card hm-growth">
+    <div class="hm-g1"><span>${P.label} 수익</span><b>${P.rev}</b><em>▲ ${P.chg}</em></div>
+    <i class="hm-div"></i>
+    <div class="hm-g2"><span>목표 달성률</span><b>${P.goal}</b></div>
+    <span class="hm-peak">${P.peak}</span>
+    ${hmChart()}
+  </section>
+  <div class="hm-sec"><span class="hm-sec-ico">${HI.clock}</span><h3>최근 활동</h3><button class="hm-all" data-a="hm-sheet" data-id="activity">전체 보기 ${HI.chev}</button></div>
+  <button class="hm-card hm-recent" data-a="hm-sheet" data-id="activity">
+    <span class="hm-doc">${HI.doc}</span><span class="hm-recent-t"><b>투운사 요약 PDF 판매가 완료되었어요!</b><small>1시간 전 · 9,800원</small></span><span class="hm-chev">${HI.chev}</span>
+  </button>
+  <button class="hm-card hm-recent" data-a="skill" data-id="k1">
+    <span class="hm-doc">${HI.agent}</span><span class="hm-recent-t"><b>인스타 스킬에 규칙 1개가 추가됐어요</b><small>어제 · "질문으로 시작하기"</small></span><span class="hm-chev">${HI.chev}</span>
+  </button>
+  </div>`;
+}
+
+const HM_SHEETS={
+  schedule:()=>`<h2>일정 관리</h2><p class="muted small">오늘 일정 3개</p><div class="glass list">
+   <div class="li"><span class="ico">09</span><div class="t"><b>인스타 릴스 업로드</b><small>오전 9:00 · MYAI 추천</small></div></div>
+   <div class="li"><span class="ico">14</span><div class="t"><b>구매자 후기 요청 DM</b><small>오후 2:00</small></div></div>
+   <div class="li"><span class="ico">21</span><div class="t"><b>블로그 글 초안 검토</b><small>오후 9:00</small></div></div></div>
+   <button class="btn" data-a="close">닫기</button>`,
+  goal:()=>`<h2>목표 관리</h2><div class="glass list">
+   <div class="li"><div class="t"><b>이번 달 수익 160만 원</b><small>달성률 ${HM_PERIOD.month.goal}</small></div></div>
+   <div class="li"><div class="t"><b>후기 10개 모으기</b><small>3 / 10</small></div></div>
+   <div class="li"><div class="t"><b>주 3회 콘텐츠 발행</b><small>이번 주 2 / 3</small></div></div></div>
+   <button class="btn" data-a="close">닫기</button>`,
+  more:()=>`<h2>더보기</h2><div class="glass list">
+   <button class="li" data-a="tab" data-id="brain"><span class="ico">◉</span><div class="t"><b>My Brain</b><small>브랜드 기억 관리</small></div></button>
+   <button class="li" data-a="tab" data-id="skills"><span class="ico">▦</span><div class="t"><b>My Skills</b><small>저장된 업무 능력</small></div></button>
+   <button class="li" data-a="tab" data-id="agents"><span class="ico">⇄</span><div class="t"><b>My Workflow</b><small>자동화 실행</small></div></button>
+   <button class="li" data-a="tab" data-id="growth"><span class="ico">↗</span><div class="t"><b>My Growth</b><small>성과와 개선</small></div></button></div>`,
+  brief:()=>{const c=COACH[S.coach];return `<div class="eyebrow">오늘의 맞춤 브리핑</div><h2>${c.title}</h2><p class="small" style="color:#d9d2ee">${c.body}</p>
+   <div class="evid">${c.evid.map(e=>`<span class="chip">${e}</span>`).join("")}</div>
+   <div class="row-btn"><button class="btn primary" data-a="sug" data-id="${c.sug}">${c.cta}</button><button class="btn" data-a="hm-nextbrief">다른 브리핑</button></div>`},
+  actions:()=>`<h2>MYAI가 제안하는 오늘의 액션</h2><div class="glass list">${SUGS.map(s=>`<button class="li" data-a="sug" data-id="${s.id}"><span class="ico">${s.ico}</span><div class="t"><b>${s.title}</b><small>${s.why}</small></div></button>`).join("")}</div>`,
+  activity:()=>`<h2>최근 활동</h2><div class="glass list">
+   <div class="li"><span class="ico">₩</span><div class="t"><b>투운사 요약 PDF 판매가 완료되었어요!</b><small>1시간 전 · 9,800원</small></div></div>
+   <div class="li"><span class="ico">✦</span><div class="t"><b>인스타 스킬에 규칙 1개가 추가됐어요</b><small>어제</small></div></div>
+   <div class="li"><span class="ico">₩</span><div class="t"><b>투운사 요약 PDF 판매</b><small>어제 · 9,800원</small></div></div></div>`,
+  noti:()=>`<h2>알림</h2><div class="glass list">
+   <div class="li"><div class="t"><b>오늘의 브리핑이 준비됐어요</b><small>방금 전</small></div></div>
+   <div class="li"><div class="t"><b>PDF 문의 3건이 새로 들어왔어요</b><small>30분 전</small></div></div></div>`
+};
+
+/* 실크 빛 리본: 캔버스에 가는 선을 겹쳐 그려(가산 합성) 빛나는 면을 만든다 */
+function hmRibbon(){
+  const cv=document.getElementById("hmRibbon");if(!cv)return;
+  const W=426,H=300,dpr=Math.min(3,window.devicePixelRatio||1);
+  cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);
+  const bz=(p,t)=>{const u=1-t;return[u*u*u*p[0]+3*u*u*t*p[2]+3*u*t*t*p[4]+t*t*t*p[6],u*u*u*p[1]+3*u*u*t*p[3]+3*u*t*t*p[5]+t*t*t*p[7]]};
+  const bands=[
+    {a:[236,-30, 300,40, 250,120, 330,150],b:[262,-30, 352,52, 262,110, 330,130],n:70,al:.05,ed:.85},
+    {a:[330,150, 380,170, 400,120, 440,100],b:[330,130, 370,140, 405,95, 440,70],n:50,al:.05,ed:.8},
+    {a:[214,250, 250,170, 330,140, 440,150],b:[232,258, 290,195, 360,190, 440,190],n:80,al:.045,ed:.9},
+    {a:[300,-20, 360,40, 410,40, 440,40],b:[318,-20, 380,20, 420,10, 440,8],n:40,al:.05,ed:.7},
+    {a:[270,90, 300,150, 360,210, 340,270],b:[284,84, 330,140, 400,200, 380,270],n:50,al:.035,ed:.55}
+  ];
+  g.globalCompositeOperation="lighter";
+  // 배경 광원
+  [[330,110,150,.30],[400,40,120,.25],[260,200,110,.18]].forEach(([x,y,r,a])=>{const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(140,90,255,${a})`);rg.addColorStop(1,"rgba(140,90,255,0)");g.fillStyle=rg;g.fillRect(0,0,W,H)});
+  bands.forEach(B=>{
+    for(let k=0;k<=B.n;k++){
+      const s=k/B.n,edge=Math.pow(Math.abs(s-.5)*2,6);
+      g.beginPath();
+      for(let i=0;i<=60;i++){const t=i/60,p=bz(B.a,t),q=bz(B.b,t),w=Math.sin(t*Math.PI*2+s*3)*3*s*(1-s);
+        const x=p[0]+(q[0]-p[0])*s+w,y=p[1]+(q[1]-p[1])*s;i?g.lineTo(x,y):g.moveTo(x,y)}
+      const a=B.al+edge*.25;g.strokeStyle=`rgba(${190+65*edge|0},${170+70*edge|0},255,${a})`;g.lineWidth=.7;g.stroke();
+    }
+    [B.a,B.b].forEach(c=>{g.beginPath();for(let i=0;i<=60;i++){const p=bz(c,i/60);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}
+      g.shadowColor="rgba(170,120,255,.9)";g.shadowBlur=10;g.strokeStyle=`rgba(240,232,255,${B.ed})`;g.lineWidth=1.1;g.stroke();g.shadowBlur=0});
+  });
+  // 반짝이는 지점
+  [[300,96,16],[352,150,12],[248,40,9],[395,118,8]].forEach(([x,y,r])=>{const rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,"rgba(255,255,255,.95)");rg.addColorStop(.3,"rgba(210,190,255,.5)");rg.addColorStop(1,"rgba(160,110,255,0)");g.fillStyle=rg;g.fillRect(x-r,y-r,r*2,r*2)});
+}
+function hmFit(){const z=Math.min(1,window.innerWidth/426);document.documentElement.style.setProperty("--hmz",z)}
+window.addEventListener("resize",()=>{hmFit()});
 
 function spark(){
   const v=[42,48,45,58,61,57,70,74,72,86,92,104];
@@ -567,11 +812,21 @@ function ask(q){
 }
 
 /* ---------- 렌더 & 이벤트 ---------- */
+const NAVI={
+  home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.6 12 3l9 7.6V20a1.2 1.2 0 0 1-1.2 1.2H15v-6.2H9v6.2H4.2A1.2 1.2 0 0 1 3 20z"/></svg>',
+  agents:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5c.8 5.3 3.2 7.7 8.5 8.5-5.3.8-7.7 3.2-8.5 8.5-.8-5.3-3.2-7.7-8.5-8.5 5.3-.8 7.7-3.2 8.5-8.5z"/></svg>',
+  growth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="12" width="4" height="8.5" rx="1.2"/><rect x="10" y="7.5" width="4" height="13" rx="1.2"/><rect x="16.5" y="3.5" width="4" height="17" rx="1.2"/></svg>',
+  me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l2 .4.6 2.2 2 1.1 2.1-.8 1.5 1.5-.8 2.1 1.1 2 2.2.6.4 2-.4 2-2.2.6-1.1 2 .8 2.1-1.5 1.5-2.1-.8-2 1.1-.6 2.2-2 .4-2-.4-.6-2.2-2-1.1-2.1.8-1.5-1.5.8-2.1-1.1-2-2.2-.6-.4-2 .4-2 2.2-.6 1.1-2-.8-2.1 1.5-1.5 2.1.8 2-1.1.6-2.2z" transform="scale(.92) translate(1 1)"/></svg>'
+};
 function render(){
   const v={home,brain,skills,growth,agents,me}[S.tab]||home;
+  document.body.classList.toggle("home-mode",S.tab==="home");
+  hmFit();
   $("#app").innerHTML=v();
   const navTab=["brain","skills"].includes(S.tab)?"home":S.tab;
-  $("#tabs").innerHTML=TABS.map(([id,l])=>id==="orb"?`<button class="tab-orb" data-a="chat" aria-label="MYAI에게 물어보기"></button>`:`<button class="tab ${navTab===id?"on":""}" data-a="tab" data-id="${id}" aria-label="${l}">${ICON[id]}<span>${l}</span></button>`).join("");
+  $("#tabs").className="bn";
+  $("#tabs").innerHTML=TABS.map(([id,l])=>id==="orb"?`<button class="bn-orb" data-a="chat" aria-label="MYAI에게 물어보기"></button>`:`<button class="${navTab===id?"on":""}" data-a="tab" data-id="${id}" aria-label="${l}">${NAVI[id]}<span>${l}</span></button>`).join("");
+  if(S.tab==="home")hmRibbon();
 }
 function go(tab){S.tab=tab;if(tab!=="skills")S.skill=null;try{history.replaceState(null,"","#"+tab)}catch(e){}render();window.scrollTo(0,0)}
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
@@ -579,13 +834,17 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clea
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;
   const a=b.dataset.a,id=b.dataset.id;
-  if(a==="tab")go(id);
+  if(a==="tab"){closeSheet();go(id)}
   else if(a==="chat")chatSheet();
+  else if(a==="hm-sheet"){openSheet(HM_SHEETS[id]())}
+  else if(a==="hm-noti"){openSheet(HM_SHEETS.noti())}
+  else if(a==="hm-period"){S.period=S.period==="month"?"last":"month";render()}
+  else if(a==="hm-nextbrief"){S.coach=(S.coach+1)%COACH.length;openSheet(HM_SHEETS.brief())}
   else if(a==="close")closeSheet();
   else if(a==="sug")sugSheet(id);
   else if(a==="nextcoach"){S.coach=(S.coach+1)%COACH.length;render()}
   else if(a==="toast"){toast(b.dataset.msg)}
-  else if(a==="skill"){S.tab="skills";S.skill=id;render();window.scrollTo(0,0)}
+  else if(a==="skill"){closeSheet();S.tab="skills";S.skill=id;render();window.scrollTo(0,0)}
   else if(a==="back"){S.skill=null;render()}
   else if(a==="run"){S.run={phase:"loading",ver:S.added.length&&S.run.ver===2?2:1};if(S.run.ver===1){S.fb={};S.decided={}}render();setTimeout(()=>{S.run.phase="done";render()},1300)}
   else if(a==="vote"){const f=S.fb[id]||(S.fb[id]={tags:[]});f.vote=f.vote===b.dataset.v?null:b.dataset.v;if(f.vote!=="down")f.tags=[];render()}
