@@ -29,6 +29,7 @@ PW_CHROMIUM=/opt/pw-browsers/chromium npx playwright test   # 클라우드 환�
 - lib/types.ts 공통 타입, lib/repo.ts 데이터 접근 (Supabase 로그인 시 DB, 아니면 localStorage)
 - lib/ai/* Claude 호출 (서버 전용, 모델은 lib/ai/model.ts 한 곳)
 - lib/payments/* 토스페이먼츠 (주문 서명·승인·빌링·크론)
+- lib/mcp/* Claude 커넥터(원격 MCP): /api/mcp/<토큰>, 설정 화면에서 주소 발급 (docs/CONNECTOR.md)
 - supabase/migrations (루트) · 설정: docs/SETUP-SUPABASE.md, docs/SETUP-PAYMENTS.md
 
 ## 환경변수 (Vercel)

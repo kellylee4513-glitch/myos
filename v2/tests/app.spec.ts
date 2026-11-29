@@ -35,3 +35,14 @@ test('Workplace 승인 → 예약됨, 요금제 결제창 열기', async ({ page
   await page.getByRole('button', { name: '프로 시작' }).click();
   await expect(page.getByRole('dialog', { name: '결제' })).toBeVisible();
 });
+
+test('Claude 커넥터(MCP) 데모 주소가 도구 목록을 돌려준다', async ({ request }) => {
+  const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
+  const init = await request.post('/api/mcp/demo', { headers, data: { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } } } });
+  expect(init.ok()).toBe(true);
+  const list = await request.post('/api/mcp/demo', { headers, data: { jsonrpc: '2.0', id: 2, method: 'tools/list' } });
+  const names = (await list.json()).result.tools.map((t: { name: string }) => t.name);
+  expect(names).toEqual(expect.arrayContaining(['prepare_skill_run', 'save_result', 'propose_rule']));
+  const bad = await request.post('/api/mcp/not-a-token', { headers, data: { jsonrpc: '2.0', id: 3, method: 'tools/list' } });
+  expect(bad.status()).toBe(401);
+});

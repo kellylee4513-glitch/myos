@@ -9,7 +9,7 @@ export interface Skill { id: string; name: string; description: string; fields: 
 export interface SkillRule { id: string; skillId: string; text: string; version: number; locked?: boolean; createdAt: string }
 export interface RuleCandidate { id: string; skillId: string; feedback: string; text: string; reason: string; status: 'pending' | 'approved' | 'held' }
 
-export type Provider = 'anthropic' | 'sample';
+export type Provider = 'anthropic' | 'sample' | 'connector';
 export interface SkillRunRequest { skillId: string; inputs: Record<string, string>; brain: BrainItem[]; rules: SkillRule[] }
 export interface SkillRunResult { output: string; provider: Provider; model?: string; creditsUsed: number; appliedRuleIds: string[] }
 
