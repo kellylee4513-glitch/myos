@@ -51,3 +51,14 @@
 .g-th .cap{position:absolute;left:10px;bottom:10px;right:10px;font-size:12px;font-weight:700;line-height:1.35;text-shadow:0 2px 8px #000}
 .g-th .b{position:absolute;left:10px;top:10px}.g-th .play{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#0008;border:1px solid #ffffff40;font-size:10px}
 .g-meta{padding:10px 12px;display:grid;gap:4px}.g-meta b{font-size:13px}.g-meta small{font-size:11px;display:flex;justify-content:space-between}
+/* 차분한 공간 꼬리표 + 얇은 색 띠 */
+.x-wp{--c:#8fa9e8}.x-sk{--c:#e59bb0}.x-gr{--c:#7fcfae}
+.x-wp,.x-sk,.x-gr{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--c) 55%,transparent),inset 0 3px 0 #e7d2ff1a,0 14px 29px #0003!important}
+.x-tag{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--myai-muted);font-weight:500}
+.x-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+/* 추천 만들기 */
+.g-rec{display:flex;gap:7px;flex-wrap:wrap}.g-rec span{font-size:12px;padding:7px 12px;border-radius:99px;border:1px solid #4a3d66;background:#7b45f014;color:#e3d3ff}.g-rec span b{color:#bf9bff;font-weight:600;margin-right:4px}
+/* 홈 사업 기억 요약 */
+.x-memo{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:12px}
+.x-memo .x-ring{width:64px;height:64px;font-size:15px}
+.x-memo .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
