@@ -12,7 +12,7 @@ export const hasSupabaseAdmin = (): boolean => !!(SUPABASE_URL && process.env.SU
  * 결제·구독·크레딧 기록(subscriptions, payments, credit_ledger, apply_credits) 전용. 키가 없으면 null.
  */
 export function getSupabaseAdmin(): SupabaseClient | null {
-  if (typeof window !== 'undefined') return null;
+  if (typeof document !== 'undefined') return null; // 브라우저 차단 (Deno Edge 에는 window 가 있어서 document 로 판별)
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!SUPABASE_URL || !key) return null;
   if (!adminClient) {
