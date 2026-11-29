@@ -4,13 +4,13 @@ export function GrowthView() {
 <section id="growthp" className="myai-page">
     <header className="myai-welcome"><h1>My Growth</h1><p>내 사업을 무료로 진단하고, 무엇이 실제로 팔렸는지 확인해요.</p></header>
     <article className="myai-glass"><div className="myai-head"><span className="myai-icon myai-mint">⌕</span><h2>무료 진단 리포트</h2><small style={{marginLeft:'auto'}}>매주 월요일 자동 · 지금 바로도 가능</small></div>
-      <div className="x-url" style={{marginTop:'10px'}}><span>blog.naver.com/더오를패스 · smartstore · instagram.com/투운사합격노트</span><button className="myai-button myai-primary">진단하기</button></div></article>
+      <div className="x-url" style={{marginTop:'10px'}}><span>blog.naver.com/더오를패스 · smartstore · instagram.com/투운사합격노트</span><button className="myai-button myai-primary" data-info="Growth 진단 (Uplika 연결 후)">진단하기</button></div></article>
     <div className="x-grid">
       <article className="myai-glass x-4"><div className="myai-head"><span className="myai-icon myai-mint">↗</span><h2>진단 점수</h2></div><p className="x-big" style={{marginTop:'12px'}}>62<small style={{fontSize:'16px',color:'var(--myai-muted)'}}> / 100</small></p><p className="x-src" style={{marginTop:'6px'}}>지난주 55 → 이번 주 62 (+7)</p>
         <div className="x-row" style={{marginTop:'10px'}}><span>블로그 검색 노출</span><span>3 / 10</span></div><div className="x-row"><span>인스타 저장률</span><span>상위 12%</span></div><div className="x-row"><span>상세페이지 신뢰</span><span>후기 0개</span></div></article>
       <article className="myai-glass x-8"><div className="myai-head"><span className="myai-icon myai-mint">!</span><h2>지금 약한 점 3개 · 바로 고치기</h2></div>
-        <div className="x-issue"><span className="no">1</span><div><b>블로그가 검색에 거의 안 잡혀요</b><small>"투운사 출제 비중" 검색량이 늘고 있어요 · 출처 Uplika 네이버 진단</small></div><button className="myai-button myai-primary">블로그 글 만들기</button></div>
-        <div className="x-issue"><span className="no">2</span><div><b>상세페이지에 후기가 없어요</b><small>구매 전 망설이는 댓글 12건</small></div><button className="myai-button">후기 요청 DM</button></div>
+        <div className="x-issue"><span className="no">1</span><div><b>블로그가 검색에 거의 안 잡혀요</b><small>"투운사 출제 비중" 검색량이 늘고 있어요 · 출처 Uplika 네이버 진단</small></div><a className="myai-button myai-primary" href="/skills?skill=blog">블로그 글 만들기</a></div>
+        <div className="x-issue"><span className="no">2</span><div><b>상세페이지에 후기가 없어요</b><small>구매 전 망설이는 댓글 12건</small></div><a className="myai-button" href="/skills?skill=review-dm">후기 요청 DM</a></div>
         <div className="x-issue"><span className="no">3</span><div><b>영상 콘텐츠가 부족해요</b><small>릴스 반응은 좋은데 주 1회뿐이에요</small></div><a className="myai-button" href="/explore">AI 탐색 추천 →</a></div></article>
     </div>
   </section>

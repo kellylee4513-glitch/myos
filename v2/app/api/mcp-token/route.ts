@@ -15,3 +15,22 @@ export async function POST(req: Request) {
   if (error) return Response.json({ error: { code: 'token_failed', message: '연결 주소를 만들지 못했어요. 잠시 후 다시 시도해 주세요.' } }, { status: 500 });
   return Response.json({ demo: false, url: `${origin}/api/mcp/${token}` });
 }
+
+// 내 연결 주소 목록 (토큰 원문은 없음)
+export async function GET() {
+  const uid = await getServerUserId();
+  const db = getSupabaseAdmin();
+  if (!uid || !db) return Response.json({ tokens: [] });
+  const { data } = await db.from('mcp_tokens').select('id,label,created_at,last_used_at,revoked_at').eq('user_id', uid).order('created_at', { ascending: false });
+  return Response.json({ tokens: data ?? [] });
+}
+
+// 연결 주소 해지: DELETE /api/mcp-token?id=...
+export async function DELETE(req: Request) {
+  const uid = await getServerUserId();
+  const db = getSupabaseAdmin();
+  const id = new URL(req.url).searchParams.get('id');
+  if (!uid || !db || !id) return Response.json({ error: { code: 'bad_request', message: '해지할 주소를 찾지 못했어요.' } }, { status: 400 });
+  await db.from('mcp_tokens').update({ revoked_at: new Date().toISOString() }).eq('user_id', uid).eq('id', id);
+  return Response.json({ ok: true });
+}

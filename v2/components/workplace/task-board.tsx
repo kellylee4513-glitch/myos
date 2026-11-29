@@ -2,6 +2,7 @@
 // 이번 주 일정: 노션 Creator's Companion식 보드 · 목록 · 캘린더 + 사이드 보기 (design/package-v5 시안)
 import { useState } from 'react';
 import type { ContentTask, TaskStatus } from '../../lib/types';
+import { addTask } from '../../lib/repo';
 
 const S: Record<TaskStatus, string> = { idea: '아이디어', make: '만드는 중', appr: '승인 대기', sched: '예약됨', done: '게시됨' };
 const BOARD: TaskStatus[] = ['idea', 'make', 'appr', 'sched', 'done'];
@@ -19,7 +20,10 @@ function Icon({ t }: { t: ContentTask }) {
   return <svg {...p}><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M10 9.5v5l4-2.5z" /></svg>;
 }
 
-export function TaskBoard({ tasks, onUpdate }: { tasks: ContentTask[]; onUpdate: (id: string, patch: Partial<ContentTask>) => void }) {
+export function TaskBoard({ tasks, onUpdate, onAdded }: { tasks: ContentTask[]; onUpdate: (id: string, patch: Partial<ContentTask>) => void; onAdded?: () => void }) {
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState({ title: '', channel: '인스타' });
+  const submit = async (e: React.FormEvent) => { e.preventDefault(); if (!draft.title.trim()) return; await addTask({ title: draft.title.trim(), channel: draft.channel, skill: '', status: 'idea', due: '아이디어' }); setDraft({ title: '', channel: draft.channel }); setAdding(false); onAdded?.(); window.dispatchEvent(new Event('myai:data')); };
   const [view, setView] = useState<'board' | 'list' | 'cal'>('board');
   const [ch, setCh] = useState('전체');
   const [peek, setPeek] = useState<string | null>(null);
@@ -42,8 +46,12 @@ export function TaskBoard({ tasks, onUpdate }: { tasks: ContentTask[]; onUpdate:
           {(['board', 'list', 'cal'] as const).map(v => <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{{ board: '보드', list: '목록', cal: '캘린더' }[v]}</button>)}
         </div>
         <div className="t-filter">{CHANNELS.map(c => <span key={c} role="button" tabIndex={0} className={ch === c ? 'on' : ''} onClick={() => setCh(c)} onKeyDown={e => e.key === 'Enter' && setCh(c)}>{c}</span>)}</div>
-        <button className="myai-button myai-primary" style={{ marginLeft: 'auto' }} data-info="새 콘텐츠">＋ 새 콘텐츠</button>
+        <button className="myai-button myai-primary" style={{ marginLeft: 'auto' }} onClick={() => setAdding(a => !a)}>＋ 새 콘텐츠</button>
       </div>
+      {adding && <form className="myai-command" onSubmit={submit} style={{ marginBottom: 10 }}>
+        <select aria-label="채널" value={draft.channel} onChange={e => setDraft({ ...draft, channel: e.target.value })} style={{ background: 'transparent', color: 'inherit', border: 0, font: 'inherit' }}>{CHANNELS.slice(1).concat('스마트스토어').map(c => <option key={c} style={{ background: '#0d0b14' }}>{c}</option>)}</select>
+        <input autoFocus aria-label="새 콘텐츠 제목" placeholder="예: 시험 D-14 공부법 릴스" value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} />
+        <button type="submit" aria-label="아이디어로 추가">↑</button></form>}
 
       {view === 'board' && <div className="t-view t-board">
         {BOARD.map(s => {
@@ -54,7 +62,7 @@ export function TaskBoard({ tasks, onUpdate }: { tasks: ContentTask[]; onUpdate:
               <b>{t.title}</b><small>{t.skill}</small>
               <div className="t-cf"><span className="t-date">{t.due}</span>{(s === 'appr' || s === 'make') && action(t)}</div>
             </div>)}
-            {s === 'idea' && <button className="t-addc" data-info="아이디어 기록">＋ 아이디어 기록</button>}
+            {s === 'idea' && <button className="t-addc" onClick={() => setAdding(true)}>＋ 아이디어 기록</button>}
           </div>;
         })}
       </div>}

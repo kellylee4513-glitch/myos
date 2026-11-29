@@ -23,6 +23,7 @@ async function post<T>(url: string, body: unknown): Promise<T> {
 
 export function SkillsView() {
   const [skillId, setSkillId] = useState('blog');
+  useEffect(() => { const q = new URLSearchParams(location.search).get('skill'); if (q && SKILLS.some(s => s.id === q)) setSkillId(q); }, []);
   const skill = SKILLS.find(s => s.id === skillId)!;
   const [inputs, setInputs] = useState<Record<string, string>>(DEFAULTS.blog);
   const [rules, setRules] = useState<SkillRule[]>([]);

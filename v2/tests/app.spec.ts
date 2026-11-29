@@ -46,3 +46,20 @@ test('Claude 커넥터(MCP) 데모 주소가 도구 목록을 돌려준다', asy
   const bad = await request.post('/api/mcp/not-a-token', { headers, data: { jsonrpc: '2.0', id: 3, method: 'tools/list' } });
   expect(bad.status()).toBe(401);
 });
+
+test('비서 답변 · 빠른 기록 저장 · 새 콘텐츠 추가', async ({ page }, info) => {
+  await page.goto('/');
+  await page.getByRole('textbox', { name: 'AI 요청' }).fill('이번 주 홍보 계획 세워 줘');
+  await page.getByRole('textbox', { name: 'AI 요청' }).press('Enter');
+  await expect(page.locator('#chat-message')).toContainText('Workplace 아이디어 칸');
+  if (info.project.name === 'mobile') return; // 모바일은 비서 패널이 열리고 닫히는 흐름이 달라 PC에서만 확인
+  await page.getByRole('textbox', { name: '빠른 기록' }).fill('고객 문의: 기출 해설 PDF 언제 나와요?');
+  await page.getByRole('button', { name: '저장' }).click();
+  await expect(page.locator('#record-status')).toContainText('사업 기억(고객)');
+  await page.goto('/workplace');
+  await expect(page.locator('.t-col.idea .t-card')).toHaveCount(5);
+  await page.getByRole('button', { name: '＋ 새 콘텐츠' }).click();
+  await page.getByRole('textbox', { name: '새 콘텐츠 제목' }).fill('시험 D-14 공부법 릴스');
+  await page.getByRole('button', { name: '아이디어로 추가' }).click();
+  await expect(page.locator('.t-col.idea .t-card')).toHaveCount(6);
+});

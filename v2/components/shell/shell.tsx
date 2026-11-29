@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useShellData } from './use-shell-data';
+import { assistantReply, quickRecord } from '../../lib/assistant/reply';
 
 const NAV: Record<string, string> = { '/': 'home', '/memory': 'memory', '/approval': 'approval', '/workplace': 'workplacep', '/skills': 'skillsp', '/growth': 'growthp', '/explore': 'explore', '/settings': 'settings', '/pricing': 'pricing' };
 
@@ -24,7 +25,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
   // 시안의 공통 동작: 링크 · 비서 열기 · 추천 질문 · 안내창 · 필터 · 가로 넘기기
   useEffect(() => {
     const el = root.current!;
-    const say = (text: string) => { const m = el.querySelector('#chat-message'); if (m) m.textContent = '샘플 요청 · ' + text; el.querySelector('#assistant')?.classList.add('is-open'); };
+    const say = (text: string) => {
+      const m = el.querySelector('#chat-message') as HTMLElement | null;
+      el.querySelector('#assistant')?.classList.add('is-open');
+      if (!m) return;
+      m.style.whiteSpace = 'pre-line'; m.textContent = '생각 중…';
+      assistantReply(text).then(r => { m.textContent = r; }).catch(() => { m.textContent = '잠시 후 다시 물어봐 주세요.'; });
+    };
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
       const a = t.closest('a[href^="/"]') as HTMLAnchorElement | null;
@@ -35,6 +42,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       if (b.dataset.info) setInfo(b.dataset.info);
       if (b.dataset.prompt) say(b.dataset.prompt);
       if (b.dataset.go) router.push(b.dataset.go);
+      if (b.hasAttribute('data-record')) { el.querySelector('#assistant')?.classList.add('is-open'); (el.querySelector('.myai-record textarea') as HTMLTextAreaElement | null)?.focus(); }
       if (b.hasAttribute('data-add')) { b.textContent = '내 무기에 추가됨'; b.disabled = true; }
       if (b.dataset.filter) {
         el.querySelectorAll('[data-filter]').forEach(i => i.setAttribute('aria-pressed', String(i === b)));
@@ -45,7 +53,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const onSubmit = (e: SubmitEvent) => {
       const f = e.target as HTMLFormElement;
       if (f.hasAttribute('data-chat')) { e.preventDefault(); const i = f.querySelector('input')!; if (i.value.trim()) say(i.value.trim()); f.reset(); }
-      if (f.classList.contains('myai-record')) { e.preventDefault(); const s = el.querySelector('#record-status'); if (s) s.textContent = '빠른 기록에 저장했어요. 사업 기억에서 확인할 수 있어요.'; f.reset(); }
+      if (f.classList.contains('myai-record')) {
+        e.preventDefault(); const v = f.querySelector('textarea')!.value.trim(); const s = el.querySelector('#record-status');
+        if (v) quickRecord(v).then(k => { if (s) s.textContent = `사업 기억(${k})에 저장했어요.`; }).catch(() => { if (s) s.textContent = '저장하지 못했어요.'; });
+        f.reset();
+      }
     };
     el.addEventListener('click', onClick); el.addEventListener('submit', onSubmit);
     return () => { el.removeEventListener('click', onClick); el.removeEventListener('submit', onSubmit); };
@@ -89,7 +101,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   </section>
   <section className="myai-glass"><div className="myai-head"><span className="myai-icon">✎</span><h2>빠른 기록</h2></div><form className="myai-record"><textarea aria-label="빠른 기록" placeholder="고객 문의, 아이디어, 링크를 기록하세요" required></textarea><button type="submit" className="myai-button myai-primary">저장</button></form><p id="record-status" className="myai-note" role="status"></p></section>
 </aside>
-<nav className="myai-bottom" aria-label="모바일 메뉴"><a href="/" data-nav="home">⌂ 홈</a><a href="/approval" data-nav="approval">✓ 승인함</a><button className="myai-orb" data-assistant aria-label="AI 비서 열기"><img src="/assets/orb.webp" alt="" /></button><a href="/explore" data-nav="explore">◇ AI 탐색</a><a href="/growth">↗ 성장</a></nav>
+<nav className="myai-bottom" aria-label="모바일 메뉴"><a href="/" data-nav="home">⌂ 홈</a><a href="/approval" data-nav="approval">✓ 승인함{approvals > 0 && <b className="myai-count" style={{ marginLeft: 4 }}>{approvals}</b>}</a><button className="myai-orb" data-assistant aria-label="AI 비서 열기"><img src="/assets/orb.webp" alt="" /></button><a href="/workplace" data-nav="workplacep">▦ 이번 주</a><a href="/settings" data-nav="settings">⚙ 설정</a></nav>
       {info && <div className="p-dim" style={{ justifyContent: 'center', alignItems: 'center' }} onClick={() => setInfo(null)}><div className="p-modal" role="dialog" aria-label={info}><div className="p-sh-top"><h3>{info}</h3><button className="p-x" onClick={() => setInfo(null)} aria-label="닫기">✕</button></div><p className="p-need">이 기능은 다음 업데이트에서 연결돼요.</p></div></div>}
     </div>
   );
