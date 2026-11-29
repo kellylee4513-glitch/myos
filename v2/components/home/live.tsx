@@ -10,7 +10,7 @@ export function HomeApproval() {
   const first = items[0];
   return (
     <article id="approval" className="myai-glass myai-approval">
-      <div className="myai-head"><span className="myai-icon">✓</span><h2>승인함</h2><span className="myai-pill myai-count">{items.length}건</span></div>
+      <div className="myai-head"><span className="myai-icon">✓</span><h2>승인함</h2><span className="myai-pill myai-count">게시 {items.length}건</span></div>
       {first ? <div className="myai-inset"><small>{first.skill} · {first.due ?? '일정 미정'}</small><p><strong>{first.title}</strong></p>
         <div className="myai-actions"><a className="myai-button" href="/approval">전체 보기</a><button className="myai-button myai-primary" onClick={() => update(first.id, { status: 'sched' })}>승인 · 예약</button></div></div>
         : <div className="myai-inset"><small>확인할 게 없어요</small><p><strong>AI 팀이 이번 주 작업을 만드는 중이에요.</strong></p><div className="myai-actions"><a className="myai-button" href="/workplace">작업대 보기</a></div></div>}
