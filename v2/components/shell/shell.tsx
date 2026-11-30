@@ -34,6 +34,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     };
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
+      // 비서 창은 평소 닫혀 있다: 열린 상태에서 바깥을 누르면 닫는다
+      const rail = el.querySelector('#assistant');
+      if (rail?.classList.contains('is-open') && !t.closest('#assistant, [data-assistant], [data-prompt], [data-record], [data-chat]')) rail.classList.remove('is-open');
       const a = t.closest('a[href^="/"]') as HTMLAnchorElement | null;
       if (a && !e.metaKey && !e.ctrlKey && a.target !== '_blank') { e.preventDefault(); router.push(a.getAttribute('href')!); return; }
       const b = t.closest('button') as HTMLButtonElement | null;
@@ -59,8 +62,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
         f.reset();
       }
     };
-    el.addEventListener('click', onClick); el.addEventListener('submit', onSubmit);
-    return () => { el.removeEventListener('click', onClick); el.removeEventListener('submit', onSubmit); };
+    el.addEventListener('click', onClick);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') el.querySelector('#assistant')?.classList.remove('is-open'); };
+    window.addEventListener('keydown', onKey); el.addEventListener('submit', onSubmit);
+    return () => { el.removeEventListener('click', onClick); window.removeEventListener('keydown', onKey); el.removeEventListener('submit', onSubmit); };
   }, [router]);
 
   return (

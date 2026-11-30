@@ -394,3 +394,12 @@ button.myai-pill{font-family:inherit;font-size:11px;min-height:0;padding:3px 8px
 /* 빈 공간 안내 카드 */
 .x-guide{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.x-guide div{padding:14px;border-radius:14px;border:1px solid #2f2640;background:#0c0a12;display:grid;gap:4px}.x-guide b{font-size:13px}.x-guide small{color:var(--myai-muted);font-size:12px;line-height:1.5}.x-guide i{font-style:normal;color:#bf9bff;font-size:12px;font-weight:700}
 @media(max-width:720px){.x-guide{grid-template-columns:1fr}}
+/* MYAI 비서 창: PC에서도 평소 닫힘, 오른쪽 위 구슬(오브)로 열고 × · Esc · 바깥 클릭으로 닫기 */
+@media(min-width:721px){
+  .myai-shell{grid-template-columns:224px minmax(0,1fr)}
+  .myai-rail{display:none}
+  .myai-rail.is-open{display:flex;position:fixed;inset:10px 10px 10px auto;height:auto;width:min(360px,calc(100% - 20px));z-index:20;border:1px solid var(--myai-edge);border-radius:16px;box-shadow:0 24px 70px #000c,0 0 0 1px #a77aff22}
+  .myai-close{display:block;margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:inherit;cursor:pointer;opacity:.8}
+  .myai-close:hover{opacity:1}
+  .myai-top .myai-orb{cursor:pointer}
+}
