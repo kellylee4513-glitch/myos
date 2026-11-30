@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"/myos/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/myos/_next/static/chunks/3zt_16xndew4w.js"
+6:I[22016,["$2","$5"],""]
+a:"/myos/_next/static/chunks/1toqzg1tnezze.js"
+b:"/myos/_next/static/chunks/2pjndxbpz2f9q.js"
+c:I[30411,["$2","$a","$b"],"Shell"]
+12:"/myos/_next/static/chunks/355q0ymyr6qrq.js"
+13:I[26136,["$2","$a","$b","$12"],"ClaudeConnect"]
+14:I[97367,["$2"],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+:HL["/myos/_next/static/chunks/15684l8h-ywhs.css","style"]
+8:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"myai-page","children":[["$","header",null,{"className":"myai-welcome","children":[["$","h1",null,{"children":"설정"}],["$","p",null,{"children":"연동, 플랜, 계정을 관리해요."}]]}],["$","article",null,{"className":"myai-glass","children":[["$","div",null,{"className":"myai-head","children":[["$","span",null,{"className":"myai-icon","children":"⇄"}],["$","h2",null,{"children":"연동"}]]}],["$","ul",null,{"className":"myai-list","children":[["$","li","AI 글쓰기",{"children":[["$","small",null,{"children":"지금은 정해진 예시 글로 보여 줘요"}],"AI 글쓰기",["$","span",null,{"style":{"marginLeft":"auto","display":"inline-flex","gap":8,"alignItems":"center"},"children":["$undefined",["$","span",null,{"className":"myai-pill x-off","children":"샘플로 동작 중"}]]}]]}],["$","li","로그인·저장",{"children":[["$","small",null,{"children":"로그인하면 기기 사이에 저장돼요"}],"로그인·저장",["$","span",null,{"style":{"marginLeft":"auto","display":"inline-flex","gap":8,"alignItems":"center"},"children":[["$","a",null,{"className":"myai-button","href":"/login","children":"로그인"}],["$","span",null,{"className":"myai-pill","children":"사용할 수 있어요"}]]}]]}],["$","li","결제",{"children":[["$","small",null,{"children":"지금은 예시 결제만 볼 수 있어요"}],"결제",["$","span",null,{"style":{"marginLeft":"auto","display":"inline-flex","gap":8,"alignItems":"center"},"children":["$undefined",["$","span",null,{"className":"myai-pill x-off","children":"출시 전이에요"}]]}]]}]]}]]}],["$","$L13",null,{}],["$","article",null,{"className":"myai-glass","style":{"marginTop":12},"children":[["$","div",null,{"className":"myai-head","children":[["$","span",null,{"className":"myai-icon","children":"◇"}],["$","h2",null,{"children":"플랜 · 결제"}],["$","a",null,{"className":"myai-button myai-primary","href":"/pricing","style":{"marginLeft":"auto"},"children":"요금제 보기"}]]}],["$","p",null,{"className":"myai-note","children":"플랜 변경, 결제 수단, 해지는 요금제 화면에서 할 수 있어요."}]]}],["$","article",null,{"className":"myai-glass","style":{"marginTop":12},"children":[["$","div",null,{"className":"myai-head","children":[["$","span",null,{"className":"myai-icon","children":"◎"}],["$","h2",null,{"children":"계정"}],["$","a",null,{"className":"myai-button","href":"/login","style":{"marginLeft":"auto"},"children":"로그인"}]]}],["$","p",null,{"className":"myai-note","children":"로그인하면 사업 기억과 스킬이 모든 기기에 저장돼요. 로그인 전에는 이 브라우저에만 저장돼요."}]]}]]}],[["$","script","script-0",{"src":"/myos/_next/static/chunks/355q0ymyr6qrq.js","async":true}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$8"}}]]
+e:[["children",{"s":"settings","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@f","v":"$10","s":"$8"},"c":"$Q11"}]]
+9:[["children",{"s":"(main)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/myos/_next/static/chunks/1toqzg1tnezze.js","async":true}],["$","script","script-1",{"src":"/myos/_next/static/chunks/2pjndxbpz2f9q.js","async":true}]],["$","$Lc",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"p-result","children":["$","section",null,{"className":"myai-glass","children":[["$","h1",null,{"children":"페이지를 찾을 수 없어요"}],["$","p",null,{"children":"주소가 바뀌었거나 없는 페이지예요."}],["$","div",null,{"className":"myai-actions","children":[["$","$L6",null,{"className":"myai-button myai-primary","href":"/","children":"홈으로"}],["$","$L6",null,{"className":"myai-button","href":"/workplace","children":"Workplace로"}]]}]]}]}],[]]}]}]]}],"p":"$@d","v":null,"s":"$8"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/myos/_next/static/chunks/15684l8h-ywhs.css","precedence":"next"}],["$","script","script-0",{"src":"/myos/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"ko","children":["$","body",null,{"className":"myai-premium","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"p-result","children":["$","section",null,{"className":"myai-glass","children":[["$","h1",null,{"children":"페이지를 찾을 수 없어요"}],["$","p",null,{"children":"주소가 바뀌었거나 없는 페이지예요."}],["$","div",null,{"className":"myai-actions","children":[["$","$L6",null,{"className":"myai-button myai-primary","href":"/","children":"홈으로"}],["$","$L6",null,{"className":"myai-button","href":"/workplace","children":"Workplace로"}]]}]]}]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07060a"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"설정 · MYAI OS"}],["$","meta","1",{"name":"description","content":"나를 기억하고, 내 업무를 스킬로 저장하고, AI 팀이 1인 사업을 키우는 운영체제"}],["$","link","2",{"rel":"manifest","href":"/myos/manifest.webmanifest"}],["$","meta","3",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","4",{"name":"apple-mobile-web-app-title","content":"MYAI OS"}],["$","meta","5",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}]]}]}],null]}],null]}],"p":"$@1c","v":null,"s":"$8"}},"a":"$@1d","u":"$@1e","b":"PPBUwVI50qbdjkR_erNnP"}
+16:null
+8:300
+1e:true
+8:C
+1d:0
+f:"$undefined"
+d:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+17:"$undefined"

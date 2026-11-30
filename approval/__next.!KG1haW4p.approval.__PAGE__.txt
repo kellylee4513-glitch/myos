@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"/myos/_next/static/chunks/3qfy96eoyh-ek.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/myos/_next/static/chunks/3zt_16xndew4w.js"
+6:I[22016,["$2","$5"],""]
+a:"/myos/_next/static/chunks/1toqzg1tnezze.js"
+b:"/myos/_next/static/chunks/2pjndxbpz2f9q.js"
+c:I[30411,["$2","$a","$b"],"Shell"]
+12:"/myos/_next/static/chunks/3wxig9tykifmn.js"
+13:I[4989,["$2","$a","$b","$12"],"ApprovalView"]
+14:I[97367,["$2"],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$2"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2"],"$1a"]
+:HL["/myos/_next/static/chunks/15684l8h-ywhs.css","style"]
+8:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L13",null,{}],[["$","script","script-0",{"src":"/myos/_next/static/chunks/3wxig9tykifmn.js","async":true}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$8"}}]]
+e:[["children",{"s":"approval","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@f","v":"$10","s":"$8"},"c":"$Q11"}]]
+9:[["children",{"s":"(main)","h":96,"d":{"r":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/myos/_next/static/chunks/1toqzg1tnezze.js","async":true}],["$","script","script-1",{"src":"/myos/_next/static/chunks/2pjndxbpz2f9q.js","async":true}]],["$","$Lc",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"p-result","children":["$","section",null,{"className":"myai-glass","children":[["$","h1",null,{"children":"페이지를 찾을 수 없어요"}],["$","p",null,{"children":"주소가 바뀌었거나 없는 페이지예요."}],["$","div",null,{"className":"myai-actions","children":[["$","$L6",null,{"className":"myai-button myai-primary","href":"/","children":"홈으로"}],["$","$L6",null,{"className":"myai-button","href":"/workplace","children":"Workplace로"}]]}]]}]}],[]]}]}]]}],"p":"$@d","v":null,"s":"$8"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/myos/_next/static/chunks/15684l8h-ywhs.css","precedence":"next"}],["$","script","script-0",{"src":"/myos/_next/static/chunks/3qfy96eoyh-ek.js","async":true}]],["$","html",null,{"lang":"ko","children":["$","body",null,{"className":"myai-premium","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"p-result","children":["$","section",null,{"className":"myai-glass","children":[["$","h1",null,{"children":"페이지를 찾을 수 없어요"}],["$","p",null,{"children":"주소가 바뀌었거나 없는 페이지예요."}],["$","div",null,{"className":"myai-actions","children":[["$","$L6",null,{"className":"myai-button myai-primary","href":"/","children":"홈으로"}],["$","$L6",null,{"className":"myai-button","href":"/workplace","children":"Workplace로"}]]}]]}]}],[]]}]}]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07060a"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"승인함 · MYAI OS"}],["$","meta","1",{"name":"description","content":"나를 기억하고, 내 업무를 스킬로 저장하고, AI 팀이 1인 사업을 키우는 운영체제"}],["$","link","2",{"rel":"manifest","href":"/myos/manifest.webmanifest"}],["$","meta","3",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","4",{"name":"apple-mobile-web-app-title","content":"MYAI OS"}],["$","meta","5",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}]]}]}],null]}],null]}],"p":"$@1c","v":null,"s":"$8"}},"a":"$@1d","u":"$@1e","b":"PPBUwVI50qbdjkR_erNnP"}
+16:null
+8:300
+1e:true
+8:C
+1d:0
+f:"$undefined"
+d:"$undefined"
+7:"$undefined"
+1c:"$undefined"
+17:"$undefined"
