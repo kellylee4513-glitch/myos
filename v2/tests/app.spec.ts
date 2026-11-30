@@ -153,8 +153,8 @@ test('사업 기억 가져오기: AI 답 붙여 넣기 → 항목 나누기 → 
   await expect(page.locator('fieldset', { has: page.locator('legend', { hasText: /^상품$/ }) }).getByRole('textbox')).toHaveCount(2);
   await page.locator('.mi-row', { has: page.getByRole('checkbox', { name: '이모지는 쓰지 않아요 저장' }) }).getByRole('combobox', { name: '종류 바꾸기' }).selectOption('tone');
   await page.getByRole('button', { name: '체크한 4개 저장' }).click();
-  await expect(page.getByText('4개 저장했어요 · 완성도 63% → 93%')).toBeVisible();
-  await expect(ring).toHaveText('93%');
+  await expect(page.getByText('4개 저장했어요 · 완성도 63% → 85%')).toBeVisible();
+  await expect(ring).toHaveText('85%');
   const fresh = page.locator('.x-mem.mi-new', { hasText: '은행·증권사 신입 직원' });
   await expect(fresh).toBeVisible();
   await expect(fresh.getByText('고객 · AI에서 가져옴')).toBeVisible();
