@@ -27,6 +27,11 @@ export function ApprovalView() {
         {pending.map(c => <div key={c.id} className="w-inbox"><div className="w-ib"><span className="w-ch">규칙</span><div><b>&quot;{c.text}&quot;</b><small>피드백 &quot;{c.feedback}&quot; · {c.reason}</small></div></div>
           <div className="myai-actions"><button className="myai-button" onClick={() => decide(c, false)}>보류</button><button className="myai-button myai-primary" onClick={() => decide(c, true)}>승인하고 적용</button></div></div>)}
       </article>
+      <div className="x-guide" aria-label="승인 흐름">
+        <div><i>1 · AI 팀</i><b>초안을 만들어요</b><small>스킬과 사업 기억, 승인한 규칙으로 글·DM을 준비해요.</small></div>
+        <div><i>2 · 대표님</i><b>여기서 확인해요</b><small>승인한 것만 예약되고, 보류하면 이유를 다음 초안에 반영해요.</small></div>
+        <div><i>3 · 발행</i><b>정한 시간에 올라가요</b><small>게시 여부는 Workplace 보드와 My Skills 기록에 남아요.</small></div>
+      </div>
     </section>
   );
 }

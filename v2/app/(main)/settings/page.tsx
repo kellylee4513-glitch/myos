@@ -4,7 +4,7 @@ import { hasClaude, hasSupabase, hasToss } from '../../../lib/config';
 import { ClaudeConnect } from '../../../components/settings/claude-connect';
 export const metadata = { title: '설정 · MYAI OS' };
 export default function Page() {
-  const row = (name: string, on: boolean, how: string) => <li key={name}><small>{on ? '연결됨' : '연결 안 됨'}</small>{name}<span className={`myai-pill${on ? '' : ' myai-demo'}`} style={{ marginLeft: 'auto' }}>{on ? '사용 중' : how}</span></li>;
+  const row = (name: string, on: boolean, how: string) => <li key={name}><small>{on ? '연결됨' : '연결 안 됨'}</small>{name}<span className={`myai-pill${on ? '' : ' x-off'}`} style={{ marginLeft: 'auto' }}>{on ? '사용 중' : how}</span></li>;
   return (
     <section className="myai-page">
       <header className="myai-welcome"><h1>설정</h1><p>연동, 플랜, 계정을 관리해요.</p></header>

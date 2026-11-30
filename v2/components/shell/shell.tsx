@@ -87,7 +87,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 <main className="myai-main">
 <header className="myai-top">
     <a className="myai-brand myai-mobile-brand" href="/"><img src="/assets/star.webp" alt="" /><strong>MYAI OS</strong></a>
-    <button className="myai-search" data-info="검색">⌕ 기억, 템플릿, 결과물 검색 <kbd>⌘ K</kbd></button>
+    <button className="myai-search" data-info="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg> 기억, 템플릿, 결과물 검색 <kbd>⌘ K</kbd></button>
     {demo && <span className="myai-pill myai-demo">샘플 데이터</span>}
     <button className="myai-orb" data-assistant aria-label="MYAI 비서 열기"><img src="/assets/orb.webp" alt="" /></button>
   </header>

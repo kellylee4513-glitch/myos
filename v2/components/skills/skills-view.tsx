@@ -153,9 +153,9 @@ export function SkillsView() {
       <article className="myai-glass" style={{ marginTop: 12 }}>
         <div className="myai-head"><span className="myai-icon myai-rose">↻</span><h2>피드백으로 똑똑해지기</h2>{pending[0] && <span className="k-fb"><em>👎 &quot;{pending[0].feedback}&quot;</em>→<b>{pending[0].text}</b></span>}</div>
         {pending.length === 0 && <p className="myai-note" style={{ marginTop: 8 }}>{lastApproved.length ? `최근 승인한 규칙: "${lastApproved[lastApproved.length - 1].text}" · 다음 실행부터 반영돼요.` : '결과에 피드백을 남기면 AI가 규칙 후보를 만들어요. 승인한 것만 다음 실행에 반영돼요.'}</p>}
-        {pending.map(c => <div key={c.id} className="myai-actions" style={{ marginTop: 12, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-          <span className="x-src">&quot;{c.text}&quot; · {c.reason} · 적용 범위: 이 스킬 · 다음 실행부터</span>
-          <button className="myai-button" onClick={() => decide(c, false)}>보류</button><button className="myai-button myai-primary" onClick={() => decide(c, true)}>✓ 승인하고 적용</button></div>)}
+        {pending.map(c => <div key={c.id} className="k-fbrow">
+          <p className="x-src">&quot;{c.text}&quot; · {c.reason} · 적용 범위: 이 스킬 · 다음 실행부터</p>
+          <div className="myai-actions"><button className="myai-button" onClick={() => decide(c, false)}>보류</button><button className="myai-button myai-primary" onClick={() => decide(c, true)}>✓ 승인하고 적용</button></div></div>)}
       </article>
 
       <div className="x-grid">

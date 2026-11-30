@@ -358,3 +358,42 @@
 .o-room.ceo .o-nm{color:#f6cf8e}
 @media(max-width:700px){.o-band{flex-wrap:wrap}.o-band .g-st{margin-left:0}.o-scene .o-room.ceo{order:-1;grid-column:1/-1}}
 @media(max-width:700px){.o-band{flex-wrap:nowrap;padding:8px 12px}.o-band.sec span{display:none}.o-band.lib span{font-size:11px}.o-band.sec img{width:24px;height:24px}.o-band .g-st{margin-left:auto}}
+
+/* ── PC 다듬기 (2026-11-30): 깨짐·겹침·글자 쪼개짐·빈 공간 정리. 색·모양은 그대로 */
+@media(max-width:1190px) and (min-width:721px){.myai-shell{grid-template-columns:224px minmax(0,1fr)}}
+.myai-main{word-break:keep-all}
+.myai-head h2{white-space:nowrap}.x-tag{white-space:nowrap}
+@media(max-width:1360px){.myai-cards .x-tag{display:none}}
+.myai-welcome h1{font-weight:700}
+.myai-search{justify-content:flex-start;gap:8px;text-align:left}.myai-search kbd{margin-left:auto}.myai-search svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;opacity:.8}
+/* 홈 브리핑: 그림이 글자·시간을 덮지 않게 (그림은 자르지 않고 크기만) */
+.myai-brief-body{max-width:64%;position:relative;z-index:1}
+.myai-brief img{width:36%;right:0}
+.myai-brief .myai-head{position:relative;z-index:1}.myai-brief .myai-head small{background:#0c0a12cc;padding:2px 8px;border-radius:999px}
+/* 홈 My Skills 버튼 크기 통일 */
+.myai-premium .myai-tiles>*{font-size:11px;font-weight:580;line-height:1.25}
+/* 사업 기억 칩·버튼 크기 통일 */
+.x-tags{align-items:center}
+button.myai-pill{font-family:inherit;font-size:11px;min-height:0;padding:3px 8px;line-height:1.3}
+.x-mem{align-content:start}
+/* Workplace 콘텐츠 보드: 좁은 칸에서 글자 쪼개짐 방지 */
+.t-ch,.t-addc,.t-date{white-space:nowrap}
+#workplacep .t-board{grid-template-columns:repeat(5,minmax(140px,1fr));overflow-x:auto;padding-bottom:4px}
+.o-note{margin-top:14px;color:#9a8fb0}
+/* Skills: 스킬 카드 줄 꽉 채우기, 설명 2줄 */
+.k-row{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.k-card small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.k-fbrow{display:grid;gap:10px;margin-top:12px}.k-fbrow .x-src{line-height:1.5}.k-fbrow .myai-actions{justify-content:flex-end}
+.x-grid>.myai-glass{align-self:start}
+/* AI 탐색: 대표 이미지 자르지 않고 전체 보이기, 화살표가 카드 안 덮게 */
+.a-hero .r{display:grid;place-items:center}.a-hero .r img{object-fit:contain}
+.a-rail-wrap{padding:0 26px}.a-nav.l{left:0}.a-nav.r{right:0}
+.a-expect b{white-space:nowrap}
+/* 설정: 연결 안 됨 = 주황 */
+.myai-pill.x-off{color:#f0c27a;border-color:#6e5733;background:#1d1609}.myai-pill.x-off::before{content:'';width:6px;height:6px;border-radius:50%;background:#f0b45e}
+.myai-list li>small{font-size:12px}
+/* 요금제: 예시 버튼 숨김 */
+.p-demo{display:none}.p-safe{margin-top:16px}
+/* 빈 공간 안내 카드 */
+.x-guide{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.x-guide div{padding:14px;border-radius:14px;border:1px solid #2f2640;background:#0c0a12;display:grid;gap:4px}.x-guide b{font-size:13px}.x-guide small{color:var(--myai-muted);font-size:12px;line-height:1.5}.x-guide i{font-style:normal;color:#bf9bff;font-size:12px;font-weight:700}
+@media(max-width:720px){.x-guide{grid-template-columns:1fr}}

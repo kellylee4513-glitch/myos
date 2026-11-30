@@ -13,6 +13,11 @@ export function GrowthView() {
         <div className="x-issue"><span className="no">2</span><div><b>상세페이지에 후기가 없어요</b><small>구매 전 망설이는 댓글 12건</small></div><a className="myai-button" href="/skills?skill=review-dm">후기 요청 DM</a></div>
         <div className="x-issue"><span className="no">3</span><div><b>영상 콘텐츠가 부족해요</b><small>릴스 반응은 좋은데 주 1회뿐이에요</small></div><a className="myai-button" href="/explore">AI 탐색 추천 →</a></div></article>
     </div>
+    <div className="x-guide" aria-label="진단 안내">
+      <div><i>매주 월요일 07:00</i><b>자동으로 다시 진단해요</b><small>지난주와 비교해 점수가 어떻게 바뀌었는지 보여 줘요.</small></div>
+      <div><i>고친 만큼</i><b>점수가 올라가요</b><small>약한 점의 버튼으로 바로 고치면 다음 진단에 반영돼요.</small></div>
+      <div><i>실제 숫자만</i><b>판매처에서 확인한 값</b><small>확인되지 않은 숫자는 '미측정'으로 표시해요.</small></div>
+    </div>
   </section>
   );
 }
