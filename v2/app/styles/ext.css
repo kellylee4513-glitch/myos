@@ -462,3 +462,4 @@ button.t-pk-x:focus-visible,button.t-tog:focus-visible,.t-card:focus-visible,.t-
 .x-toast .myai-button{padding:6px 12px;min-height:0}
 .x-toast-x{background:none;border:0;color:var(--myai-muted);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
 @media(max-width:720px){.x-toast-wrap{bottom:calc(70px + env(safe-area-inset-bottom))}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

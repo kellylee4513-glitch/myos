@@ -185,3 +185,6 @@ dialog.w3d-dialog .actions{margin-top:6px}
 dialog.w3d-dialog .w3d-danger{margin-right:auto;color:var(--myai-rose);border-color:var(--line)}
 dialog.w3d-dialog .w3d-danger:hover{border-color:var(--myai-rose)}
 dialog.w3d-dialog .w3d-save{background:linear-gradient(135deg,var(--myai-violet),var(--myai-accent));border-color:var(--myai-accent);color:var(--myai-text);font-weight:600}
+/* 넓은 화면에서 사무실 그림이 너무 커지지 않게: 최대 폭 제한 + 가운데 정렬 (그림은 자르지 않음) */
+.w3d #rooms.office{max-width:920px;margin-inline:auto}
+.w3d .office{max-width:none}

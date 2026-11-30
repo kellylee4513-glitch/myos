@@ -4,7 +4,7 @@ export function HomeView() {
   return (
 <section id="home" className="myai-page">
     <header className="myai-welcome"><h1>Good morning, Suhyeon<span>.</span></h1><p>오늘 무엇을 성장시킬까요?</p></header>
-    <form className="myai-command" data-chat><span aria-hidden="true">✦</span><input aria-label="AI 요청" placeholder="투운사 PDF 이번 주 홍보 계획 세워 줘" required /><button type="submit" aria-label="보내기">↗</button></form>
+    <form className="myai-command" data-chat><span aria-hidden="true">✦</span><input aria-label="AI 요청" placeholder="이번 주 홍보 계획 세워 줘" required /><button type="submit" aria-label="보내기">↗</button></form>
     <div className="myai-home-top">
       <article className="myai-glass myai-brief">
         <div className="myai-head"><span className="myai-icon">☼</span><h2>아침 브리핑</h2><small>오늘 07:00</small></div>

@@ -103,7 +103,7 @@ export function Office3D({ tasks }: { tasks: ContentTask[] }) {
         </button>
       </div>
       <section className="office">
-        <div className="bar"><h2>투운사 PDF 홍보 주간</h2>
+        <div className="bar"><h2 className="sr-only">AI 사무실</h2>
           <div><button aria-pressed={mode === 'office'} onClick={() => setMode('office')}>사무실</button> <button aria-pressed={mode === 'org'} onClick={() => setMode('org')}>조직도</button></div></div>
         <div id="rooms" className={mode}>
           <div className="fixed">{ceo}{sec}</div>
