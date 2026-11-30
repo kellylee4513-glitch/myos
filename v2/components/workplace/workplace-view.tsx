@@ -9,7 +9,7 @@ export function WorkplaceView() {
   const approvals = tasks.filter(t => t.status === 'appr').length;
   return (
 <section id="workplacep" className="myai-page">
-    <header className="myai-welcome"><h1>My Workplace</h1><p>무기로 만들고 · 승인하고 · 발행하는 오늘의 작업대예요.</p></header>
+    <header className="myai-welcome"><h1>My Workplace</h1><p>스킬로 만들고 · 승인하고 · 발행하는 오늘의 작업대예요.</p></header>
     <a className="o-notice" href="/approval"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg><b>대표님 확인 필요 <em>{approvals}건</em></b><span className="o-open">승인함 열기 ›</span></a>
     <Office3D tasks={tasks} />
     <TaskBoard tasks={tasks} onUpdate={update} />

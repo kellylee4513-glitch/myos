@@ -68,7 +68,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       if (b.dataset.go) router.push(b.dataset.go);
       if (b.dataset.go || b.dataset.prompt) setInfo(null);
       if (b.hasAttribute('data-record')) { el.querySelector('#assistant')?.classList.add('is-open'); (el.querySelector('.myai-record textarea') as HTMLTextAreaElement | null)?.focus(); }
-      if (b.hasAttribute('data-add')) { b.textContent = '내 무기에 추가됨'; b.disabled = true; }
+      if (b.hasAttribute('data-add')) { b.textContent = '내 스킬에 추가됨'; b.disabled = true; }
       if (b.dataset.filter) {
         el.querySelectorAll('[data-filter]').forEach(i => i.setAttribute('aria-pressed', String(i === b)));
         el.querySelectorAll<HTMLElement>('[data-category]').forEach(card => { card.hidden = b.dataset.filter !== '추천' && !card.dataset.category!.split(' ').includes(b.dataset.filter!); });
@@ -104,7 +104,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <a href="/approval" data-nav="approval"><span className="myai-icon">✓</span><span>승인함<small>내가 확인할 것</small></span>{approvals > 0 && <span className="myai-count" aria-label={`확인할 것 ${approvals}개`}>{approvals}</span>}</a>
     <p className="myai-section-label">내 사업 공간</p>
     <a href="/workplace" data-nav="workplacep"><span className="myai-icon myai-blue">▣</span><span>My Workplace<small>오늘의 작업대</small></span></a>
-    <a href="/skills" data-nav="skillsp"><span className="myai-icon myai-rose">✦</span><span>My Skills<small>내가 쓰는 무기</small></span></a>
+    <a href="/skills" data-nav="skillsp"><span className="myai-icon myai-rose">✦</span><span>My Skills<small>내가 쓰는 스킬</small></span></a>
     <a href="/growth" data-nav="growthp"><span className="myai-icon myai-mint">↗</span><span>My Growth<small>내 사업 분석</small></span></a>
     <p className="myai-section-label">발견</p>
     <a href="/explore" data-nav="explore"><span className="myai-icon">◇</span><span>AI 탐색<small>새 AI 써 보기</small></span></a>

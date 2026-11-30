@@ -161,11 +161,11 @@ export function SkillsView() {
 
   return (
     <section id="skillsp" className="myai-page">
-      <header className="myai-welcome"><h1>My Skills</h1><p>내가 쓰는 무기예요. 빈칸만 채우면 사업 기억이 자동으로 들어가고, 승인한 피드백으로 점점 나아져요.</p></header>
+      <header className="myai-welcome"><h1>My Skills</h1><p>내가 쓰는 스킬이에요. 빈칸만 채우면 사업 기억이 자동으로 들어가고, 승인한 피드백으로 점점 나아져요.</p></header>
       <div className="k-row">
         {SKILLS.map(s => <article key={s.id} className={`k-card${s.id === skillId ? ' on' : ''}`} role="button" tabIndex={0} onClick={() => setSkillId(s.id)} onKeyDown={e => e.key === 'Enter' && setSkillId(s.id)}>
           <span className="myai-icon myai-rose">{ICON[s.id] ?? '✦'}</span><b>{s.name}</b><small>{s.description}</small><div className="k-meta"><span>{s.credits} 크레딧</span><span>v{s.version}</span></div></article>)}
-        <a className="k-card add" href="/explore"><b>＋ 무기 추가</b><small>AI 탐색에서 가져오기</small></a>
+        <a className="k-card add" href="/explore"><b>＋ 스킬 추가</b><small>AI 탐색에서 가져오기</small></a>
       </div>
 
       <article className="myai-glass" style={{ marginTop: 12 }}>
