@@ -5,7 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabaseAdmin } from '../supabase/admin';
 import { SAMPLE_BRAIN, SAMPLE_CANDIDATES, SAMPLE_RULES, SAMPLE_SKILLS, SAMPLE_TASKS } from '../samples';
 import { SKILLS } from '../ai/skills';
-import type { BrainItem, ContentTask, PostedKind, RuleCandidate, Skill, SkillRule, TaskStatus } from '../types';
+import type { BrainItem, BrainKind, ContentTask, PostedKind, RuleCandidate, Skill, SkillRule, TaskStatus } from '../types';
 
 export const hashToken = (t: string) => createHash('sha256').update(t).digest('hex');
 export const newToken = () => 'myai_' + randomBytes(24).toString('base64url');
@@ -21,6 +21,8 @@ export interface McpStore {
   addCandidate(skillId: string, feedback: string, text: string, reason: string, runId?: string): Promise<string>;
   addTask(t: { title: string; skill: string; channel: string; due?: string; status?: TaskStatus }): Promise<string>;
   markPosted(runId: string, posted: PostedKind): Promise<void>;
+  /** 사업 기억 1개 추가 (사용 중). 저장했으면 true, 데모라 저장하지 않았으면 false */
+  addBrain(kind: BrainKind, text: string, source: string): Promise<boolean>;
 }
 
 function mergeSkills(own: Skill[]): Skill[] {
@@ -39,6 +41,7 @@ const demoStore: McpStore = {
   addCandidate: async () => 'demo-candidate',
   addTask: async () => 'demo-task',
   markPosted: async () => {},
+  addBrain: async () => false,
 };
 
 /** 토큰 → 사용자 데이터 저장소. 잘못된 토큰이면 null. */
@@ -100,6 +103,10 @@ function userStore(db: SupabaseClient, uid: string): McpStore {
     },
     async markPosted(runId, posted) {
       must(await db.from('skill_runs').update({ posted }).eq('user_id', uid).eq('id', runId));
+    },
+    async addBrain(kind, text, source) {
+      must(await db.from('brain_items').insert({ user_id: uid, kind, text, source, enabled: true }));
+      return true;
     },
   };
 }

@@ -4,6 +4,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { buildPrompt } from '../ai/prompt';
+import { clipMemory, normMemory } from '../memory-import';
 import type { McpStore } from './store';
 
 const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] });
@@ -15,6 +16,7 @@ export function buildMcpServer(store: McpStore, appUrl: string) {
     instructions: [
       'MYAI OS는 1인 판매자의 사업 기억(브랜드·말투·고객·상품)과 반복 업무 스킬(지시문+규칙)을 저장하는 앱이다.',
       '글·대본을 쓸 때는 먼저 prepare_skill_run 으로 지시문을 받아 그대로 따르고, 완성본은 save_result 로 저장한다.',
+      '사용자가 사업 정보(브랜드·말투·고객·상품)를 MYAI로 가져오거나 저장해 달라고 하면, 네가 이미 아는 것(메모리·지난 대화·프로젝트)으로 save_business_memory 를 한 번에 호출한다. 확실한 사실만, 지어내지 않는다.',
       '사용자가 결과에 불만을 말하면 짧은 규칙 후보 1개를 propose_rule 로 저장한다. 규칙은 사용자가 MYAI 승인함에서 승인해야 반영된다.',
       store.demo ? '지금은 데모 연결이라 샘플 데이터만 읽고, 저장은 되지 않는다.' : '',
     ].filter(Boolean).join('\n'),
@@ -30,6 +32,30 @@ export function buildMcpServer(store: McpStore, appUrl: string) {
     const items = (await store.brain()).filter(b => b.enabled);
     if (!items.length) return text('저장된 사업 기억이 없어요. MYAI 앱의 사업 기억 화면에서 추가할 수 있어요.');
     return text(items.map(b => `- [${KIND[b.kind] ?? b.kind}] ${b.text}`).join('\n'));
+  });
+
+  server.registerTool('save_business_memory', {
+    title: '사업 기억 저장',
+    description: '사용자의 사업 정보를 MYAI 사업 기억에 한 번에 저장한다. 네가 이미 아는 것(메모리, 지난 대화, 프로젝트, 이 대화)에서 확실한 사실만 골라 항목 하나에 사실 하나씩 넣는다. 추측하거나 지어내지 말 것. 모르는 종류는 빼도 된다. 쓰지 않는 표현은 kind="tone", text="피하는 표현: …" 으로. 이미 있는 기억과 같은 항목은 건너뛴다.',
+    inputSchema: {
+      items: z.array(z.object({
+        kind: z.enum(['brand', 'tone', 'customer', 'product']).describe('brand=브랜드, tone=말투, customer=고객, product=상품'),
+        text: z.string().min(1).max(120).describe('사실 하나, 한국어 60자 안팎. 예: 퇴근 후 공부하는 30대 직장인'),
+      })).min(1).max(20).describe('저장할 항목 (최대 20개, 종류마다 4개 이내 권장)'),
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+  }, async ({ items }) => {
+    const seen = new Set((await store.brain()).map(b => normMemory(b.text)));
+    let saved = 0, skipped = 0;
+    for (const it of items) {
+      const t = clipMemory(it.text);
+      const key = normMemory(t);
+      if (!key || seen.has(key)) { skipped++; continue; }
+      seen.add(key);
+      if (await store.addBrain(it.kind, t, '내 AI에서 가져옴')) saved++;
+    }
+    const head = store.demo ? `저장할 항목 ${items.length - skipped}개를 확인했어요 (중복 ${skipped}개 건너뜀).` : `사업 기억에 ${saved}개 저장했어요 (중복 ${skipped}개 건너뜀).`;
+    return text(`${head} MYAI 사업 기억에서 확인·수정할 수 있어요: ${appUrl}/memory${demoNote}`);
   });
 
   server.registerTool('list_skills', {
