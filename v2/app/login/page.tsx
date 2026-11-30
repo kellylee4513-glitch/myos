@@ -10,6 +10,24 @@ type OAuthProvider = 'kakao' | 'google';
 export default function LoginPage() {
   const [busy, setBusy] = useState<OAuthProvider | null>(null);
   const [error, setError] = useState('');
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState('');
+
+  const redirect = () => {
+    const next = new URLSearchParams(window.location.search).get('next') ?? '/';
+    return process.env.NEXT_PUBLIC_API_BASE ? `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/` : `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+  };
+
+  // 이메일 로그인 링크: 카카오·구글 설정 없이도 바로 쓸 수 있다
+  async function sendLink(e: React.FormEvent) {
+    e.preventDefault();
+    const supabase = getSupabaseBrowser();
+    if (!supabase || !email.trim()) return;
+    setError(''); setSent('');
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: redirect() } });
+    if (error) setError('메일을 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+    else setSent(`${email.trim()}로 로그인 링크를 보냈어요. 메일의 링크를 누르면 바로 들어와요.`);
+  }
 
   async function signIn(provider: OAuthProvider) {
     const supabase = getSupabaseBrowser();
@@ -44,6 +62,13 @@ export default function LoginPage() {
             <button type="button" className="myai-button button" disabled={busy !== null} onClick={() => signIn('google')}>
               {busy === 'google' ? 'Google로 이동 중…' : 'Google로 시작하기'}
             </button>
+            <form onSubmit={sendLink} style={{ display: 'grid', gap: 8, marginTop: 4 }}>
+              <label htmlFor="login-email" style={{ fontSize: 13, color: 'var(--myai-muted)' }}>또는 이메일로 로그인 링크 받기</label>
+              <input id="login-email" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)}
+                className="myai-inset" style={{ padding: '11px 12px', borderRadius: 12 }} />
+              <button type="submit" className="myai-button button">로그인 링크 보내기</button>
+            </form>
+            {sent && <p role="status" style={{ margin: 0, color: 'var(--myai-mint)', fontSize: 13 }}>{sent}</p>}
             {error && <p role="alert" style={{ margin: 0, color: '#f0b45e', fontSize: 13 }}>{error}</p>}
           </>
         ) : (
