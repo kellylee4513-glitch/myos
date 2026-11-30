@@ -5,6 +5,7 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { createClient } from '@supabase/supabase-js';
 import { POST as runSkill } from '../app/api/skills/run/route';
 import { POST as feedback } from '../app/api/skills/feedback/route';
+import { POST as keyLogin } from '../app/api/key-login/route';
 import { buildMcpServer } from '../lib/mcp/server';
 import { hashToken, newToken, storeForToken } from '../lib/mcp/store';
 
@@ -66,6 +67,7 @@ Deno.serve(async (req) => {
     if (path === '/skills/run' && req.method === 'POST') return withCors(await runSkill(req));
     if (path === '/skills/feedback' && req.method === 'POST') return withCors(await feedback(req));
     if (path === '/mcp-token') return withCors(await mcpToken(req));
+    if (path === '/key-login' && req.method === 'POST') return withCors(await keyLogin(req));
     const m = path.match(/^\/mcp\/([^/]+)$/);
     if (m) return withCors(await mcp(req, m[1]));
     if (path === '/' || path === '') return withCors(json({ ok: true, name: 'MYAI OS API' }));

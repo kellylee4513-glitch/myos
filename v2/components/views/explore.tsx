@@ -1,5 +1,5 @@
 'use client';
-// design/package-v5 #explore 시안 그대로 · 추천·만들기는 비서에게 묻고, 글 작업은 My Skills로 보낸다
+// design/package-v5 #explore 시안 그대로 · 추천·만들기는 비서에게 묻고, 글 작업은 Skill로 보낸다
 import { useRef, useState } from 'react';
 
 const TABS = [{ id: '추천', label: '내 사업 추천' }, { id: '영상', label: '영상' }, { id: '디자인', label: '디자인' }, { id: '글', label: '글·정리' }, { id: '분석', label: '분석' }, { id: '국내', label: '국내 앱' }, { id: '오픈소스', label: '오픈소스' }];
@@ -30,9 +30,9 @@ export function ExploreView() {
     <div className="a-use" style={{display:'grid',gap:'10px'}}><b>내 사업에 적용하면 이렇게 돼요</b>
       <div className="a-steps"><div><i>1</i><span><b>표지 올리기</b><small>상품 표지 1장 · 사업 기억의 브랜드 색과 차이 활짝체 자동 적용</small></span></div>
       <div><i>2</i><span><b>15초 광고 영상 생성</b><small>카메라가 표지로 다가가며 "시험 2주 전, 이 한 장으로." 문구 · 9:16 릴스 · 약 2 크레딧</small></span></div>
-      <div><i>3</i><span><b>승인 후 목 21:00 예약 발행</b><small>My Workplace로 넘어가 승인함에서 확인 → 인스타 릴스 자동 발행</small></span></div></div>
+      <div><i>3</i><span><b>승인 후 목 21:00 예약 발행</b><small>Workplace로 넘어가 승인함에서 확인 → 인스타 릴스 자동 발행</small></span></div></div>
       <div className="a-expect"><span>예상 효과</span><b>릴스 주 1회 → 주 3회</b><b>Growth 진단 62 → 70점</b><small>영상 부족이 약한 점 3번으로 나와서 추천했어요</small></div></div>
-    <div className="myai-actions"><a className="myai-button myai-primary" href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield 열기 ↗</a><a className="myai-button" data-add href="/skills">My Skills에 연결</a></div><span className="a-src">이미지 · 공식 링크 미리보기 · higgsfield.ai</span></div>
+    <div className="myai-actions"><a className="myai-button myai-primary" href="https://higgsfield.ai" target="_blank" rel="noopener">Higgsfield 열기 ↗</a><a className="myai-button" data-add href="/skills">Skill에 연결</a></div><span className="a-src">이미지 · 공식 링크 미리보기 · higgsfield.ai</span></div>
     <div className="r"><img src="/apps/og-higgsfield.webp" alt="Higgsfield 대표 게시물" /></div></article>
     <div className="sec-t" style={{display:'flex',justifyContent:'space-between',margin:'18px 2px 0'}}><h2 style={{fontSize:'16px'}}>내 사업에 맞는 앱</h2><small>{tab === '추천' ? '옆으로 넘겨 보기 · 1인 판매자 추천 순' : label}</small></div>
     {empty && <div className="myai-glass" style={{marginTop:'10px'}}><p className="myai-note">아직 {label} 분류에 추천할 앱이 없어요. 비서에게 물어보면 찾아 드릴게요.</p><div className="myai-actions" style={{marginTop:'10px'}}><button className="myai-button" data-prompt={`${label}에 쓸 만한 AI 앱 추천해줘`}>비서에게 물어보기</button></div></div>}

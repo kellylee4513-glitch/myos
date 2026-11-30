@@ -2,7 +2,7 @@
 export function GrowthView() {
   return (
 <section id="growthp" className="myai-page">
-    <header className="myai-welcome"><h1>My Growth</h1><p>내 사업을 무료로 진단하고, 무엇이 실제로 팔렸는지 확인해요.</p></header>
+    <header className="myai-welcome"><h1>Growth</h1><p>올린 글이 상품을 얼마나 팔았는지, 다음에 무엇을 고치면 좋은지 보여 줘요.</p></header>
     <article className="myai-glass"><div className="myai-head"><span className="myai-icon myai-mint">⌕</span><h2>무료 진단 리포트</h2><small style={{marginLeft:'auto'}}>매주 월요일 자동 · 지금 바로도 가능</small></div>
       <div className="x-url" style={{marginTop:'10px'}}><span>blog.naver.com/더오를패스 · smartstore · instagram.com/투운사합격노트</span><button className="myai-button myai-primary" data-info="Growth 진단 (Uplika 연결 후)">진단하기</button></div></article>
     <div className="x-grid">

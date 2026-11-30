@@ -8,7 +8,7 @@ export async function assistantReply(q: string): Promise<string> {
   const appr = tasks.filter(t => t.status === 'appr');
   if (/할\s?일|오늘|뭐\s?해/.test(q)) {
     const todo = tasks.filter(t => t.status === 'appr' || t.status === 'make');
-    if (!todo.length) return '오늘은 확인할 일이 없어요. 아이디어 하나를 스킬로 만들어 볼까요? (My Skills)';
+    if (!todo.length) return '오늘은 확인할 일이 없어요. 아이디어 하나를 스킬로 만들어 볼까요? (Skill)';
     return `오늘 할 일 ${todo.length}개예요.\n` + todo.map((t, i) => `${i + 1}. ${t.title} · ${t.status === 'appr' ? '승인만 하면 돼요' : '만드는 중'}`).join('\n');
   }
   if (/계획|홍보|이번\s?주/.test(q)) {

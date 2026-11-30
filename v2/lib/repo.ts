@@ -155,7 +155,7 @@ export async function deleteBrainItem(id: string): Promise<void> {
   fail(error);
 }
 
-// ───────────────────────── My Skills
+// ───────────────────────── Skill
 export async function getSkills(): Promise<Skill[]> {
   const s = await session();
   if (!s) return readLocal('skills', SAMPLE_SKILLS);

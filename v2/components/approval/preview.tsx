@@ -42,8 +42,8 @@ export function TaskPreview({ task, runs }: { task: ContentTask; runs: SkillRun[
       {found ? <>
         <small className="x-src">{found.exact ? '나갈 초안 · 앞부분' : '이 스킬의 최근 초안 · 이 작업과 다를 수 있어요'}</small>
         <div className="x-prev-body">{head.map((l, i) => <p key={i}>{l}</p>)}</div>
-        <a className="x-src" href={`/skills${skillId ? `?skill=${skillId}` : ''}`}>전체는 My Skills 실행 기록에서 볼 수 있어요 →</a>
-      </> : <p className="x-src">초안은 <a href={`/skills${skillId ? `?skill=${skillId}` : ''}`}>My Skills 실행 기록</a>에서 볼 수 있어요.</p>}
+        <a className="x-src" href={`/skills${skillId ? `?skill=${skillId}` : ''}`}>전체는 Skill 실행 기록에서 볼 수 있어요 →</a>
+      </> : <p className="x-src">초안은 <a href={`/skills${skillId ? `?skill=${skillId}` : ''}`}>Skill 실행 기록</a>에서 볼 수 있어요.</p>}
     </div>
   );
 }

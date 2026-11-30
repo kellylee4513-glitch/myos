@@ -10,14 +10,14 @@ import { SearchModal } from './search-modal';
 
 // 안내창 문구: 아직 없는 기능을 눌렀을 때 지금 쓸 수 있는 곳으로 안내한다
 type Info = { body: string; links: { label: string; go?: string; prompt?: string }[] };
-const SKILLS_LINK = { label: 'My Skills 열기', go: '/skills' };
+const SKILLS_LINK = { label: 'Skill 열기', go: '/skills' };
 const INFO: Record<string, Info> = {
-  '릴스 영상': { body: '영상을 바로 만드는 기능은 준비 중이에요. AI 탐색에서 영상 도구를 고를 수 있고, 릴스 대본은 My Skills에서 바로 만들 수 있어요.', links: [{ label: 'AI 탐색 열기', go: '/explore' }, { label: '릴스 대본 만들기', go: '/skills?skill=reels' }] },
+  '릴스 영상': { body: '영상을 바로 만드는 기능은 준비 중이에요. AI 탐색에서 영상 도구를 고를 수 있고, 릴스 대본은 Skill에서 바로 만들 수 있어요.', links: [{ label: 'AI 탐색 열기', go: '/explore' }, { label: '릴스 대본 만들기', go: '/skills?skill=reels' }] },
   '판매용 PDF': { body: 'PDF를 바로 만드는 기능은 준비 중이에요. AI 탐색에서 PDF·디자인 도구를 고를 수 있어요.', links: [{ label: 'AI 탐색 열기', go: '/explore' }, { label: '비서에게 물어보기', prompt: '판매용 PDF 만드는 방법 알려줘' }] },
-  'Growth 진단 (Uplika 연결 후)': { body: '매주 자동으로 진단하는 기능은 준비 중이에요. 그동안 실행·게시 기록은 My Skills에서 볼 수 있어요.', links: [SKILLS_LINK, { label: '연동 설정 보기', go: '/settings' }] },
+  'Growth 진단 (Uplika 연결 후)': { body: '매주 자동으로 진단하는 기능은 준비 중이에요. 그동안 실행·게시 기록은 Skill에서 볼 수 있어요.', links: [SKILLS_LINK, { label: '연동 설정 보기', go: '/settings' }] },
   '사진·PDF 올리기': { body: '파일 올리기는 준비 중이에요. 지금은 만들고 싶은 것을 글로 적으면 MYAI가 방법을 알려 드려요.', links: [{ label: '비서에게 물어보기', prompt: '내 상품 사진으로 광고 만드는 방법 알려줘' }] },
 };
-const INFO_DEFAULT: Info = { body: '이 기능은 다음 업데이트에서 연결돼요. 지금은 My Skills의 블로그 글·릴스 대본·후기 DM 스킬을 쓸 수 있어요.', links: [SKILLS_LINK] };
+const INFO_DEFAULT: Info = { body: '이 기능은 다음 업데이트에서 연결돼요. 지금은 Skill의 블로그 글·릴스 대본·후기 DM 스킬을 쓸 수 있어요.', links: [SKILLS_LINK] };
 
 const NAV: Record<string, string> = { '/': 'home', '/memory': 'memory', '/approval': 'approval', '/workplace': 'workplacep', '/skills': 'skillsp', '/growth': 'growthp', '/explore': 'explore', '/settings': 'settings', '/pricing': 'pricing' };
 
@@ -103,9 +103,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <a href="/memory" data-nav="memory"><span className="myai-icon">◎</span><span>사업 기억<small>브랜드·말투·상품</small></span>{memPct !== null && <span className="myai-pill myai-count" aria-label={`완성도 ${memPct}%`}>{memPct}%</span>}</a>
     <a href="/approval" data-nav="approval"><span className="myai-icon">✓</span><span>승인함<small>내가 확인할 것</small></span>{approvals > 0 && <span className="myai-count" aria-label={`확인할 것 ${approvals}개`}>{approvals}</span>}</a>
     <p className="myai-section-label">내 사업 공간</p>
-    <a href="/workplace" data-nav="workplacep"><span className="myai-icon myai-blue">▣</span><span>My Workplace<small>오늘의 작업대</small></span></a>
-    <a href="/skills" data-nav="skillsp"><span className="myai-icon myai-rose">✦</span><span>My Skills<small>내가 쓰는 스킬</small></span></a>
-    <a href="/growth" data-nav="growthp"><span className="myai-icon myai-mint">↗</span><span>My Growth<small>내 사업 분석</small></span></a>
+    <a href="/workplace" data-nav="workplacep"><span className="myai-icon myai-blue">▣</span><span>Workplace<small>할 일 · 승인 · 발행</small></span></a>
+    <a href="/skills" data-nav="skillsp"><span className="myai-icon myai-rose">✦</span><span>Skill<small>버튼 하나로 글 쓰기</small></span></a>
+    <a href="/growth" data-nav="growthp"><span className="myai-icon myai-mint">↗</span><span>Growth<small>무엇이 팔렸는지 보기</small></span></a>
     <p className="myai-section-label">발견</p>
     <a href="/explore" data-nav="explore"><span className="myai-icon">◇</span><span>AI 탐색<small>새 AI 써 보기</small></span></a>
     <p className="myai-section-label">계정</p>

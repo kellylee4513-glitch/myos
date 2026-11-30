@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { apiFetch } from '../../lib/api';
 import { hasSupabase } from '../../lib/config';
 import { getSupabaseBrowser } from '../../lib/supabase/client';
 
@@ -12,6 +13,27 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState('');
+  const [keyBusy, setKeyBusy] = useState(false);
+
+  // 연결 키로 로그인 (?key=myai_...): Claude 연결 페이지의 "앱에 내 계정으로 들어가기" 버튼이 여기로 온다
+  async function keyLogin(key: string) {
+    const supabase = getSupabaseBrowser();
+    if (!supabase) return;
+    setKeyBusy(true); setError('');
+    try {
+      const r = await apiFetch('/api/key-login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j?.error?.message ?? '로그인하지 못했어요.');
+      const { error } = await supabase.auth.verifyOtp({ token_hash: j.token_hash, type: 'email' });
+      if (error) throw new Error('로그인하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      window.location.replace(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/`);
+    } catch (e) { setError((e as Error).message); setKeyBusy(false); }
+  }
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get('key');
+    if (key) { window.history.replaceState(null, '', window.location.pathname); keyLogin(key); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const redirect = () => {
     const next = new URLSearchParams(window.location.search).get('next') ?? '/';
@@ -54,6 +76,7 @@ export default function LoginPage() {
           <p style={{ margin: 0, color: 'var(--myai-muted)', fontSize: 14 }}>나를 기억하는 AI 작업 공간을 이어서 사용하세요.</p>
         </div>
 
+        {keyBusy && <p role="status" style={{ margin: 0, color: 'var(--myai-accent)', fontSize: 14 }}>내 계정으로 들어가는 중…</p>}
         {hasSupabase ? (
           <>
             <button type="button" className="myai-button myai-primary button" disabled={busy !== null} onClick={() => signIn('kakao')}>

@@ -104,7 +104,7 @@ export function buildMcpServer(store: McpStore, appUrl: string) {
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
   }, async ({ skill_id, inputs, output, applied_rule_ids }) => {
     const id = await store.saveRun(skill_id, inputs ?? {}, output, applied_rule_ids ?? []);
-    return text(`저장했어요 (실행 기록 ${id}). MYAI → My Skills 에서 "그대로 게시 / 고쳐서 게시 / 안 씀"을 기록할 수 있어요: ${appUrl}/skills${demoNote}`);
+    return text(`저장했어요 (실행 기록 ${id}). MYAI → Skill 에서 "그대로 게시 / 고쳐서 게시 / 안 씀"을 기록할 수 있어요: ${appUrl}/skills${demoNote}`);
   });
 
   server.registerTool('propose_rule', {
