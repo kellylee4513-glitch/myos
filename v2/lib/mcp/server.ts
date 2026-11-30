@@ -4,7 +4,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { buildPrompt } from '../ai/prompt';
-import { clipMemory, normMemory } from '../memory-import';
+import { clipMemory, kindOf, normMemory } from '../memory-import';
 import type { McpStore } from './store';
 
 const text = (t: string) => ({ content: [{ type: 'text' as const, text: t }] });
@@ -39,22 +39,26 @@ export function buildMcpServer(store: McpStore, appUrl: string) {
     description: '사용자의 사업 정보를 MYAI 사업 기억에 한 번에 저장한다. 네가 이미 아는 것(메모리, 지난 대화, 프로젝트, 이 대화)에서 확실한 사실만 골라 항목 하나에 사실 하나씩 넣는다. 추측하거나 지어내지 말 것. 모르는 종류는 빼도 된다. 쓰지 않는 표현은 kind="tone", text="피하는 표현: …" 으로. 이미 있는 기억과 같은 항목은 건너뛴다.',
     inputSchema: {
       items: z.array(z.object({
-        kind: z.enum(['brand', 'tone', 'customer', 'product']).describe('brand=브랜드, tone=말투, customer=고객, product=상품'),
+        // 정해진 4개를 권하지만 audience·voice·service·고객 같은 비슷한 말도 받아서 바꾼다
+        kind: z.union([z.enum(['brand', 'tone', 'customer', 'product']), z.string().max(40)]).describe('brand=브랜드, tone=말투, customer=고객, product=상품'),
         text: z.string().min(1).max(120).describe('사실 하나, 한국어 60자 안팎. 예: 퇴근 후 공부하는 30대 직장인'),
       })).min(1).max(20).describe('저장할 항목 (최대 20개, 종류마다 4개 이내 권장)'),
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
   }, async ({ items }) => {
     const seen = new Set((await store.brain()).map(b => normMemory(b.text)));
-    let saved = 0, skipped = 0;
+    let saved = 0, skipped = 0, unknown = 0;
     for (const it of items) {
-      const t = clipMemory(it.text);
+      const kind = kindOf(it.kind);
+      if (!kind) { unknown++; continue; }
+      const t = clipMemory(/^(avoid|금지|피하는)/i.test(it.kind) && !/^피하는\s*표현/.test(it.text) ? '피하는 표현: ' + it.text : it.text);
       const key = normMemory(t);
       if (!key || seen.has(key)) { skipped++; continue; }
       seen.add(key);
-      if (await store.addBrain(it.kind, t, '내 AI에서 가져옴')) saved++;
+      if (await store.addBrain(kind, t, '내 AI에서 가져옴')) saved++;
     }
-    const head = store.demo ? `저장할 항목 ${items.length - skipped}개를 확인했어요 (중복 ${skipped}개 건너뜀).` : `사업 기억에 ${saved}개 저장했어요 (중복 ${skipped}개 건너뜀).`;
+    const extra = unknown ? ` 종류를 알 수 없는 ${unknown}개는 뺐어요 (brand·tone·customer·product 중 하나로 보내 주세요).` : '';
+    const head = (store.demo ? `저장할 항목 ${items.length - skipped - unknown}개를 확인했어요 (중복 ${skipped}개 건너뜀).` : `사업 기억에 ${saved}개 저장했어요 (중복 ${skipped}개 건너뜀).`) + extra;
     return text(`${head} MYAI 사업 기억에서 확인·수정할 수 있어요: ${appUrl}/memory${demoNote}`);
   });
 

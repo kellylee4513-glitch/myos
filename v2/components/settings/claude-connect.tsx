@@ -7,13 +7,15 @@ type App = 'claude' | 'chatgpt' | 'other';
 const APPS: Record<App, { name: string; steps: string[]; note: string }> = {
   claude: { name: 'Claude', steps: ['"Claude에 바로 연결" 누르기', '열린 Claude 창에서 "추가" 누르기', '채팅에서 "MYAI 블로그 글 스킬로 이번 주 글 써 줘"라고 요청하기'], note: 'Free 요금제는 커넥터 1개까지, Pro·Max는 여러 개 연결할 수 있어요.' },
   chatgpt: { name: 'ChatGPT', steps: ['아래 버튼으로 연결 주소 만들기', 'ChatGPT → 설정 → 앱(커넥터) → 고급 설정 → "개발자 모드" 켜기 (직접 만든 앱을 추가할 수 있게 해 주는 스위치예요)', '앱 만들기 → 이름 "MYAI OS", 서버 주소 칸에 붙여 넣기, 인증 "없음" → 만들기'], note: '개인 요금제(Plus)는 읽기만 될 수 있어요(검색·지시문 받기). 결과 저장까지 하려면 비즈니스 요금제가 필요할 수 있어요. 메뉴 이름은 앱 버전에 따라 조금 달라요.' },
-  other: { name: '기타 앱', steps: ['아래 버튼으로 연결 주소 만들기', 'Cursor · Claude Desktop · Gemini CLI 등에서 "MCP" 또는 "커넥터" 설정 열기', '원격(주소로 연결) 서버 추가 → 주소 붙여 넣기. 설정 파일이면 {"url": "<주소>"}'], note: '외부 AI 앱을 주소로 연결하는 기능(MCP)을 지원하는 앱이면 같은 주소로 연결돼요.' },
+  other: { name: '기타 앱', steps: ['아래 버튼으로 연결 주소 만들기', 'Cursor · Claude Desktop · Gemini CLI 등에서 설정 열기', "앱의 '커넥터/MCP 서버 추가' 메뉴에 주소를 붙여 넣으세요"], note: '주소로 AI 앱을 연결하는 기능이 있는 앱이면 같은 주소로 연결돼요.' },
 };
 
 // 주소 직접 넣기 (Claude 탭의 보조 방법)
 const CLAUDE_MANUAL = ['아래 버튼으로 연결 주소 만들기', 'Claude → 설정 → 커넥터 → 사용자 지정 커넥터 추가', '이름 "MYAI OS", 주소 붙여 넣기 → 추가'];
 /** Claude "사용자 지정 커넥터 추가" 창을 이름·주소가 채워진 채로 연다 */
 export const claudeConnectorLink = (url: string) => `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${encodeURIComponent('MYAI OS')}&connectorUrl=${encodeURIComponent(url)}`;
+
+const isLocal = (u: string) => /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(u);
 
 type Tok = { id: string; created_at: string; last_used_at: string | null; revoked_at: string | null };
 
@@ -45,13 +47,14 @@ export function ClaudeConnect() {
     const w = window.open('about:blank', '_blank');
     const j = await make();
     if (!j) { w?.close(); return; }
+    if (isLocal(j.url)) { w?.close(); setStatus('지금 주소는 내 컴퓨터용이라 Claude에서 연결이 안 돼요. 배포된 사이트에서 다시 눌러 주세요.'); return; }
     const to = claudeConnectorLink(j.url);
     if (w && !w.closed) { w.opener = null; w.location.href = to; setStatus("Claude가 열렸어요. '추가'만 누르면 끝나요."); }
     else { setLink(to); setStatus('새 창이 막혔어요. 아래 버튼을 눌러 Claude를 열어 주세요.'); }
   };
   const manual = <>
       <div className="myai-actions" style={{ marginTop: 10, flexWrap: 'wrap' }}>
-        <button className="myai-button myai-primary" onClick={() => make()} disabled={busy}>{busy ? '만드는 중…' : url ? '새 주소 만들기' : '연결 주소 만들기'}</button>
+        <button className="myai-button myai-primary" onClick={() => make()} disabled={busy}>{busy ? '만드는 중…' : !url ? '연결 주소 만들기' : tokens.some(t => !t.revoked_at) ? '주소 다시 만들기 (이전 주소도 계속 써요)' : '주소 다시 만들기'}</button>
         {url && <><code className="myai-inset" style={{ padding: '8px 12px', fontSize: 12, wordBreak: 'break-all', flex: 1, minWidth: 220 }}>{url}</code>
           <button className="myai-button" onClick={() => { navigator.clipboard?.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? '복사됨' : '복사'}</button></>}
       </div>
@@ -70,7 +73,7 @@ export function ClaudeConnect() {
       {app === 'claude' ? <>
         <div className="mi-connect">
           <button className="myai-button myai-primary" onClick={connectClaude} disabled={busy}>{busy ? '연결 준비 중…' : 'Claude에 바로 연결'}</button>
-          {status && <p className="myai-note" role="status">{status}</p>}
+          {status && <p className="myai-inset mi-callout" role="status">{status}</p>}
           {link && <a className="myai-button" href={link} target="_blank" rel="noopener noreferrer">Claude 열고 추가하기 ↗</a>}
         </div>
         <details className="mi-more"><summary>주소 직접 넣기</summary>
@@ -78,7 +81,7 @@ export function ClaudeConnect() {
           {manual}
         </details>
       </> : manual}
-      {url && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url) && <p className="x-src" style={{ marginTop: 6 }}>이 주소는 내 컴퓨터에서만 열려요. 배포된 사이트에서 만들면 Claude가 접속할 수 있어요.</p>}
+      {url && isLocal(url) && !(app === 'claude' && status) && <p className="x-src" style={{ marginTop: 6 }}>이 주소는 내 컴퓨터에서만 열려요. 배포된 사이트에서 만들면 {app === 'claude' ? 'Claude가' : 'AI 앱이'} 접속할 수 있어요.</p>}
       {note && <p className="myai-note" style={{ marginTop: 8 }}>{note}</p>}
       {tokens.length > 0 && <ul className="myai-list" style={{ marginTop: 10 }}>{tokens.map(k => <li key={k.id}><small>{new Date(k.created_at).toLocaleDateString('ko-KR')}</small>연결 주소 · {k.revoked_at ? '해지됨' : k.last_used_at ? `마지막 사용 ${new Date(k.last_used_at).toLocaleDateString('ko-KR')}` : '아직 사용 안 함'}
         {!k.revoked_at && <button className="myai-button" style={{ marginLeft: 'auto' }} onClick={() => revoke(k.id)}>해지</button>}</li>)}</ul>}
