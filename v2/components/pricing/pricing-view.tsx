@@ -1,6 +1,6 @@
 'use client';
 // 요금제 · 결제창 · 크레딧 부족 창 (design/package-v5 #pricing 시안) + 토스페이먼츠 결제위젯
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TossCheckout from './toss-checkout';
 import { CREDIT_PACK, PLANS, formatKRW } from '../../lib/payments/plans';
 import { getCredits } from '../../lib/repo';
@@ -22,6 +22,18 @@ export function PricingView() {
   const [low, setLow] = useState(false);
   const [ck, setCk] = useState('guest_demo');
   useEffect(() => { getCredits().then(setCredits).catch(() => {}); setCk(customerKey()); }, []);
+  const sheet = useRef<HTMLElement>(null);
+  const lowRef = useRef<HTMLElement>(null);
+  // 결제창·크레딧 부족 창: 열리면 창 안으로 포커스, Esc로 닫기, 닫히면 원래 버튼으로 포커스
+  const opened = order ? 'order' : low ? 'low' : '';
+  useEffect(() => {
+    if (!opened) return;
+    const back = document.activeElement as HTMLElement | null;
+    (opened === 'order' ? sheet : lowRef).current?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOrder(null); setLow(false); } };
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('keydown', onKey); back?.focus?.(); };
+  }, [opened]);
 
   const price = (id: PlanId) => { const p = PLANS.find(x => x.id === id)!; return cycle === 'monthly' ? p.monthly : p.yearlyPerMonth; };
   const buyPlan = (id: PlanId) => { const p = PLANS.find(x => x.id === id)!; setLow(false); setOrder({ name: PLAN_NAME[id], amount: price(id), credit: `매월 ${p.credits.toLocaleString('ko-KR')}`, kind: 'plan', planId: id }); };
@@ -61,15 +73,15 @@ export function PricingView() {
       <p className="p-safe">🔒 토스페이먼츠 안전결제 · 가격은 베타 기간 동안 바뀔 수 있어요</p>
       <button className="myai-button p-demo" onClick={() => setLow(true)}>예시: 크레딧 부족 창 보기</button>
 
-      {order && <div className="p-dim" onClick={e => e.target === e.currentTarget && setOrder(null)}><aside className="p-sheet" role="dialog" aria-label="결제">
+      {order && <div className="p-dim" onClick={e => e.target === e.currentTarget && setOrder(null)}><aside ref={sheet} tabIndex={-1} className="p-sheet" role="dialog" aria-modal="true" aria-label="결제">
         <div className="p-sh-top"><h3>결제하기</h3><button className="p-x" onClick={() => setOrder(null)} aria-label="닫기">✕</button></div>
         <div className="p-sum"><span className="p-sum-n"><b>{order.name}</b><small>{order.kind === 'credits' ? '한 번 결제' : cycle === 'yearly' ? '연간 구독 (월 환산)' : '월간 구독'}</small></span><b className="p-sum-p">{formatKRW(order.amount)}</b></div>
         <ul className="p-lines"><li><span>크레딧</span><b>{order.credit}</b></li><li><span>{order.kind === 'plan' && cycle === 'yearly' ? '오늘 결제 (12개월)' : '오늘 결제'}</span><b>{formatKRW(order.kind === 'plan' && cycle === 'yearly' ? order.amount * 12 : order.amount)}</b></li></ul>
         <TossCheckout orderName={`MYAI OS ${order.name}`} amount={order.kind === 'plan' && cycle === 'yearly' ? order.amount * 12 : order.amount} customerKey={ck}
           mode={order.kind === 'plan' ? 'billing' : 'one-time'} kind={order.kind} planId={order.planId} cycle={cycle} />
-        <p className="p-note">언제든 해지할 수 있어요 · 해지해도 남은 기간은 그대로 써요</p></aside></div>}
+        <p className="p-note">{order.kind === 'credits' ? '한 번만 결제해요 · 자동으로 다시 결제되지 않아요 · 충전한 크레딧은 다 쓸 때까지 남아요' : '언제든 해지할 수 있어요 · 해지해도 남은 기간은 그대로 써요'}</p></aside></div>}
 
-      {low && <div className="p-dim" id="credit-low" onClick={e => e.target === e.currentTarget && setLow(false)}><aside className="p-modal" role="dialog" aria-label="크레딧 부족">
+      {low && <div className="p-dim" id="credit-low" onClick={e => e.target === e.currentTarget && setLow(false)}><aside ref={lowRef} tabIndex={-1} className="p-modal" role="dialog" aria-modal="true" aria-label="크레딧 부족">
         <div className="p-sh-top"><h3>크레딧이 조금 부족해요</h3><button className="p-x" onClick={() => setLow(false)} aria-label="닫기">✕</button></div>
         <p className="p-need"><b>블로그 글 1개</b>에 <b>5 크레딧</b>이 필요한데 <b className="w">{Math.min(credits.balance, 2)} 크레딧</b> 남았어요.</p>
         <div className="p-bar"><i style={{ width: '7%' }} /></div><small>매월 1일에 다시 {credits.total} 충전돼요</small>

@@ -173,3 +173,15 @@ dialog.w3d-dialog{background:#13101d;color:#f5efff;border:1px solid #352b49;bord
 .w3d #rooms.office .library .scores{text-shadow:none;gap:6px}
 .w3d #rooms.office .library .scores span{background:#0d0a16eb;font-size:12px;font-weight:500;padding:2px 8px}
 .w3d-top{display:flex;align-items:center;gap:12px;margin:12px 0 10px}.w3d-flow{margin:0;font-size:13px;color:#b8a9ca}.w3d-flow b{color:#f5efff;margin-right:8px}.w3d-top #add{margin-left:auto}.w3d .office{margin-bottom:12px}.w3d .schedule{margin-bottom:6px}
+/* fix-C: 안내 줄 강조 · 팀 방 창 제목 간격 · 저장/삭제 버튼 */
+.w3d #detail{scroll-margin:16px;transition:border-color .3s,box-shadow .3s}
+.w3d #detail.flash{animation:w3d-flash 1.4s ease-out}
+@keyframes w3d-flash{0%,35%{border-color:var(--violet);box-shadow:0 0 18px #a77aff55;color:var(--text)}100%{border-color:#2f2640;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.w3d #detail.flash{animation:none;border-color:var(--violet)}}
+dialog.w3d-dialog h2{margin:0 0 6px;font-size:17px}
+dialog.w3d-dialog .w3d-doing{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.5}
+dialog.w3d-dialog .w3d-doing b{color:var(--text);margin-right:4px}
+dialog.w3d-dialog .actions{margin-top:6px}
+dialog.w3d-dialog .w3d-danger{margin-right:auto;color:var(--myai-rose);border-color:var(--line)}
+dialog.w3d-dialog .w3d-danger:hover{border-color:var(--myai-rose)}
+dialog.w3d-dialog .w3d-save{background:linear-gradient(135deg,var(--myai-violet),var(--myai-accent));border-color:var(--myai-accent);color:var(--myai-text);font-weight:600}

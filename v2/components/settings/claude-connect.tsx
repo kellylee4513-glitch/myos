@@ -1,13 +1,13 @@
 'use client';
-// 설정 → "내 AI에 MYAI 연결" (원격 MCP 커넥터). 사용자의 Claude·ChatGPT 등 구독으로 MYAI 스킬을 실행한다. 주소 하나를 모든 앱에 쓴다.
+// 설정 → "내 AI에 MYAI 연결" (원격 MCP 커넥터). 연결 주소(url)는 앱 탭과 따로 두어 탭을 바꿔도 남는다. 사용자의 Claude·ChatGPT 등 구독으로 MYAI 스킬을 실행한다. 주소 하나를 모든 앱에 쓴다.
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../../lib/api';
 
 type App = 'claude' | 'chatgpt' | 'other';
 const APPS: Record<App, { name: string; steps: string[]; note: string }> = {
   claude: { name: 'Claude', steps: ['아래 버튼으로 연결 주소 만들기', 'Claude → 설정 → 커넥터 → 사용자 지정 커넥터 추가', '이름 "MYAI OS", 주소 붙여 넣기 → 추가'], note: 'Free 요금제는 커넥터 1개까지, Pro·Max는 여러 개 연결할 수 있어요.' },
-  chatgpt: { name: 'ChatGPT', steps: ['아래 버튼으로 연결 주소 만들기', 'ChatGPT → 설정 → 앱(커넥터) → 고급 설정 → 개발자 모드 켜기', '앱 만들기 → 이름 "MYAI OS", MCP 서버 주소 붙여 넣기, 인증 "없음" → 만들기'], note: '개인 요금제(Plus)는 읽기 전용(검색·지시문 받기)일 수 있어요. 저장까지 하려면 비즈니스 요금제가 필요할 수 있어요. 메뉴 이름은 앱 버전에 따라 조금 달라요.' },
-  other: { name: '기타 앱', steps: ['아래 버튼으로 연결 주소 만들기', 'Cursor · Claude Desktop · Gemini CLI 등 MCP 지원 앱의 MCP 설정 열기', '원격(HTTP) 서버로 주소 추가: {"url": "<주소>"}'], note: 'Streamable HTTP 방식의 원격 MCP를 지원하는 앱이면 같은 주소로 연결돼요.' },
+  chatgpt: { name: 'ChatGPT', steps: ['아래 버튼으로 연결 주소 만들기', 'ChatGPT → 설정 → 앱(커넥터) → 고급 설정 → "개발자 모드" 켜기 (직접 만든 앱을 추가할 수 있게 해 주는 스위치예요)', '앱 만들기 → 이름 "MYAI OS", 서버 주소 칸에 붙여 넣기, 인증 "없음" → 만들기'], note: '개인 요금제(Plus)는 읽기만 될 수 있어요(검색·지시문 받기). 결과 저장까지 하려면 비즈니스 요금제가 필요할 수 있어요. 메뉴 이름은 앱 버전에 따라 조금 달라요.' },
+  other: { name: '기타 앱', steps: ['아래 버튼으로 연결 주소 만들기', 'Cursor · Claude Desktop · Gemini CLI 등에서 "MCP" 또는 "커넥터" 설정 열기', '원격(주소로 연결) 서버 추가 → 주소 붙여 넣기. 설정 파일이면 {"url": "<주소>"}'], note: '외부 AI 앱을 주소로 연결하는 기능(MCP)을 지원하는 앱이면 같은 주소로 연결돼요.' },
 };
 
 type Tok = { id: string; created_at: string; last_used_at: string | null; revoked_at: string | null };
@@ -47,6 +47,7 @@ export function ClaudeConnect() {
         {url && <><code className="myai-inset" style={{ padding: '8px 12px', fontSize: 12, wordBreak: 'break-all', flex: 1, minWidth: 220 }}>{url}</code>
           <button className="myai-button" onClick={() => { navigator.clipboard?.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? '복사됨' : '복사'}</button></>}
       </div>
+      {url && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url) && <p className="x-src" style={{ marginTop: 6 }}>이 주소는 내 컴퓨터에서만 열려요. 배포된 사이트에서 만들면 Claude가 접속할 수 있어요.</p>}
       {note && <p className="myai-note" style={{ marginTop: 8 }}>{note}</p>}
       {tokens.length > 0 && <ul className="myai-list" style={{ marginTop: 10 }}>{tokens.map(k => <li key={k.id}><small>{new Date(k.created_at).toLocaleDateString('ko-KR')}</small>연결 주소 · {k.revoked_at ? '해지됨' : k.last_used_at ? `마지막 사용 ${new Date(k.last_used_at).toLocaleDateString('ko-KR')}` : '아직 사용 안 함'}
         {!k.revoked_at && <button className="myai-button" style={{ marginLeft: 'auto' }} onClick={() => revoke(k.id)}>해지</button>}</li>)}</ul>}

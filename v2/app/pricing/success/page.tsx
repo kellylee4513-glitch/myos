@@ -51,7 +51,7 @@ export default async function PaymentSuccessPage({ searchParams }: { searchParam
         {view.lines.map((l) => <p key={l}>{l}</p>)}
         <div className="myai-actions">
           <Link className="myai-button myai-primary" href="/">홈으로</Link>
-          {!view.ok && <Link className="myai-button" href="/pricing">요금제로 돌아가기</Link>}
+          <Link className="myai-button" href="/pricing">요금제로 돌아가기</Link>
         </div>
       </section>
     </main>

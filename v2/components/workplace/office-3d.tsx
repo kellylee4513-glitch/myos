@@ -38,6 +38,16 @@ export function Office3D({ tasks }: { tasks: ContentTask[] }) {
   const [detail, setDetail] = useState('방을 선택하면 작업을 확인하고 팀 설정을 바꿀 수 있어요.');
   const [editing, setEditing] = useState<{ team?: WorkplaceTeam; slot?: WorkplaceTeam['slot'] } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const [flash, setFlash] = useState(0);
+  // 방을 누르면 아래 안내 줄을 화면 안으로 가져오고 잠깐 빛나게 한다 (화면이 낮으면 안 보여서)
+  const show = useCallback((msg: string) => { setDetail(msg); setFlash(n => n + 1); }, []);
+  useEffect(() => {
+    const el = detailRef.current;
+    if (!flash || !el) return;
+    el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  }, [flash]);
 
   const reload = useCallback(() => { listTeams().then(setTeams).catch(() => {}); }, []);
   useEffect(() => { reload(); }, [reload]);
@@ -64,20 +74,20 @@ export function Office3D({ tasks }: { tasks: ContentTask[] }) {
         await saveTeam({ ...base, note: '', slot });
       }
       setEditing(null); reload();
-    } catch (err) { setDetail((err as Error).message); setEditing(null); }
+    } catch (err) { show((err as Error).message); setEditing(null); }
   };
   const onRemove = async () => {
     const t = editing?.team;
     if (!t || !confirm(`‘${t.name}’ 방을 삭제할까요?`)) return;
-    try { await deleteTeam(t.id); } catch (err) { setDetail((err as Error).message); }
+    try { await deleteTeam(t.id); } catch (err) { show((err as Error).message); }
     setEditing(null); reload();
   };
 
   const ceo = <Room kind="ceo" name="대표실" status={`${appr.length}건 대기`} icon="♕" onClick={() => {
     if (detail.startsWith('승인 대기')) { router.push('/approval'); return; }
-    setDetail(appr.length ? `승인 대기 ${appr.length}건 · ${appr.map(t => t.title).join(' · ')} · 한 번 더 누르면 승인함으로 가요.` : '승인 대기 0건 · 지금은 확인할 게 없어요.');
+    show(appr.length ? `승인 대기 ${appr.length}건 · ${appr.map(t => t.title).join(' · ')} · 한 번 더 누르면 승인함으로 가요.` : '승인 대기 0건 · 지금은 확인할 게 없어요.');
   }} />;
-  const sec = <Room kind="secretary" name="비서실" status="운영 중" icon="✦" onClick={() => setDetail('비서실 · 팀별 작업 현황을 확인해요.')} />;
+  const sec = <Room kind="secretary" name="비서실" status="운영 중" icon="✦" onClick={() => show('비서실 · 팀별 작업 현황을 확인해요.')} />;
   const teamRooms = teams.map(t => {
     const app = APPS[t.app] ?? APPS.MYAI;
     return <Room key={t.id} kind={t.status === '작업 중' ? 'active' : ''} name={t.name} status={t.status} icon={app.icon} image={app.image} slot={t.slot} robot
@@ -101,12 +111,12 @@ export function Office3D({ tasks }: { tasks: ContentTask[] }) {
             {teamRooms}
             {vacant.map(s => <Room key={s} kind="vacant" name="빈 공간" icon="+" slot={s} onClick={() => setEditing({ slot: s })} />)}
           </div>
-          <Room kind="library" name="공용 자료실" icon="▤" onClick={() => setDetail('공용 자료실 · 고객 정보 채우기 · 현재 40%')}>
+          <Room kind="library" name="공용 자료실" icon="▤" onClick={() => show('공용 자료실 · 고객 정보 채우기 · 현재 40%')}>
             <span className="scores">{SCORES.map(s => <span key={s}>{s}</span>)}</span>
           </Room>
         </div>
         <div className="mlist">{ceo}{sec}{teams.map((t, i) => <span key={t.id} style={{ display: 'contents' }}>{teamRooms[i]}</span>)}</div>
-        <div id="detail" role="status">{detail}</div>
+        <div id="detail" ref={detailRef} role="status">{detail}</div>
       </section>
       <section><h2 style={{ margin: '4px 0 10px' }}>이번 주 일정</h2>
         <div className="schedule">{schedule.map(([label, t]) => <div key={label}>{label}<br /><b>{t?.title ?? '없음'}</b></div>)}</div>
@@ -114,13 +124,15 @@ export function Office3D({ tasks }: { tasks: ContentTask[] }) {
       <dialog ref={dialog} className="w3d-dialog" aria-label="팀 방 설정" onClose={() => setEditing(null)}>
         {editing && <form method="dialog" onSubmit={onSubmit} key={editing.team?.id ?? editing.slot ?? 'new'}>
           <h2>팀 방 설정</h2>
+          {editing.team ? <p className="w3d-doing"><b>하는 일</b> {editing.team.note || '아직 정한 일이 없어요.'} · {editing.team.status}</p>
+            : <p className="w3d-doing">새 팀 방을 만들어요. 이름과 쓸 앱을 정해 주세요.</p>}
           <label>팀 이름 <input name="name" maxLength={18} required defaultValue={editing.team?.name ?? ''} /></label>
           <label>앱 <select name="app" defaultValue={editing.team?.app ?? 'MYAI'}>{(Object.keys(APPS) as TeamApp[]).map(a => <option key={a}>{a}</option>)}</select></label>
           <label>상태 <select name="status" defaultValue={editing.team?.status ?? '대기'}>{STATUSES.map(s => <option key={s}>{s}</option>)}</select></label>
           <div className="actions">
-            {editing.team && <button id="remove" type="button" onClick={onRemove}>팀 삭제</button>}
+            {editing.team && <button id="remove" className="w3d-danger" type="button" onClick={onRemove}>팀 삭제</button>}
             <button type="button" onClick={() => setEditing(null)}>닫기</button>
-            <button type="submit">저장</button>
+            <button type="submit" className="w3d-save">저장</button>
           </div>
         </form>}
       </dialog>

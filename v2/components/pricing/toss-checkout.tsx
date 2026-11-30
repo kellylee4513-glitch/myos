@@ -79,7 +79,7 @@ export default function TossCheckout(props: TossCheckoutProps) {
     const demoHref = `/pricing/success?demo=1&orderName=${encodeURIComponent(orderName)}&amount=${amount}`;
     return (
       <div className="p-checkout">
-        <p className="p-widget">토스페이먼츠 결제위젯이 이 자리에 들어가요 (테스트 키를 넣으면 실제 결제창이 떠요)</p>
+        <p className="p-widget">지금은 샘플 모드라 실제 결제는 되지 않아요. 버튼을 누르면 결제 완료 화면을 미리 볼 수 있어요.</p>
         <button type="button" className="myai-button myai-primary p-go" onClick={() => { window.location.href = demoHref; }}>{label}</button>
       </div>
     );
