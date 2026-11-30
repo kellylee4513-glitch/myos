@@ -13,7 +13,6 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
 
   useEffect(() => { input.current?.focus(); loadSearchIndex().then(setIx).catch(() => setIx({ brain: [], skills: [], tasks: [], runs: [] })); }, []);
   const hits = useMemo(() => (ix ? searchIndex(ix, q) : []), [ix, q]);
-  useEffect(() => { setCur(0); }, [q]);
 
   const go = (href: string) => { onClose(); router.push(href); };
   const onKey = (e: React.KeyboardEvent) => {
@@ -27,7 +26,7 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
       <div className="p-modal fa-search" role="dialog" aria-modal="true" aria-label="검색">
         <div className="p-sh-top"><h3>검색</h3><button className="p-x" onClick={onClose} aria-label="닫기">✕</button></div>
         <div className="myai-command"><span aria-hidden="true">⌕</span>
-          <input ref={input} value={q} onChange={e => setQ(e.target.value)} onKeyDown={onKey} placeholder="기억, 스킬, 작업, 결과물 검색" aria-label="검색어"
+          <input ref={input} value={q} onChange={e => { setQ(e.target.value); setCur(0); }} onKeyDown={onKey} placeholder="기억, 스킬, 작업, 결과물 검색" aria-label="검색어"
             role="combobox" aria-expanded={hits.length > 0} aria-controls="fa-search-list" aria-activedescendant={hits[cur] ? 'fa-hit-' + hits[cur].key : undefined} /></div>
         <div id="fa-search-list" role="listbox" aria-label="검색 결과" className="fa-results">
           {!q.trim() && <p className="myai-note">사업 기억, 스킬, 작업, 실행 기록에서 찾아요. 예: 고객, 릴스, 블로그</p>}

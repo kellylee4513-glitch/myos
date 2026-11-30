@@ -6,7 +6,6 @@ import * as repo from '../../lib/repo';
 import { apiFetch } from '../../lib/api';
 import { buildPrompt } from '../../lib/ai/prompt';
 import type { PostedKind, RuleCandidate, SkillRule, SkillRun, SkillRunResult } from '../../lib/types';
-import { HoldForm } from '../approval/preview';
 
 const ICON: Record<string, string> = { blog: '✎', reels: '✦', 'review-dm': '✉' };
 const STEPS = ['사업 기억 불러오기', '규칙 적용', '초안 작성', '승인', '게시'];
@@ -54,7 +53,6 @@ export function SkillsView() {
   const [fb, setFb] = useState<FbStatus>(null);
   const [flash, setFlash] = useState('');
   const [openRun, setOpenRun] = useState('');
-  const [holding, setHolding] = useState('');
   const [copiedId, setCopiedId] = useState('');
   const fbCard = useRef<HTMLElement>(null);
 
@@ -101,7 +99,7 @@ export function SkillsView() {
     setInputs(uiRead<Record<string, string>>('skills.inputs.' + skillId) ?? DEFAULTS[skillId] ?? {});
     const last = uiRead<SkillRun>('skills.last.' + skillId);
     setRun(last); setStep(last ? (last.posted && last.posted !== 'unused' ? 5 : 3) : -1);
-    setError(''); setFb(null); setOpenRun(''); setHolding('');
+    setError(''); setFb(null); setOpenRun('');
   }, [skillId, load]);
   // 기억한 결과의 게시 상태를 실행 기록과 맞춘다
   useEffect(() => {
@@ -150,7 +148,6 @@ export function SkillsView() {
   };
 
   const decide = async (c: RuleCandidate, ok: boolean) => {
-    setHolding('');
     if (ok) await repo.approveCandidate(c.id); else await repo.holdCandidate(c.id);
     if (fb?.target === 'cand-' + c.id) setFb(null);
     load(skillId); notify();
@@ -220,9 +217,7 @@ export function SkillsView() {
         {pending.length === 0 && <p className="myai-note" style={{ marginTop: 8 }}>{lastApproved.length ? `최근 승인한 규칙: "${lastApproved[lastApproved.length - 1].text}" · 다음 실행부터 반영돼요.` : '결과에 피드백을 남기면 AI가 규칙 후보를 만들어요. 승인한 것만 다음 실행에 반영돼요.'}</p>}
         {pending.map(c => <div key={c.id} id={'cand-' + c.id} className={`k-fbrow${flash === 'cand-' + c.id ? ' x-flash' : ''}`}>
           <p className="x-src">👎 &quot;{c.feedback}&quot; → <b>&quot;{c.text}&quot;</b> · {c.reason} · 적용 범위: 이 스킬 · 다음 실행부터</p>
-          {holding === c.id
-            ? <HoldForm onCancel={() => setHolding('')} onConfirm={() => decide(c, false)} />
-            : <div className="myai-actions"><button className="myai-button" onClick={() => setHolding(c.id)}>보류</button><button className="myai-button myai-primary" onClick={() => decide(c, true)}>✓ 승인하고 적용</button></div>}</div>)}
+          <div className="myai-actions"><button className="myai-button" onClick={() => decide(c, false)}>보류</button><button className="myai-button myai-primary" onClick={() => decide(c, true)}>✓ 승인하고 적용</button></div></div>)}
       </article>
 
       <div className="x-grid">
