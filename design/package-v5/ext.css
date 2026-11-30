@@ -485,3 +485,4 @@ button.t-pk-x:focus-visible,button.t-tog:focus-visible,.t-card:focus-visible,.t-
   .x-mem,.x-mem p,.x-tags,.x-row,.x-row>*{min-width:0;overflow-wrap:anywhere}
   .myai-list li{flex-wrap:wrap;min-width:0}.myai-list li>span{flex-wrap:wrap;min-width:0;max-width:100%}
 }
+.myai-pill.x-warn-pill{color:#f4c171;border-color:#6e5733}

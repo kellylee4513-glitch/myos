@@ -5,6 +5,8 @@ import { useTasks } from '../workplace/use-tasks';
 import { TaskPreview, useRecentRuns } from '../approval/preview';
 import { Toast, useToast } from '../common/toast';
 import type { ContentTask } from '../../lib/types';
+import { useBrain } from '../shell/use-brain';
+import { BRAIN_KINDS, BRAIN_KIND_LABEL, FULL_COUNT, brainScore } from '../../lib/brain-score';
 
 const STATUS: Record<string, string> = { idea: '아이디어', make: '지금', appr: '승인 대기', sched: '예약', done: '완료' };
 
@@ -37,5 +39,21 @@ export function HomeWorkplace() {
   const pick = ['done', 'appr', 'sched'].map(s => tasks.find(t => t.status === s)).filter(Boolean).slice(0, 3);
   return (
     <ul className="myai-list">{pick.map(t => <li key={t!.id}><small>{t!.status === 'sched' ? (t!.due ?? '예약') : STATUS[t!.status]}</small>{t!.title}</li>)}</ul>
+  );
+}
+
+// 홈 "사업 기억" 카드: 실제 사업 기억으로 계산 (사업 기억 화면·왼쪽 메뉴와 같은 값)
+
+export function HomeMemory() {
+  const { items } = useBrain();
+  const s = brainScore(items ?? []);
+  const weak = s.weakest;
+  const need = Math.max(0, FULL_COUNT - s.counts[weak]);
+  return (
+    <article className="myai-glass x-memo"><div className="x-ring" style={{ '--p': s.overall } as React.CSSProperties}>{items ? `${s.overall}%` : '…'}</div><div><div className="myai-head" style={{ gap: '8px' }}><h2 style={{ fontSize: '15px' }}>사업 기억</h2><small>모든 결과물에 자동 적용</small></div>
+      <div className="chips">{BRAIN_KINDS.map(k => k === weak && s.byKind[k] < 100
+        ? <span key={k} className="myai-pill x-warn-pill">{BRAIN_KIND_LABEL[k]} {s.byKind[k]}%{need ? ` · ${need}개만 더` : ''}</span>
+        : <span key={k} className="myai-pill">{BRAIN_KIND_LABEL[k]} {s.byKind[k]}%</span>)}</div></div>
+      <div className="myai-actions"><button className="myai-button" data-record>빠른 기록</button><a className="myai-button myai-primary" href={s.overall < 70 ? '/memory' : `/memory?add=${weak}`}>{s.overall < 70 ? 'AI에서 가져오기' : `${BRAIN_KIND_LABEL[weak]} 정보 채우기`}</a></div></article>
   );
 }
